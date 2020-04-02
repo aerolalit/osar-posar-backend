@@ -1,0 +1,13 @@
+import { Controller, Get } from '@nestjs/common';
+import { TestService } from '../services/app.service';
+
+@Controller()
+export class TestController {
+  constructor(private readonly testService: TestService) { 
+  }
+
+  @Get()
+  public getHello(): string {
+    return this.testService.getHello();
+  }
+}
