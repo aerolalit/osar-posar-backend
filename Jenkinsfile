@@ -1,0 +1,41 @@
+pipeline {
+    agent any
+    stages {
+        stage('build') {
+            steps {
+                sh 'npm ci'
+                sh 'npm run build'
+            }
+        }
+        stage('unit:test') {
+            steps {
+                sh 'npm run test:unit'
+            }
+        }
+        stage('lint') {
+            steps {
+                sh 'npm run lint'
+            }
+        }
+        stage('Sanity check') {
+            steps {
+                input "Does the staging environment look ok?"
+            }
+        }
+
+        stage('Deploy - Production') {
+            steps {
+                echo 'Deploying to production'
+            }
+        }
+    }
+    post {
+        success {
+            echo 'Pipline Success'
+        }
+
+        failure {
+            echo 'Pipline Failed'
+        }
+    }
+}
