@@ -7,14 +7,16 @@ pipeline {
                 sh 'npm run build'
             }
         }
-        stage('unit:test') {
-            steps {
-                sh 'npm run test:unit'
+        parallel {
+            stage('unit:test') {
+                steps {
+                    sh 'npm run test:unit'
+                }
             }
-        }
-        stage('lint') {
-            steps {
-                sh 'npm run lint'
+            stage('lint') {
+                steps {
+                    sh 'npm run lint'
+                }
             }
         }
         stage('Sanity check') {
