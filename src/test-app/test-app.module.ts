@@ -3,8 +3,8 @@ import { TestController } from './controllers/app.controller';
 import { TestService } from './services/app.service';
 
 @Module({
-  imports: [],
   controllers: [TestController],
+  imports: [],
   providers: [TestService],
 })
-export class TestModule { }
+export class TestModule {}

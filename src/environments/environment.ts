@@ -1,11 +1,10 @@
 import * as dotenv from 'dotenv';
 
 dotenv.config();
-const env = process.env;
+const env: any = process.env;
 
 export const environment: any = {
-  port: env.PORT,
+  applicationName: env.APP_NAME,
   mongodb: env.MONGODB_URL,
-  applicationName: env.APP_NAME
+  port: env.PORT,
 };
-console.log(environment);

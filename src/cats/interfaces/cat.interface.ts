@@ -1,5 +1,5 @@
 export interface CatInterface {
-  name: string,
-  passportNo?: number,
-  nickName?: string,
+  name: string;
+  passportNo?: number;
+  nickName?: string;
 }

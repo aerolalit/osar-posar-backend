@@ -5,8 +5,7 @@ export const CatSchemaName: string = 'cat';
 
 export const CatSchema: Schema = new Schema({
   _id: { type: String, default: uuid },
-  name: { type: String, required: true, unique:true },
-  passportNo: { type: Number },
+  name: { type: String, required: true, unique: true },
   nickName: { String },
-})
-  .index({name:1}, {unique:true});
+  passportNo: { type: Number },
+}).index({ name: 1 }, { unique: true });

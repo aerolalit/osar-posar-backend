@@ -5,19 +5,15 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { Module } from '@nestjs/common';
 
 @Module({
-  controllers: [
-    CatContoller,
-  ],
+  controllers: [CatContoller],
   imports: [
     MongooseModule.forFeature([
       {
         name: CatSchemaName,
         schema: CatSchema,
-      }
-    ])
+      },
+    ]),
   ],
-  providers: [
-    CatService
-  ]
+  providers: [CatService],
 })
-export class CatModule{}
+export class CatModule {}

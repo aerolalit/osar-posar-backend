@@ -3,8 +3,7 @@ import { TestService } from '../services/app.service';
 
 @Controller()
 export class TestController {
-  constructor(private readonly testService: TestService) { 
-  }
+  constructor(private readonly testService: TestService) {}
 
   @Get()
   public getHello(): string {
