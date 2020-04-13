@@ -1,3 +1,4 @@
+import { ApiTags } from '@nestjs/swagger';
 import { RegistrationService } from '../services/registration.service';
 import { RegisterUserDto } from '../dtos/register-user.dto';
 import {
@@ -10,6 +11,7 @@ import {
 } from '@nestjs/common';
 import { UserService } from '../services';
 
+@ApiTags('user')
 @Controller('user')
 export class UserController {
   constructor(

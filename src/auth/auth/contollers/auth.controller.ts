@@ -8,11 +8,13 @@ import {
   ACCESS_GRANTED,
 } from './../constants/message';
 import { Controller, Post, HttpStatus, Body, Req } from '@nestjs/common';
-import { ApiResponse } from '@nestjs/swagger';
+import { ApiResponse, ApiTags } from '@nestjs/swagger';
+import { TokenResultInterface } from '../interfaces';
 
 @Controller('auth')
+@ApiTags('auth')
 export class AuthController {
-  constructor(private readonly authService: AuthService) { }
+  constructor(private readonly authService: AuthService) {}
 
   @Post('login')
   @ApiResponse({
@@ -27,8 +29,10 @@ export class AuthController {
   public async login(
     @Body() dto: LoginRequestDto,
     @Req() request: FastifyRequestWithIpInterface,
-  ): Promise<boolean> {
-    const parsedRequest: RequestFingerPrintInterface = RequestParser.parse(request);
+  ): Promise<TokenResultInterface> {
+    const parsedRequest: RequestFingerPrintInterface = RequestParser.parse(
+      request,
+    );
 
     return this.authService.handleLoginRequest(dto, parsedRequest);
   }

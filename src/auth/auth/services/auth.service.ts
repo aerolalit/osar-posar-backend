@@ -1,19 +1,24 @@
 import { RequestFingerPrintInterface } from './../interfaces/request-fingerprint';
 import { INVALID_CREDENTIALS_MESSAGE } from './../constants/message';
-import { PasswordEncoder } from './../../users/tools/password.encoder';
-import { UserService } from './../../users/services/user.service';
-import { UserModel } from './../../users/models/user.model';
-import { LoginRequestDto } from './../dtos/login-request.dto';
+import { PasswordEncoder } from './../../users/tools';
+import { UserService } from './../../users/services';
+import { UserModel } from './../../users/models';
+import { LoginRequestDto } from './../dtos';
 import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { TokenService } from '../services/token.service';
+import { TokenResultInterface } from '../interfaces';
 
 @Injectable()
 export class AuthService {
-  constructor(private readonly userService: UserService) { }
+  constructor(
+    private readonly userService: UserService,
+    private readonly tokenService: TokenService,
+  ) {}
 
   public async handleLoginRequest(
     dto: LoginRequestDto,
     parsedRequest: RequestFingerPrintInterface,
-  ): Promise<boolean> {
+  ): Promise<TokenResultInterface> {
     const user: UserModel = await this.userService.findOneByEmail(dto.email);
     const isPasswordValid: boolean = PasswordEncoder.isPasswordValid(
       dto.plainPassword,
@@ -25,6 +30,6 @@ export class AuthService {
       throw new UnauthorizedException(INVALID_CREDENTIALS_MESSAGE);
     }
 
-    return isPasswordValid;
+    return this.tokenService.issueToken(user, parsedRequest);
   }
 }
