@@ -1,3 +1,7 @@
+import {
+  DEFAULT_JWT_EXPIRES_IN,
+  DEFAULT_JWT_REFRESH_TOKEN_EXPIRES_IN,
+} from './../constants/jwt.constants';
 import { InjectModel } from '@nestjs/mongoose';
 import { Injectable } from '@nestjs/common';
 import { Model } from 'mongoose';
@@ -7,6 +11,7 @@ import { RefreshTokenModel, UserTokenModel } from '../model';
 import { TokenResultInterface } from '../interfaces';
 import { UserModel } from './../../users/models';
 import { RefreshTokenSchemaName } from '../schemas/refresh-token.schema';
+import { ConfigService } from '@nestjs/config';
 
 @Injectable()
 export class TokenService {
@@ -14,6 +19,7 @@ export class TokenService {
     @InjectModel(RefreshTokenSchemaName)
     private readonly refreshTokenModel: Model<RefreshTokenModel>,
     private readonly tokenGenerationService: TokenGenerationService,
+    private readonly configService: ConfigService,
   ) {}
 
   public async issueToken(
@@ -37,14 +43,18 @@ export class TokenService {
 
     return this.tokenGenerationService.issueToken({
       accessToken: {
-        expiresIn: 3600,
+        expiresIn:
+          (this.configService.get<number>('JWT_EXPIRES_IN') ||
+            DEFAULT_JWT_EXPIRES_IN) * 1000,
         userModel: {
           ...userToken,
           hash: parsedRequest.userAgentHash,
         },
       },
       refreshToken: {
-        expiresIn: 31536000,
+        expiresIn:
+          (this.configService.get<number>('JWT_REFRESH_TOKEN_EXPIRES_IN') ||
+            DEFAULT_JWT_REFRESH_TOKEN_EXPIRES_IN) * 1000,
         payload: {
           email: userToken.email,
           firstName: userToken.firstName,
