@@ -1,5 +1,5 @@
-import { UserTokenInterface } from './../interfaces/user-token.interface';
-import { UserModel } from './../../users/models/user.model';
+import { UserTokenInterface } from '../interfaces/user-token.interface';
+import { UserModel } from '../../users/models/user.model';
 import { Exclude, Expose, plainToClass } from 'class-transformer';
 import { v4 as uuid } from 'uuid';
 

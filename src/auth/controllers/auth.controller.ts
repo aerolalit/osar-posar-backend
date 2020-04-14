@@ -1,12 +1,12 @@
-import { RequestParser } from './../services/request-parser.service';
-import { RequestFingerPrintInterface } from './../interfaces/request-fingerprint';
-import { FastifyRequestWithIpInterface } from './../interfaces/fastify-request-with-ip.interface';
-import { AuthService } from './../services/auth.service';
-import { LoginRequestDto } from './../dtos/login-request.dto';
+import { RequestParser } from '../services/request-parser.service';
+import { RequestFingerPrintInterface } from '../interfaces/request-fingerprint';
+import { FastifyRequestWithIpInterface } from '../interfaces/fastify-request-with-ip.interface';
+import { AuthService } from '../services/auth.service';
+import { LoginRequestDto } from '../dtos/login-request.dto';
 import {
   INVALID_CREDENTIALS_MESSAGE,
   ACCESS_GRANTED,
-} from './../constants/message';
+} from '../constants/message';
 import { Controller, Post, HttpStatus, Body, Req } from '@nestjs/common';
 import { ApiResponse, ApiTags } from '@nestjs/swagger';
 import { TokenResultInterface } from '../interfaces';

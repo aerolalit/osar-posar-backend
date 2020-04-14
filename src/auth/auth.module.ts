@@ -4,9 +4,9 @@ import {
 } from './schemas/refresh-token.schema';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Module, forwardRef } from '@nestjs/common';
-import { UserModule } from './../users/user.module';
+import { UserModule } from '../users/user.module';
 import { AuthService, TokenService, TokenGenerationService } from './services';
-import { AuthController } from './contollers';
+import { AuthController } from './controllers';
 import { JwtModule } from '@nestjs/jwt';
 
 @Module({

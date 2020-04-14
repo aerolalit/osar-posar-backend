@@ -1,16 +1,18 @@
 import {
   DEFAULT_JWT_EXPIRES_IN,
   DEFAULT_JWT_REFRESH_TOKEN_EXPIRES_IN,
-} from './../constants/jwt.constants';
+} from '../constants/jwt.constants';
 import { InjectModel } from '@nestjs/mongoose';
 import { Injectable } from '@nestjs/common';
 import { Model } from 'mongoose';
 import { TokenGenerationService } from './token-generation.service';
-import { RequestFingerPrintInterface } from './../interfaces';
-import { RefreshTokenModel, UserTokenModel } from '../model';
-import { TokenResultInterface } from '../interfaces';
-import { UserModel } from './../../users/models';
-import { RefreshTokenSchemaName } from '../schemas/refresh-token.schema';
+import {
+  RequestFingerPrintInterface,
+  TokenResultInterface,
+} from '../interfaces';
+import { RefreshTokenModel, UserTokenModel } from '../models';
+import { UserModel } from '../../users/models';
+import { RefreshTokenSchemaName } from '../schemas';
 import { ConfigService } from '@nestjs/config';
 
 @Injectable()

@@ -1,4 +1,4 @@
-import { UserSchemaName } from './../../users/schemas';
+import { UserSchemaName } from '../../users/schemas';
 import { Schema, Query } from 'mongoose';
 import { v4 as uuid } from 'uuid';
 

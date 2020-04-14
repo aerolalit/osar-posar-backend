@@ -1,5 +1,5 @@
-import { RequestFingerPrintInterface } from './../interfaces/request-fingerprint';
-import { FastifyRequestWithIpInterface } from './../interfaces/fastify-request-with-ip.interface';
+import { RequestFingerPrintInterface } from '../interfaces/request-fingerprint';
+import { FastifyRequestWithIpInterface } from '../interfaces/fastify-request-with-ip.interface';
 import * as userAgentParser from 'useragent';
 import * as crypto from 'crypto';
 
