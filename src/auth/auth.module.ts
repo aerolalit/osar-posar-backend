@@ -1,3 +1,5 @@
+import { environment } from './../environments';
+import { JwtStrategy } from './stratagies/jwt.strategy';
 import {
   RefreshTokenSchemaName,
   RefreshTokenSchema,
@@ -20,10 +22,10 @@ import { JwtModule } from '@nestjs/jwt';
       },
     ]),
     JwtModule.register({
-      secret: 'secretKey',
+      secret: environment.jwtOptions.secretOrPrivateKey,
       signOptions: { expiresIn: '60s' },
     }),
   ],
-  providers: [AuthService, TokenService, TokenGenerationService],
+  providers: [AuthService, TokenService, TokenGenerationService, JwtStrategy],
 })
 export class AuthModule {}

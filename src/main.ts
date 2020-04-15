@@ -29,7 +29,7 @@ async function bootstrap(): Promise<void> {
   SwaggerModule.setup('api-docs', app, document);
 
   app.enableShutdownHooks();
-  app.use(requestIp.mw({ attributeName: 'hello' }));
+  app.use(requestIp.mw());
   await app.listen(environment.port, '0.0.0.0', (): any =>
     Logger.log(
       `${environment.applicationName} started on ${environment.port}`,
