@@ -1,10 +1,10 @@
 export interface UserInterface {
+  dob: Date;
+  email?: string;
   firstName: string;
+  isEmailVerified: boolean;
+  isMobileVerified: boolean;
   lastName: string;
-  email: string;
-  isVerified: boolean;
   password?: string;
-  resetPasswordToken?: string;
-  resetPasswordExpires?: Date;
   salt: string;
 }

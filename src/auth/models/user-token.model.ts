@@ -10,13 +10,11 @@ export class UserTokenModel implements UserTokenInterface {
   @Expose()
   public id: string;
   @Expose()
-  public email: string;
+  public mobileNumber: string;
   @Expose()
   public firstName: string;
   @Expose()
   public lastName: string;
-  @Expose()
-  public isVerified: boolean;
   @Expose()
   public ipAddress: string;
 
@@ -25,7 +23,6 @@ export class UserTokenModel implements UserTokenInterface {
       email: user.email,
       firstName: user.firstName,
       id: user.id,
-      isVerified: user.isVerified,
       lastName: user.lastName,
       roles: [],
       tokenId: uuid(),

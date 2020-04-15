@@ -15,11 +15,17 @@ export class UserService {
     return this.userModel.findOne({ email: email });
   }
 
+  public async findOneByMobileNumber(mobileNumber: string): Promise<UserModel> {
+    return this.userModel.findOne({ mobileNumber });
+  }
+
   public async create(dto: RegisterUserDto): Promise<UserModel> {
     return this.userModel.create({
+      dob: dto.dob,
       email: dto.email,
       firstName: dto.firstName,
       lastName: dto.lastName,
+      mobileNumber: dto.mobileNumber,
     });
   }
 }

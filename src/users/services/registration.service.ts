@@ -22,8 +22,8 @@ export class RegistrationService {
   public async register(dto: RegisterUserDto, request: Request): Promise<void> {
     await RegistrationService.validatePassword(dto.password);
 
-    const existingUser: UserModel = await this.userService.findOneByEmail(
-      dto.email,
+    const existingUser: UserModel = await this.userService.findOneByMobileNumber(
+      dto.mobileNumber,
     );
     if (existingUser) {
       throw new ConflictException(USER_EXISTS);
@@ -35,6 +35,8 @@ export class RegistrationService {
     user.password = PasswordEncoder.encodePassword(dto.password, user.salt);
 
     user.save();
+
+    return;
   }
 
   private static async validatePassword(password: string): Promise<void> {
