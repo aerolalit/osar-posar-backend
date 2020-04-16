@@ -24,6 +24,7 @@ export class UserTokenModel implements UserTokenInterface {
       firstName: user.firstName,
       id: user.id,
       lastName: user.lastName,
+      mobileNumber: user.mobileNumber,
       roles: [],
       tokenId: uuid(),
     });

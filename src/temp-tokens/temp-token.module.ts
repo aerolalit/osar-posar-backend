@@ -1,14 +1,15 @@
+import { UserModule } from './../users/user.module';
+import { TokenVerificationController } from './controllers/token-verification.controller';
 import { TempTokenSchema, TempTokenSchemaName } from './schemas';
 import { MongooseModule } from '@nestjs/mongoose';
 import { UserRegistrationListner } from './event-listeners';
 import { Module } from '@nestjs/common';
-import {
-  TempTokenBaseService,
-  MobileNoVerificationTokenService,
-} from './services';
+import { MobileNoVerificationTokenService } from './services';
 
 @Module({
+  controllers: [TokenVerificationController],
   imports: [
+    UserModule,
     MongooseModule.forFeature([
       {
         name: TempTokenSchemaName,

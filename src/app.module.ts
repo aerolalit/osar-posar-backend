@@ -18,6 +18,7 @@ import { ConfigModule } from '@nestjs/config';
     TempTokenModule,
     MongooseModule.forRoot(environment.mongodb, {
       useCreateIndex: true,
+      useFindAndModify: false,
       useNewUrlParser: true,
     }),
   ],

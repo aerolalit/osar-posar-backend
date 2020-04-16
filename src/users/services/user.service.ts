@@ -19,6 +19,13 @@ export class UserService {
     return this.userModel.findOne({ mobileNumber });
   }
 
+  public async markMobileNumberVerified(userId: string): Promise<void> {
+    await this.userModel.findOneAndUpdate(
+      { _id: userId },
+      { $set: { isMobileVerified: true } },
+    );
+  }
+
   public async create(dto: RegisterUserDto): Promise<UserModel> {
     return this.userModel.create({
       dob: dto.dob,

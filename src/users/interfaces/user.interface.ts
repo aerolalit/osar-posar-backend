@@ -5,6 +5,7 @@ export interface UserInterface {
   isEmailVerified: boolean;
   isMobileVerified: boolean;
   lastName: string;
+  mobileNumber: string;
   password?: string;
   salt: string;
 }

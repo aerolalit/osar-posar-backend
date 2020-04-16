@@ -15,27 +15,34 @@ export abstract class TempTokenBaseService {
     protected readonly tempTokenModel: Model<TempTokenModel>,
   ) {}
 
+  protected abstract verifyToken(
+    userId: string,
+    dto: VerifyTempTokenDto,
+  ): Promise<void>;
   protected abstract generateToken(user: UserModel): Promise<string>;
 
-  protected async verifyToken(
-    user: UserInterface,
+  protected async deleteById(id: string): Promise<void> {
+    await this.tempTokenModel.deleteOne({ _id: id });
+  }
+
+  protected async getTokenIfValid(
+    userId: string,
     dto: VerifyTempTokenDto,
-  ): Promise<void> {
+  ): Promise<TempTokenModel> {
     const tempTokens: TempTokenModel[] = await this.tempTokenModel.find({
       expiryDate: { $gte: new Date() },
       type: dto.type,
+      user: userId,
     });
 
-    tempTokens.forEach((tempToken: TempTokenModel): void => {
+    for (const tempToken of tempTokens) {
       const hash: string = PasswordEncoder.encodePassword(
         dto.token,
         tempToken.salt,
       );
       if (PasswordEncoder.isPasswordValid(dto.token, tempToken.salt, hash)) {
-        return;
+        return tempToken;
       }
-    });
-
-    throw new BadRequestException(INVALID_OR_EXPRIED_TOKEN);
+    }
   }
 }
