@@ -1,3 +1,4 @@
+import { MobileNoVerificationTokenService } from './../services/mobile-no-verification-token.service';
 import { UserRegistrationEventInterface } from '../../users/interfaces';
 import { USER_REGISTRATION_EVENT } from '../../users/constants';
 import { Injectable } from '@nestjs/common';
@@ -5,12 +6,17 @@ import { EventListener } from '../../../lib';
 
 @Injectable()
 export class UserRegistrationListner {
-  constructor() {}
+  constructor(
+    private readonly mobileNoTokenService: MobileNoVerificationTokenService,
+  ) {}
 
   @EventListener(USER_REGISTRATION_EVENT)
   public async onUserRegistration(
     data: UserRegistrationEventInterface,
   ): Promise<void> {
-    console.log('User REgistered');
+    const plainToken: string = await this.mobileNoTokenService.generateToken(
+      data.user,
+    );
+    console.log('Mobile Verification Token: ', plainToken);
   }
 }
