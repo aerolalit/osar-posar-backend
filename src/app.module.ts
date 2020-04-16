@@ -1,3 +1,5 @@
+import { EventDispatcherModule } from './../lib';
+import { TempTokenModule } from './temp-tokens/temp-token.module';
 import { UserModule } from './users/user.module';
 import { AuthModule } from './auth/auth.module';
 import { MongooseModule } from '@nestjs/mongoose';
@@ -12,6 +14,8 @@ import { ConfigModule } from '@nestjs/config';
     }),
     AuthModule,
     UserModule,
+    EventDispatcherModule,
+    TempTokenModule,
     MongooseModule.forRoot(environment.mongodb, {
       useCreateIndex: true,
       useNewUrlParser: true,

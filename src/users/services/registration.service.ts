@@ -1,3 +1,5 @@
+import { EventDispatcher } from './../../../lib';
+import { USER_REGISTRATION_EVENT } from './../constants';
 import { PasswordEncoder } from '../tools/password.encoder';
 import { UserModel } from '../models/user.model';
 import { UserService } from './user.service';
@@ -17,7 +19,10 @@ import passwordSchema from '../tools/password.schema';
 
 @Injectable()
 export class RegistrationService {
-  constructor(private readonly userService: UserService) {}
+  constructor(
+    private readonly userService: UserService,
+    private readonly eventdispatcher: EventDispatcher,
+  ) {}
 
   public async register(dto: RegisterUserDto, request: Request): Promise<void> {
     await RegistrationService.validatePassword(dto.password);
@@ -35,6 +40,7 @@ export class RegistrationService {
     user.password = PasswordEncoder.encodePassword(dto.password, user.salt);
 
     user.save();
+    await this.eventdispatcher.dispatch(USER_REGISTRATION_EVENT, { user });
 
     return;
   }

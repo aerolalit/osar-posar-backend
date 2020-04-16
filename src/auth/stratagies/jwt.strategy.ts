@@ -1,9 +1,8 @@
-import { UserTokenInterface } from './../../../dist/auth/auth/interfaces/user-token.interface.d';
-import { UserController } from './../../users/controllers/user.controller';
 import { ExtractJwt, Strategy } from 'passport-jwt';
 import { PassportStrategy } from '@nestjs/passport';
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { UserTokenInterface } from '../interfaces';
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
