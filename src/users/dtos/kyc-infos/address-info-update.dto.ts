@@ -1,13 +1,12 @@
 import { AddressInfoInterface } from './../../interfaces';
 import { IsString, IsNumber, IsOptional } from 'class-validator';
-import { Optional } from '@nestjs/common';
 import { ApiModelPropertyOptional } from '@nestjs/swagger/dist/decorators/api-model-property.decorator';
 
 export class AddressInfoUpdateDto implements AddressInfoInterface {
   @ApiModelPropertyOptional()
+  @IsOptional()
   @IsString()
-  @Optional()
-  public country: string;
+  public country?: string;
 
   @ApiModelPropertyOptional()
   @IsOptional()

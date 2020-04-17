@@ -1,7 +1,6 @@
-import { IdentityInfoUpdateDto } from './../../dtos/kyc-infos/identity-info-update.dto';
-import { IdentityInfoCreateDto } from './../../dtos/kyc-infos/identity-info-create.dto';
-import { KycModel } from './../../models/kyc.model';
-import { KycSchemaName } from './../../schemas/kyc.schema';
+import { IdentityInfoCreateDto, IdentityInfoUpdateDto } from './../../dtos';
+import { KycModel } from './../../models';
+import { KycSchemaName } from './../../schemas';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { AbstractKycService } from './abstract-kyc.service';
 import { InjectModel } from '@nestjs/mongoose';
