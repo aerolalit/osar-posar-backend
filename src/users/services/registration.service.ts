@@ -1,30 +1,41 @@
+import { TokenService } from './../../auth/services';
+import {
+  RequestFingerPrintInterface,
+  TokenResultInterface,
+} from './../../auth/interfaces';
 import { EventDispatcher } from './../../../lib';
 import { USER_REGISTRATION_EVENT } from './../constants';
-import { PasswordEncoder } from '../tools/password.encoder';
-import { UserModel } from '../models/user.model';
+import { UserModel } from '../models';
 import { UserService } from './user.service';
 import {
   VALIDATION_FAILED,
   BLACKLISTED_PASSWORD,
   USER_EXISTS,
-} from '../constants/password-validation-error';
-import { RegisterUserDto } from '../dtos/register-user.dto';
+} from '../constants';
+import { RegisterUserDto } from '../dtos';
 import {
   Injectable,
   BadRequestException,
   ConflictException,
+  Inject,
+  forwardRef,
 } from '@nestjs/common';
 import { pwnedPassword } from 'hibp';
-import passwordSchema from '../tools/password.schema';
+import { passwordSchema, PasswordEncoder } from '../tools';
 
 @Injectable()
 export class RegistrationService {
   constructor(
     private readonly userService: UserService,
     private readonly eventdispatcher: EventDispatcher,
+    @Inject(forwardRef(() => TokenService))
+    private readonly tokenService: TokenService,
   ) {}
 
-  public async register(dto: RegisterUserDto, request: Request): Promise<void> {
+  public async register(
+    dto: RegisterUserDto,
+    parsedRequest: RequestFingerPrintInterface,
+  ): Promise<TokenResultInterface> {
     await RegistrationService.validatePassword(dto.password);
 
     const existingUser: UserModel = await this.userService.findOneByMobileNumber(
@@ -42,7 +53,7 @@ export class RegistrationService {
     user.save();
     await this.eventdispatcher.dispatch(USER_REGISTRATION_EVENT, { user });
 
-    return;
+    return this.tokenService.issueToken(user, parsedRequest);
   }
 
   private static async validatePassword(password: string): Promise<void> {

@@ -1,7 +1,6 @@
 import PasswordValidator from 'password-validator';
 
-const passwordSchema: any = new PasswordValidator();
-export default passwordSchema
+export const passwordSchema: any = new PasswordValidator()
   .is()
   .min(8)
   .is()

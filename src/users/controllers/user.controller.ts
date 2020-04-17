@@ -1,6 +1,12 @@
+import { RequestParser } from './../../auth/services';
+import {
+  FastifyRequestWithIpInterface,
+  RequestFingerPrintInterface,
+  TokenResultInterface,
+} from './../../auth/interfaces';
 import { ApiTags } from '@nestjs/swagger';
-import { RegistrationService } from '../services/registration.service';
-import { RegisterUserDto } from '../dtos/register-user.dto';
+import { RegistrationService, UserService } from '../services';
+import { RegisterUserDto } from '../dtos';
 import {
   Controller,
   Post,
@@ -9,22 +15,22 @@ import {
   Body,
   Req,
 } from '@nestjs/common';
-import { UserService } from '../services';
 
 @ApiTags('user')
 @Controller('user')
 export class UserController {
-  constructor(
-    private readonly userService: UserService,
-    private readonly registrationService: RegistrationService,
-  ) {}
+  constructor(private readonly registrationService: RegistrationService) {}
 
   @Post('register')
   @HttpCode(HttpStatus.CREATED)
   public async register(
     @Body() dto: RegisterUserDto,
-    @Req() request: any,
-  ): Promise<any> {
-    return this.registrationService.register(dto, request);
+    @Req() request: FastifyRequestWithIpInterface,
+  ): Promise<TokenResultInterface> {
+    const parsedRequest: RequestFingerPrintInterface = RequestParser.parse(
+      request,
+    );
+
+    return this.registrationService.register(dto, parsedRequest);
   }
 }

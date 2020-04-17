@@ -13,6 +13,7 @@ import { JwtModule } from '@nestjs/jwt';
 
 @Module({
   controllers: [AuthController],
+  exports: [TokenService],
   imports: [
     forwardRef((): any => UserModule),
     MongooseModule.forFeature([

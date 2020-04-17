@@ -1,5 +1,6 @@
+import { AuthModule } from './../auth/auth.module';
 import { MongooseModule } from '@nestjs/mongoose';
-import { Module } from '@nestjs/common';
+import { Module, forwardRef } from '@nestjs/common';
 import {
   KycSchema,
   KycSchemaName,
@@ -42,6 +43,7 @@ import {
         schema: KycSchema,
       },
     ]),
+    forwardRef((): any => AuthModule),
   ],
   providers: [
     RegistrationService,
