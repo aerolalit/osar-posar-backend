@@ -4,10 +4,12 @@ import { AddressInfoSchema } from './kyc-infos/address-info.schema';
 import { PersonalInfoSchema } from './kyc-infos/personal-info.schma';
 import { UserSchemaName } from './user.schema';
 import { Schema } from 'mongoose';
+import { v4 as uuid } from 'uuid';
 
 export const KycSchemaName: string = 'kyc';
 
 export const KycSchema: Schema = new Schema({
+  _id: { type: String, default: uuid },
   addressInfo: AddressInfoSchema,
   familyInfo: FamilyInfoSchema,
   identityInfo: IdentityInfoSchema,
