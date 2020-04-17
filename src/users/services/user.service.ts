@@ -1,6 +1,6 @@
 import { Model } from 'mongoose';
 import { RegisterUserDto } from '../dtos/register-user.dto';
-import { UserModel } from '../models/user.model';
+import { UserModel } from '../models';
 import { UserSchemaName } from '../schemas/user.schema';
 import { InjectModel } from '@nestjs/mongoose';
 import { Injectable } from '@nestjs/common';
@@ -13,6 +13,10 @@ export class UserService {
 
   public async findOneByEmail(email: string): Promise<UserModel> {
     return this.userModel.findOne({ email: email });
+  }
+
+  public async findOneById(userId: string): Promise<UserModel> {
+    return this.userModel.findOne({ _id: userId });
   }
 
   public async findOneByMobileNumber(mobileNumber: string): Promise<UserModel> {

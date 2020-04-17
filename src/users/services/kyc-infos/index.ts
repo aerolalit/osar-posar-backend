@@ -1,0 +1,2 @@
+export * from './kyc-personal-info.service';
+export * from './abstract-kyc.service';

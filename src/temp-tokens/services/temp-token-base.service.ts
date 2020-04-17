@@ -2,11 +2,10 @@ import { PasswordEncoder } from './../../users/tools';
 import { TempTokenSchemaName } from './../schemas/temp-token.schema';
 import { VerifyTempTokenDto } from './../dtos/temp-token.dto';
 import { TempTokenModel } from './../models';
-import { Injectable, BadRequestException } from '@nestjs/common';
-import { UserInterface, UserModel } from '../../users';
+import { Injectable } from '@nestjs/common';
+import { UserModel } from '../../users';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
-import { INVALID_OR_EXPRIED_TOKEN } from '../constants';
 
 @Injectable()
 export abstract class TempTokenBaseService {

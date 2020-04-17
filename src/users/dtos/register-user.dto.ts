@@ -7,13 +7,14 @@ import {
   NotContains,
   IsOptional,
   IsDate,
-  IsMobilePhone,
   IsPhoneNumber,
-  IsDateString,
   MinDate,
   MaxDate,
 } from 'class-validator';
-import { ApiModelProperty } from '@nestjs/swagger/dist/decorators/api-model-property.decorator';
+import {
+  ApiModelProperty,
+  ApiModelPropertyOptional,
+} from '@nestjs/swagger/dist/decorators/api-model-property.decorator';
 import { Type } from 'class-transformer';
 
 export class RegisterUserDto {
@@ -24,8 +25,7 @@ export class RegisterUserDto {
   @MaxDate(new Date('2005-01-01'))
   public dob: Date;
 
-  @ApiModelProperty()
-  @IsString()
+  @ApiModelPropertyOptional()
   @IsEmail()
   @IsOptional()
   public email: string;
