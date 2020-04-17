@@ -38,9 +38,11 @@ export class RegistrationService {
   ): Promise<TokenResultInterface> {
     await RegistrationService.validatePassword(dto.password);
 
-    const existingUser: UserModel = await this.userService.findOneByMobileNumber(
+    const existingUser: UserModel = await this.userService.findOneByMobileNumberOrEmail(
       dto.mobileNumber,
+      dto.email,
     );
+
     if (existingUser) {
       throw new ConflictException(USER_EXISTS);
     }

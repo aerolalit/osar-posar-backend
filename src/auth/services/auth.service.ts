@@ -19,14 +19,18 @@ export class AuthService {
     dto: LoginRequestDto,
     parsedRequest: RequestFingerPrintInterface,
   ): Promise<TokenResultInterface> {
-    const user: UserModel = await this.userService.findOneByEmail(dto.email);
-    const isPasswordValid: boolean = PasswordEncoder.isPasswordValid(
-      dto.plainPassword,
-      user.salt,
-      user.password,
+    const user: UserModel = await this.userService.findOneByMobileNumberOrEmail(
+      dto.mobileNoOrEmail,
     );
 
-    if (!isPasswordValid) {
+    if (
+      !user ||
+      !PasswordEncoder.isPasswordValid(
+        dto.plainPassword,
+        user.salt,
+        user.password,
+      )
+    ) {
       throw new UnauthorizedException(INVALID_CREDENTIALS_MESSAGE);
     }
 

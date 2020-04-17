@@ -5,9 +5,9 @@ export const IdentityInfoSchema: Schema = new Schema(
   {
     documentNo: { type: String, required: true },
     documentType: {
-      type: String,
-      required: true,
       enum: Object.values(IdDocumentTypeEnum),
+      required: true,
+      type: String,
     },
     expiryDate: { type: Date, required: true },
     issuedBy: { type: String },

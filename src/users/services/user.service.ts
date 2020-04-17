@@ -11,16 +11,17 @@ export class UserService {
     @InjectModel(UserSchemaName) private readonly userModel: Model<UserModel>,
   ) {}
 
-  public async findOneByEmail(email: string): Promise<UserModel> {
-    return this.userModel.findOne({ email: email });
-  }
-
   public async findOneById(userId: string): Promise<UserModel> {
     return this.userModel.findOne({ _id: userId });
   }
 
-  public async findOneByMobileNumber(mobileNumber: string): Promise<UserModel> {
-    return this.userModel.findOne({ mobileNumber });
+  public async findOneByMobileNumberOrEmail(
+    mobileNumber: string,
+    email: string = mobileNumber,
+  ): Promise<UserModel> {
+    return this.userModel.findOne({
+      $or: [{ mobileNumber }, { email }],
+    });
   }
 
   public async markMobileNumberVerified(userId: string): Promise<void> {
