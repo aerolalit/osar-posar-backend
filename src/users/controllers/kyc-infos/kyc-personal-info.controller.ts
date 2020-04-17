@@ -1,12 +1,26 @@
-import { PersonalInfoUpdateDto, PersonalInfoCreateDto } from './../../dtos';
-import { KycPersonalInfoService } from './../../services';
-import { HttpCode, HttpStatus, Body, Post, Get, Patch } from '@nestjs/common';
+import { JwtAuthGuard } from '../../../auth/guards/jwt-auth.guard';
+import { PersonalInfoUpdateDto, PersonalInfoCreateDto } from '../../dtos';
+import { KycPersonalInfoService } from '../../services';
+import {
+  HttpCode,
+  HttpStatus,
+  Body,
+  Post,
+  Get,
+  Patch,
+  Controller,
+  UseGuards,
+} from '@nestjs/common';
 import { UserTokenInterface } from '../../../auth';
-import { User } from './../../../auth/decorator';
+import { User } from '../../../auth/decorator';
 import { PersonalInfoInterface } from '../../interfaces';
+import { ApiTags } from '@nestjs/swagger';
 
 const PERSONAL_INFO: string = 'personal-info';
 
+@ApiTags('kyc')
+@Controller('user/kyc')
+@UseGuards(JwtAuthGuard)
 export class KycPersonalInfoController {
   constructor(protected readonly kycService: KycPersonalInfoService) {}
 

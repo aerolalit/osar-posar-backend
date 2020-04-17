@@ -1,14 +1,25 @@
 import { KycSchema, KycSchemaName } from './schemas';
-import { KycController } from './controllers/kyc.controller';
-import { KycPersonalInfoService } from './services/kyc-infos/kyc-personal-info.service';
 import { UserSchemaName, UserSchema } from './schemas/user.schema';
 import { MongooseModule } from '@nestjs/mongoose';
-import { UserService, RegistrationService } from './services';
-import { UserController } from './controllers';
+import {
+  UserService,
+  RegistrationService,
+  KycIdentityInfoService,
+  KycPersonalInfoService,
+} from './services';
+import {
+  UserController,
+  KycIdentityInfoController,
+  KycPersonalInfoController,
+} from './controllers';
 import { Module } from '@nestjs/common';
 
 @Module({
-  controllers: [UserController, KycController],
+  controllers: [
+    UserController,
+    KycIdentityInfoController,
+    KycPersonalInfoController,
+  ],
   exports: [UserService],
   imports: [
     MongooseModule.forFeature([
@@ -22,6 +33,11 @@ import { Module } from '@nestjs/common';
       },
     ]),
   ],
-  providers: [RegistrationService, UserService, KycPersonalInfoService],
+  providers: [
+    RegistrationService,
+    UserService,
+    KycPersonalInfoService,
+    KycIdentityInfoService,
+  ],
 })
 export class UserModule {}

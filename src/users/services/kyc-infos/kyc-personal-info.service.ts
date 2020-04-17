@@ -6,6 +6,7 @@ import { Model } from 'mongoose';
 import { KycModel } from '../../models';
 import { PersonalInfoInterface } from '../../interfaces';
 import { AbstractKycService } from './abstract-kyc.service';
+import * as $ from 'mongo-dot-notation';
 
 @Injectable()
 export class KycPersonalInfoService extends AbstractKycService {
@@ -35,7 +36,7 @@ export class KycPersonalInfoService extends AbstractKycService {
   ): Promise<PersonalInfoInterface> {
     let kyc: KycModel = await this.findOneByUserId(userId);
 
-    if (!kyc) {
+    if (!kyc || !kyc.personalInfo) {
       throw new NotFoundException(
         'PersonalInformation does not exist for user',
       );
@@ -43,7 +44,7 @@ export class KycPersonalInfoService extends AbstractKycService {
 
     kyc = await this.kycModel.findOneAndUpdate(
       { _id: kyc.id },
-      { $set: { personalInfo: dto } },
+      $.flatten({ personalInfo: dto }),
       { new: true },
     );
 
