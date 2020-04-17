@@ -1,0 +1,2 @@
+export const DEFAULT_JWT_EXPIRES_IN: number = 3600;
+export const DEFAULT_JWT_REFRESH_TOKEN_EXPIRES_IN: number = 31536000;

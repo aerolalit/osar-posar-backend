@@ -1,0 +1,26 @@
+import { EventDispatcherModule } from './../lib';
+import { TempTokenModule } from './temp-tokens/temp-token.module';
+import { UserModule } from './users/user.module';
+import { AuthModule } from './auth/auth.module';
+import { MongooseModule } from '@nestjs/mongoose';
+import { environment } from './environments/environment';
+import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
+
+@Module({
+  imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+    }),
+    AuthModule,
+    UserModule,
+    EventDispatcherModule,
+    TempTokenModule,
+    MongooseModule.forRoot(environment.mongodb, {
+      useCreateIndex: true,
+      useFindAndModify: false,
+      useNewUrlParser: true,
+    }),
+  ],
+})
+export class AppModule {}
