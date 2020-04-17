@@ -30,10 +30,20 @@ export class TokenGenerationService {
   ): string {
     const user: any = classToPlain<UserTokenInterface>(userToken);
 
-    return this.jwtService.sign({ user }, { expiresIn });
+    return this.jwtService.sign(
+      { user },
+      { expiresIn: this.encodeTime(expiresIn) },
+    );
   }
 
   private encodeRefreshToken(payload: any, expiresIn: number): string {
-    return this.jwtService.sign({ payload }, { expiresIn });
+    return this.jwtService.sign(
+      { payload },
+      { expiresIn: this.encodeTime(expiresIn) },
+    );
+  }
+
+  private encodeTime(seconds: number): string {
+    return seconds + 's';
   }
 }

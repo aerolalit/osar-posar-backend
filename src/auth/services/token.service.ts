@@ -46,8 +46,8 @@ export class TokenService {
     return this.tokenGenerationService.issueToken({
       accessToken: {
         expiresIn:
-          (this.configService.get<number>('JWT_EXPIRES_IN') ||
-            DEFAULT_JWT_EXPIRES_IN) * 1000,
+          this.configService.get<number>('JWT_EXPIRES_IN') ||
+          DEFAULT_JWT_EXPIRES_IN,
         userModel: {
           ...userToken,
           hash: parsedRequest.userAgentHash,
@@ -55,8 +55,8 @@ export class TokenService {
       },
       refreshToken: {
         expiresIn:
-          (this.configService.get<number>('JWT_REFRESH_TOKEN_EXPIRES_IN') ||
-            DEFAULT_JWT_REFRESH_TOKEN_EXPIRES_IN) * 1000,
+          this.configService.get<number>('JWT_REFRESH_TOKEN_EXPIRES_IN') ||
+          DEFAULT_JWT_REFRESH_TOKEN_EXPIRES_IN,
         payload: {
           email: userToken.mobileNumber,
           firstName: userToken.firstName,
