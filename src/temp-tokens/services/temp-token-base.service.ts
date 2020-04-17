@@ -35,11 +35,13 @@ export abstract class TempTokenBaseService {
     });
 
     for (const tempToken of tempTokens) {
-      const hash: string = PasswordEncoder.encodePassword(
-        dto.token,
-        tempToken.salt,
-      );
-      if (PasswordEncoder.isPasswordValid(dto.token, tempToken.salt, hash)) {
+      if (
+        PasswordEncoder.isPasswordValid(
+          dto.token,
+          tempToken.salt,
+          tempToken.token,
+        )
+      ) {
         return tempToken;
       }
     }
