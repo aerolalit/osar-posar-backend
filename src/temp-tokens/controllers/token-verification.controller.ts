@@ -16,6 +16,7 @@ import { UserTokenInterface } from '../../auth';
 
 @ApiTags('verify')
 @Controller('verify')
+@UseGuards(JwtAuthGuard)
 export class TokenVerificationController {
   constructor(
     private readonly mobileTokenService: MobileNoVerificationTokenService,
@@ -23,7 +24,6 @@ export class TokenVerificationController {
 
   @Post()
   @HttpCode(HttpStatus.CREATED)
-  @UseGuards(JwtAuthGuard)
   public async verify(
     @Body() dto: VerifyTempTokenDto,
     @User() userToken: UserTokenInterface,
