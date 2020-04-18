@@ -1,13 +1,8 @@
 import { AccessTokenParamsInterface } from './access-token-params.interface';
+import { RefreshTokenPayloadInterface } from './refresh-token-payload.interface';
 export interface TokensParamsInterface extends AccessTokenParamsInterface {
   refreshToken?: {
-    payload: {
-      tokenId: string;
-      userId: string;
-      firstName: string;
-      lastName: string;
-      email: string;
-    };
+    payload: RefreshTokenPayloadInterface;
     expiresIn: number;
   };
 }

@@ -1,6 +1,6 @@
-import { UserService } from './../../users/services/user.service';
+import { UserService } from './../../users/services';
 import { VerifyTempTokenDto } from './../dtos';
-import { TempTokenModel } from './../models/temp-token.model';
+import { TempTokenModel } from './../models';
 import { TempTokenSchemaName } from './../schemas';
 import {
   MOBILE_NO_EXPIRATION_HOURS,

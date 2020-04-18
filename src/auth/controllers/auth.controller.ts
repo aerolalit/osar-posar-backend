@@ -1,9 +1,13 @@
-import { JwtAuthGuard } from './../guards/jwt-auth.guard';
-import { RequestParser } from '../services/request-parser.service';
-import { RequestFingerPrintInterface } from '../interfaces/request-fingerprint';
-import { FastifyRequestWithIpInterface } from '../interfaces/fastify-request-with-ip.interface';
-import { AuthService } from '../services/auth.service';
-import { LoginRequestDto } from '../dtos/login-request.dto';
+import { RefreshAuthGuard, JwtAuthGuard } from './../guards';
+import { RequestParser, AuthService } from '../services';
+import {
+  RequestFingerPrintInterface,
+  FastifyRequestWithIpInterface,
+  TokenResultInterface,
+  RefreshTokenPayloadInterface,
+  AccessTokenResultInterface,
+} from '../interfaces';
+import { LoginRequestDto } from '../dtos';
 import {
   INVALID_CREDENTIALS_MESSAGE,
   ACCESS_GRANTED,
@@ -18,7 +22,7 @@ import {
   Get,
 } from '@nestjs/common';
 import { ApiResponse, ApiTags } from '@nestjs/swagger';
-import { TokenResultInterface } from '../interfaces';
+import { User } from '../decorator';
 
 @Controller('auth')
 @ApiTags('auth')
@@ -46,9 +50,19 @@ export class AuthController {
     return this.authService.handleLoginRequest(dto, parsedRequest);
   }
 
-  @Get('test')
-  @UseGuards(JwtAuthGuard)
-  public async test(@Req() request: any) {
-    return 'hello world';
+  @Get('refresh')
+  @UseGuards(RefreshAuthGuard)
+  public async refresh(
+    @User() refreshTokenPayload: RefreshTokenPayloadInterface,
+    @Req() request: FastifyRequestWithIpInterface,
+  ): Promise<AccessTokenResultInterface> {
+    const parsedRequest: RequestFingerPrintInterface = RequestParser.parse(
+      request,
+    );
+
+    return this.authService.handleTokenRefreshRequest(
+      refreshTokenPayload,
+      parsedRequest,
+    );
   }
 }
