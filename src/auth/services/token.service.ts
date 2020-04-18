@@ -58,9 +58,9 @@ export class TokenService {
           this.configService.get<number>('JWT_REFRESH_TOKEN_EXPIRES_IN') ||
           DEFAULT_JWT_REFRESH_TOKEN_EXPIRES_IN,
         payload: {
-          email: userToken.mobileNumber,
           firstName: userToken.firstName,
           lastName: userToken.lastName,
+          mobileNumber: userToken.mobileNumber,
           tokenId: refreshToken.id,
           userId: userToken.id,
         },

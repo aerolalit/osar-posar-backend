@@ -1,6 +1,6 @@
 import { PasswordEncoder } from './../../users/tools';
-import { TempTokenSchemaName } from './../schemas/temp-token.schema';
-import { VerifyTempTokenDto } from './../dtos/temp-token.dto';
+import { TempTokenSchemaName } from './../schemas';
+import { VerifyTempTokenDto } from './../dtos';
 import { TempTokenModel } from './../models';
 import { Injectable } from '@nestjs/common';
 import { UserModel } from '../../users';
