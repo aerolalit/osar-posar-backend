@@ -1,13 +1,20 @@
 import { Type } from 'class-transformer';
 import { IdDocumentTypeEnum } from './../../enums';
-import { IsString, IsEnum, IsDate, IsOptional } from 'class-validator';
+import {
+  IsString,
+  IsEnum,
+  IsDate,
+  IsOptional,
+  MinDate,
+  MaxDate,
+} from 'class-validator';
 import { IdentityInfoInterface } from '../../interfaces';
 import { ApiModelPropertyOptional } from '@nestjs/swagger/dist/decorators/api-model-property.decorator';
 
 export class IdentityInfoUpdateDto implements IdentityInfoInterface {
   @ApiModelPropertyOptional()
-  @IsString()
   @IsOptional()
+  @IsString()
   public documentNo: string;
 
   @ApiModelPropertyOptional()
@@ -16,19 +23,33 @@ export class IdentityInfoUpdateDto implements IdentityInfoInterface {
   public documentType: IdDocumentTypeEnum;
 
   @ApiModelPropertyOptional()
-  @IsDate()
   @IsOptional()
+  @IsDate()
   @Type(() => Date)
+  @MinDate(
+    new Date(
+      new Date().getFullYear(),
+      new Date().getMonth(),
+      new Date().getDate(),
+    ),
+  )
   public expiryDate: Date;
 
   @ApiModelPropertyOptional()
-  @IsString()
   @IsOptional()
+  @IsString()
   public issuedBy?: string;
 
   @ApiModelPropertyOptional()
-  @IsDate()
   @IsOptional()
+  @IsDate()
+  @MaxDate(
+    new Date(
+      new Date().getFullYear(),
+      new Date().getMonth(),
+      new Date().getDate(),
+    ),
+  )
   @Type(() => Date)
   public issuedOn: Date;
 }

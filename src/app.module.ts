@@ -1,3 +1,4 @@
+import { DrivingLicenseModule } from './driving-licenses/driving-license.module';
 import { EventDispatcherModule } from './../lib';
 import { TempTokenModule } from './temp-tokens/temp-token.module';
 import { UserModule } from './users/user.module';
@@ -9,10 +10,11 @@ import { ConfigModule } from '@nestjs/config';
 
 @Module({
   imports: [
+    AuthModule,
     ConfigModule.forRoot({
       isGlobal: true,
     }),
-    AuthModule,
+    DrivingLicenseModule,
     UserModule,
     EventDispatcherModule,
     TempTokenModule,

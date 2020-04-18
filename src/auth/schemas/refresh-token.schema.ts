@@ -2,7 +2,7 @@ import { UserSchemaName } from '../../users/schemas';
 import { Schema, Query } from 'mongoose';
 import { v4 as uuid } from 'uuid';
 
-export const RefreshTokenSchemaName: string = 'RefreshToken';
+export const RefreshTokenSchemaName: string = 'refresh-token';
 
 export const RefreshTokenSchema: Schema = new Schema({
   _id: { type: String, default: uuid },
