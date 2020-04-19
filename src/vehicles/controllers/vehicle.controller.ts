@@ -1,3 +1,6 @@
+import { VehicleDeleteVoter } from './../voters/vehicle-delete.voter';
+import { FastifyRequest } from 'fastify';
+import { AbstractController } from './../../../lib';
 import {
   Controller,
   UseGuards,
@@ -7,6 +10,7 @@ import {
   Body,
   Patch,
   Delete,
+  Req,
 } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { JwtAuthGuard } from './../../auth/guards';
@@ -15,12 +19,15 @@ import { CreateVehicleDto, UpdateVehicleDto } from './../dtos';
 import { VehicleInterface } from '../interfaces';
 import { User } from '../../auth/decorator';
 import { UserTokenInterface } from '../../auth';
+import { VehicleCreateVoter } from '../voters';
 
 @ApiTags('vehicles')
 @Controller('user/:userId/vehicles')
 @UseGuards(JwtAuthGuard)
-export class VehicleController {
-  constructor(private readonly vehicleService: VehicleService) {}
+export class VehicleController extends AbstractController {
+  constructor(private readonly vehicleService: VehicleService) {
+    super();
+  }
 
   @Get()
   public async gelAllVehicles(
@@ -38,9 +45,17 @@ export class VehicleController {
 
   @Post()
   public async createVehicle(
+    @Param('userId') userId: string,
     @User() userToken: UserTokenInterface,
     @Body() dto: CreateVehicleDto,
+    @Req() request: FastifyRequest,
   ): Promise<VehicleInterface> {
+    await this.denyAccessUnlessGranted(
+      VehicleCreateVoter.CREATE,
+      userId,
+      request,
+    );
+
     return this.vehicleService.create(userToken.id, dto);
   }
 
@@ -54,9 +69,16 @@ export class VehicleController {
 
   @Delete(':id')
   public async deleteVehicleById(
+    @Param('userId') userId: string,
     @Param('id') vehicleId: string,
-    @User() userToken: UserTokenInterface,
+    @Req() request: FastifyRequest,
   ): Promise<VehicleInterface> {
+    await this.denyAccessUnlessGranted(
+      VehicleDeleteVoter.DELETE,
+      userId,
+      request,
+    );
+
     return this.vehicleService.delete(vehicleId);
   }
 }
