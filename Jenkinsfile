@@ -1,5 +1,5 @@
 pipeline {
-    agent any
+    agent slave_ec2
     stages {
         stage('build') {
             steps {
