@@ -7,15 +7,17 @@ pipeline {
                 sh 'npm run build'
             }
         }
-        parallel {
-            stage('unit:test') {
-                steps {
-                    sh 'npm run test:unit'
+        stage('test'){
+            parallel {
+                stage('unit:test') {
+                    steps {
+                        sh 'npm run test:unit'
+                    }
                 }
-            }
-            stage('lint') {
-                steps {
-                    sh 'npm run lint'
+                stage('lint') {
+                    steps {
+                        sh 'npm run lint'
+                    }
                 }
             }
         }
