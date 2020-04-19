@@ -33,14 +33,27 @@ export class DrivingLicenseController extends AbstractController {
     @Param('userId') userId: string,
     @Req() request: FastifyRequest,
   ): Promise<DrivingLicenseInterface[]> {
+    await this.denyAccessUnlessGranted(
+      DrivingLicenseCreateVoter.READ,
+      userId,
+      request,
+    );
+
     return this.drivingLicenseService.findAllOfUser(userId);
   }
 
   @Get(ID)
   public async getDrivingLicense(
+    @Param('userId') userId: string,
     @Param('id') drivingLicenseId: string,
     @Req() request: FastifyRequest,
   ): Promise<DrivingLicenseInterface> {
+    await this.denyAccessUnlessGranted(
+      DrivingLicenseCreateVoter.READ,
+      userId,
+      request,
+    );
+
     return this.drivingLicenseService.findOneById(drivingLicenseId);
   }
 
@@ -51,7 +64,7 @@ export class DrivingLicenseController extends AbstractController {
     @Req() request: FastifyRequest,
   ): Promise<DrivingLicenseModel> {
     await this.denyAccessUnlessGranted(
-      DrivingLicenseCreateVoter.CREATE,
+      DrivingLicenseCreateVoter.READ,
       userId,
       request,
     );
@@ -61,10 +74,17 @@ export class DrivingLicenseController extends AbstractController {
 
   @Patch(ID)
   public async updateDrivingLicenseDto(
+    @Param('userId') userId: string,
     @Param('id') drivingLicenseId: string,
     @Body() dto: UpdateDrivingLicenseDto,
     @Req() request: FastifyRequest,
   ): Promise<DrivingLicenseInterface> {
+    await this.denyAccessUnlessGranted(
+      DrivingLicenseCreateVoter.READ,
+      userId,
+      request,
+    );
+
     return this.drivingLicenseService.update(drivingLicenseId, dto);
   }
 }

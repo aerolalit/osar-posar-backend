@@ -5,7 +5,7 @@ import { Voter, AbstractVoter } from '../../../lib';
 @Voter()
 @Injectable()
 export class DrivingLicenseCreateVoter extends AbstractVoter {
-  public static readonly CREATE: string = 'driving-license-create';
+  public static readonly READ: string = 'driving-license-read';
 
   constructor() {
     super();
@@ -13,8 +13,7 @@ export class DrivingLicenseCreateVoter extends AbstractVoter {
 
   protected async supports(attribute: string, userId: any): Promise<boolean> {
     return (
-      attribute === DrivingLicenseCreateVoter.CREATE &&
-      typeof userId === 'string'
+      attribute === DrivingLicenseCreateVoter.READ && typeof userId === 'string'
     );
   }
 
