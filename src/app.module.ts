@@ -1,3 +1,4 @@
+import { VehicleModule } from './vehicles/vehicle.module';
 import { JwtAuthModule, EventDispatcherModule } from './../lib';
 import { DrivingLicenseModule } from './driving-licenses/driving-license.module';
 import { TempTokenModule } from './temp-tokens/temp-token.module';
@@ -17,6 +18,7 @@ import { ConfigModule } from '@nestjs/config';
     }),
     DrivingLicenseModule,
     UserModule,
+    VehicleModule,
     EventDispatcherModule,
     TempTokenModule,
     MongooseModule.forRoot(environment.mongodb, {
