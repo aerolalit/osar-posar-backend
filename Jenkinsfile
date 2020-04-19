@@ -10,6 +10,7 @@ pipeline {
             parallel {
                 stage('unit:test') {
                     steps {
+                        sh 'npm install'
                         sh 'npm run test:unit'
                     }
                 }
