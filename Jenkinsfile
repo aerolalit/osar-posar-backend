@@ -1,5 +1,5 @@
 pipeline {
-    agent slave_ec2
+    agent { label 'slave_ec2' }
     stages {
         stage('build') {
             steps {
