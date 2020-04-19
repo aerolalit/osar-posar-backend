@@ -14,7 +14,13 @@ async function bootstrap(): Promise<void> {
     NestFastifyApplication
   >(AppModule, new FastifyAdapter());
 
-  app.useGlobalPipes(new ValidationPipe());
+  app.useGlobalPipes(
+    new ValidationPipe({
+      forbidNonWhitelisted: true,
+      transform: true,
+      whitelist: true,
+    }),
+  );
   app.setGlobalPrefix('/api');
   app.enableCors();
 
