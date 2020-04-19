@@ -1,3 +1,4 @@
+import { AbstractController } from './../../../lib';
 import { FastifyRequest } from 'fastify';
 import { ApiTags } from '@nestjs/swagger';
 import {
@@ -15,14 +16,17 @@ import { DrivingLicenseService } from './../services';
 import { JwtAuthGuard } from './../../auth/guards';
 import { DrivingLicenseInterface } from '../interfaces';
 import { DrivingLicenseModel } from '../models';
+import { DrivingLicenseCreateVoter } from '../voters';
 
 const ID: string = ':id';
 
 @ApiTags('driving-license')
 @Controller('user/:userId/driving-licenses')
 @UseGuards(JwtAuthGuard)
-export class DrivingLicenseController {
-  constructor(private readonly drivingLicenseService: DrivingLicenseService) {}
+export class DrivingLicenseController extends AbstractController {
+  constructor(private readonly drivingLicenseService: DrivingLicenseService) {
+    super();
+  }
 
   @Get()
   public async getAllDrivingLicenses(
@@ -46,6 +50,12 @@ export class DrivingLicenseController {
     @Body() dto: CreateDrivingLicenseDto,
     @Req() request: FastifyRequest,
   ): Promise<DrivingLicenseModel> {
+    await this.denyAccessUnlessGranted(
+      DrivingLicenseCreateVoter.CREATE,
+      userId,
+      request,
+    );
+
     return this.drivingLicenseService.create(userId, dto);
   }
 
