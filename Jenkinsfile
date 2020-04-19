@@ -3,6 +3,7 @@ pipeline {
     stages {
         stage('build') {
             steps {
+                sh 'npm install'
                 sh 'npm run build'
             }
         }
@@ -10,7 +11,6 @@ pipeline {
             parallel {
                 stage('unit:test') {
                     steps {
-                        sh 'npm install'
                         sh 'npm run test:unit'
                     }
                 }
