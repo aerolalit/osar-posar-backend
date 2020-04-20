@@ -44,4 +44,10 @@ export class DrivingLicenseService {
       { new: true },
     );
   }
+
+  public async deleteById(
+    drivingLicenseId: string,
+  ): Promise<DrivingLicenseInterface> {
+    return this.drivingLicenseModel.findByIdAndDelete(drivingLicenseId);
+  }
 }
