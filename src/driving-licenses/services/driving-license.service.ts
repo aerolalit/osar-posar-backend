@@ -38,8 +38,6 @@ export class DrivingLicenseService {
     drivingLicenseId: string,
     dto: UpdateDrivingLicenseDto,
   ): Promise<DrivingLicenseInterface> {
-    console.log(dto);
-    console.log(drivingLicenseId);
     return this.drivingLicenseModel.findByIdAndUpdate(
       drivingLicenseId,
       { $set: dto },

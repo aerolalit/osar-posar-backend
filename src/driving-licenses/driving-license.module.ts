@@ -3,6 +3,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { DrivingLicenseController } from './controllers';
 import { Module } from '@nestjs/common';
 import { DrivingLicenseService } from './services';
+import { DrivingLicenseCreateVoter } from './voters';
 
 @Module({
   controllers: [DrivingLicenseController],
@@ -14,6 +15,6 @@ import { DrivingLicenseService } from './services';
       },
     ]),
   ],
-  providers: [DrivingLicenseService],
+  providers: [DrivingLicenseService, DrivingLicenseCreateVoter],
 })
 export class DrivingLicenseModule {}

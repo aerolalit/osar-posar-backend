@@ -1,5 +1,6 @@
+import { VehicleModule } from './vehicles/vehicle.module';
+import { JwtAuthModule, EventDispatcherModule } from './../lib';
 import { DrivingLicenseModule } from './driving-licenses/driving-license.module';
-import { EventDispatcherModule } from './../lib';
 import { TempTokenModule } from './temp-tokens/temp-token.module';
 import { UserModule } from './users/user.module';
 import { AuthModule } from './auth/auth.module';
@@ -11,11 +12,13 @@ import { ConfigModule } from '@nestjs/config';
 @Module({
   imports: [
     AuthModule,
+    JwtAuthModule,
     ConfigModule.forRoot({
       isGlobal: true,
     }),
     DrivingLicenseModule,
     UserModule,
+    VehicleModule,
     EventDispatcherModule,
     TempTokenModule,
     MongooseModule.forRoot(environment.mongodb, {

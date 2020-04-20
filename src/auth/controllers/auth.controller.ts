@@ -1,4 +1,4 @@
-import { RefreshAuthGuard, JwtAuthGuard } from './../guards';
+import { RefreshAuthGuard } from './../guards';
 import { RequestParser, AuthService } from '../services';
 import {
   RequestFingerPrintInterface,
