@@ -1,4 +1,5 @@
-import { AbstractController } from './../../../lib';
+import { DrivingLicenseSchemaName } from './../schemas';
+import { AbstractController, ParamModel } from './../../../lib';
 import { FastifyRequest } from 'fastify';
 import { ApiTags } from '@nestjs/swagger';
 import {
@@ -46,6 +47,8 @@ export class DrivingLicenseController extends AbstractController {
   public async getDrivingLicense(
     @Param('userId') userId: string,
     @Param('id') drivingLicenseId: string,
+    @ParamModel(':id', DrivingLicenseSchemaName, true)
+    drivingLicense: DrivingLicenseModel,
     @Req() request: FastifyRequest,
   ): Promise<DrivingLicenseInterface> {
     await this.denyAccessUnlessGranted(

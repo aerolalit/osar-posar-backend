@@ -1,4 +1,4 @@
-import { VehicleDeleteVoter } from './../voters/vehicle-delete.voter';
+import { VehicleDeleteVoter } from './../voters';
 import { FastifyRequest } from 'fastify';
 import { AbstractController } from './../../../lib';
 import {
