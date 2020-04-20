@@ -1,9 +1,13 @@
+import { Module } from '@nestjs/common';
+import { MongooseModule } from '@nestjs/mongoose';
 import { VehicleService } from './services';
 import { VehicleSchemaName, VehicleSchema } from './schemas';
 import { VehicleController } from './controllers';
-import { Module } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
-import { VehicleCreateVoter, VehicleDeleteVoter } from './voters';
+import {
+  VehicleCreateVoter,
+  VehicleDeleteVoter,
+  VehicleUpdateVoter,
+} from './voters';
 
 @Module({
   controllers: [VehicleController],
@@ -15,6 +19,11 @@ import { VehicleCreateVoter, VehicleDeleteVoter } from './voters';
       },
     ]),
   ],
-  providers: [VehicleService, VehicleCreateVoter, VehicleDeleteVoter],
+  providers: [
+    VehicleService,
+    VehicleCreateVoter,
+    VehicleDeleteVoter,
+    VehicleUpdateVoter,
+  ],
 })
 export class VehicleModule {}
