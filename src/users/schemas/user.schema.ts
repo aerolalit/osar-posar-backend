@@ -15,3 +15,13 @@ export const UserSchema: Schema = new Schema({
   password: { type: String },
   salt: { type: String },
 });
+
+UserSchema.methods.toJSON = function(): any {
+  const obj: any = this.toObject();
+  if (obj.password) {
+    delete obj.password;
+    delete obj.salt;
+  }
+
+  return obj;
+};

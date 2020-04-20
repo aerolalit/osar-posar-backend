@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { Voter, AbstractVoter } from '../../../lib';
-import { DrivingLicenseModel } from './../models';
-import { DrivingLicenseInterface } from './../interfaces';
-import { AccessTokenPayload } from './../../auth/dtos';
+import { DrivingLicenseModel } from '../models';
+import { DrivingLicenseInterface } from '../interfaces';
+import { AccessTokenPayload } from '../../auth/dtos';
 
 @Voter()
 @Injectable()

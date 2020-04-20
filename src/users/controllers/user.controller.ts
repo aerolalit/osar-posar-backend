@@ -1,12 +1,3 @@
-import { RequestParser } from './../../auth/services';
-import {
-  FastifyRequestWithIpInterface,
-  RequestFingerPrintInterface,
-  TokenResultInterface,
-} from './../../auth/interfaces';
-import { ApiTags } from '@nestjs/swagger';
-import { RegistrationService, UserService } from '../services';
-import { RegisterUserDto } from '../dtos';
 import {
   Controller,
   Post,
@@ -14,12 +5,32 @@ import {
   HttpCode,
   Body,
   Req,
+  Get,
+  UseGuards,
 } from '@nestjs/common';
+import { ApiTags } from '@nestjs/swagger';
+import { ParamModel } from '../../../lib';
+import { UserSchemaName } from './../schemas';
+import { JwtAuthGuard } from './../../auth/guards';
+import { RequestParser } from './../../auth/services';
+import {
+  FastifyRequestWithIpInterface,
+  RequestFingerPrintInterface,
+  TokenResultInterface,
+  UserTokenInterface,
+} from './../../auth/interfaces';
+import { RegistrationService, UserService } from '../services';
+import { RegisterUserDto } from '../dtos';
+import { User } from '../../auth/decorator';
+import { UserInterface } from '../interfaces';
 
 @ApiTags('user')
 @Controller('user')
 export class UserController {
-  constructor(private readonly registrationService: RegistrationService) {}
+  constructor(
+    private readonly registrationService: RegistrationService,
+    private readonly userService: UserService,
+  ) {}
 
   @Post('register')
   @HttpCode(HttpStatus.CREATED)
@@ -32,5 +43,21 @@ export class UserController {
     );
 
     return this.registrationService.register(dto, parsedRequest);
+  }
+
+  @Get()
+  @UseGuards(JwtAuthGuard)
+  public async getOwnerInfo(
+    @User() userToken: UserTokenInterface,
+  ): Promise<UserInterface> {
+    return this.userService.findOneById(userToken.id);
+  }
+
+  @Get(':id')
+  @UseGuards(JwtAuthGuard)
+  public async getUser(
+    @ParamModel(':id', UserSchemaName) user: UserInterface,
+  ): Promise<UserInterface> {
+    return user;
   }
 }
