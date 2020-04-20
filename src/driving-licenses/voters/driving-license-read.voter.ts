@@ -1,6 +1,6 @@
-import { UserInterface } from './../../users/interfaces';
-import { UserModel } from './../../users/models';
-import { AccessTokenPayload } from './../../auth/dtos/access-token-payload.dto';
+import { DrivingLicenseModel } from './../models';
+import { DrivingLicenseInterface } from './../interfaces';
+import { AccessTokenPayload } from './../../auth/dtos';
 import { Injectable } from '@nestjs/common';
 import { Voter, AbstractVoter } from '../../../lib';
 
@@ -13,25 +13,30 @@ export class DrivingLicenseReadVoter extends AbstractVoter {
     super();
   }
 
-  protected async supports(attribute: string, user: any): Promise<boolean> {
+  protected async supports(
+    attribute: string,
+    drivingLicense: any,
+  ): Promise<boolean> {
     return (
       attribute === DrivingLicenseReadVoter.READ &&
-      DrivingLicenseReadVoter.isUser(user)
+      DrivingLicenseReadVoter.isDrivingLicense(drivingLicense)
     );
   }
 
   protected async voteOnAttribute(
     attribute: string,
-    user: UserModel,
+    drivingLicense: DrivingLicenseModel,
     request: any,
   ): Promise<boolean> {
     const userToken: AccessTokenPayload = request.user;
-    if (userToken.id === user.id) {
+    if (userToken.id === drivingLicense.user) {
       return true;
     }
   }
 
-  private static isUser(subject: any): subject is UserInterface {
-    return subject.mobileNumber !== undefined;
+  private static isDrivingLicense(
+    subject: any,
+  ): subject is DrivingLicenseInterface {
+    return subject.user !== undefined;
   }
 }

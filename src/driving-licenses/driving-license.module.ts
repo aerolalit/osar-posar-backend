@@ -1,10 +1,14 @@
-import { DrivingLicenseReadVoter } from './voters/driving-license-read.voter';
-import { DrivingLicenseSchema, DrivingLicenseSchemaName } from './schemas';
-import { MongooseModule } from '@nestjs/mongoose';
-import { DrivingLicenseController } from './controllers';
 import { Module } from '@nestjs/common';
+import { MongooseModule } from '@nestjs/mongoose';
+import { DrivingLicenseSchema, DrivingLicenseSchemaName } from './schemas';
+import { DrivingLicenseController } from './controllers';
 import { DrivingLicenseService } from './services';
-import { DrivingLicenseCreateVoter } from './voters';
+import {
+  DrivingLicenseCreateVoter,
+  DrivingLicenseReadAllVoter,
+  DrivingLicenseReadVoter,
+  DrivingLicenseUpdateVoter,
+} from './voters';
 
 @Module({
   controllers: [DrivingLicenseController],
@@ -20,6 +24,8 @@ import { DrivingLicenseCreateVoter } from './voters';
     DrivingLicenseService,
     DrivingLicenseCreateVoter,
     DrivingLicenseReadVoter,
+    DrivingLicenseReadAllVoter,
+    DrivingLicenseUpdateVoter,
   ],
 })
 export class DrivingLicenseModule {}
