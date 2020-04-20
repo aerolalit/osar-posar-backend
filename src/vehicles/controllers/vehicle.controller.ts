@@ -33,6 +33,7 @@ export class VehicleController extends AbstractController {
   public async gelAllVehicles(
     @Param('userId') userId: string,
   ): Promise<VehicleInterface[]> {
+    console.log();
     return this.vehicleService.findAllByUserId(userId);
   }
 
