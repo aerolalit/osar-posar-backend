@@ -1,3 +1,5 @@
+import { UserModel } from './../../users/models';
+import { UserSchemaName } from './../../users/schemas';
 import { DrivingLicenseSchemaName } from './../schemas';
 import { AbstractController, ParamModel } from './../../../lib';
 import { FastifyRequest } from 'fastify';
@@ -6,7 +8,6 @@ import {
   Controller,
   UseGuards,
   Get,
-  Param,
   Post,
   Body,
   Patch,
@@ -17,7 +18,7 @@ import { DrivingLicenseService } from './../services';
 import { JwtAuthGuard } from './../../auth/guards';
 import { DrivingLicenseInterface } from '../interfaces';
 import { DrivingLicenseModel } from '../models';
-import { DrivingLicenseCreateVoter } from '../voters';
+import { DrivingLicenseCreateVoter, DrivingLicenseReadVoter } from '../voters';
 
 const ID: string = ':id';
 
@@ -31,63 +32,63 @@ export class DrivingLicenseController extends AbstractController {
 
   @Get()
   public async getAllDrivingLicenses(
-    @Param('userId') userId: string,
+    @ParamModel(':userId', UserSchemaName) user: UserModel,
     @Req() request: FastifyRequest,
   ): Promise<DrivingLicenseInterface[]> {
     await this.denyAccessUnlessGranted(
-      DrivingLicenseCreateVoter.READ,
-      userId,
+      DrivingLicenseReadVoter.READ,
+      user,
       request,
     );
 
-    return this.drivingLicenseService.findAllOfUser(userId);
+    return this.drivingLicenseService.findAllOfUser(user.id);
   }
 
   @Get(ID)
   public async getDrivingLicense(
-    @Param('userId') userId: string,
-    @Param('id') drivingLicenseId: string,
+    @ParamModel(':userId', UserSchemaName) user: UserModel,
     @ParamModel(':id', DrivingLicenseSchemaName, true)
     drivingLicense: DrivingLicenseModel,
     @Req() request: FastifyRequest,
-  ): Promise<DrivingLicenseInterface> {
+  ): Promise<DrivingLicenseModel> {
     await this.denyAccessUnlessGranted(
-      DrivingLicenseCreateVoter.READ,
-      userId,
+      DrivingLicenseReadVoter.READ,
+      user,
       request,
     );
 
-    return this.drivingLicenseService.findOneById(drivingLicenseId);
+    return drivingLicense;
   }
 
   @Post()
   public async createDrivingLicense(
-    @Param('userId') userId: string,
+    @ParamModel(':userId', UserSchemaName) user: UserModel,
     @Body() dto: CreateDrivingLicenseDto,
     @Req() request: FastifyRequest,
   ): Promise<DrivingLicenseModel> {
     await this.denyAccessUnlessGranted(
-      DrivingLicenseCreateVoter.READ,
-      userId,
+      DrivingLicenseCreateVoter.CREATE,
+      user,
       request,
     );
 
-    return this.drivingLicenseService.create(userId, dto);
+    return this.drivingLicenseService.create(user.id, dto);
   }
 
   @Patch(ID)
   public async updateDrivingLicenseDto(
-    @Param('userId') userId: string,
-    @Param('id') drivingLicenseId: string,
+    @ParamModel(':userId', UserSchemaName) user: UserModel,
+    @ParamModel(':id', DrivingLicenseSchemaName)
+    drivingLicense: DrivingLicenseModel,
     @Body() dto: UpdateDrivingLicenseDto,
     @Req() request: FastifyRequest,
   ): Promise<DrivingLicenseInterface> {
     await this.denyAccessUnlessGranted(
-      DrivingLicenseCreateVoter.READ,
-      userId,
+      DrivingLicenseCreateVoter.CREATE,
+      user,
       request,
     );
 
-    return this.drivingLicenseService.update(drivingLicenseId, dto);
+    return this.drivingLicenseService.update(drivingLicense.id, dto);
   }
 }

@@ -1,6 +1,7 @@
+import { Injectable } from '@nestjs/common';
+import { VehicleModel } from './../models';
 import { AccessTokenPayload } from './../../auth';
 import { Voter, AbstractVoter } from '../../../lib';
-import { Injectable } from '@nestjs/common';
 
 @Voter()
 @Injectable()
@@ -15,12 +16,11 @@ export class VehicleDeleteVoter extends AbstractVoter {
 
   protected async voteOnAttribute(
     attribute: string,
-    userId: string,
+    vehicle: VehicleModel,
     request: any,
   ): Promise<boolean> {
-    // TODO check if the vehicle belongs to user
-    const user: AccessTokenPayload = request.user;
-    if (user.id === userId) {
+    const userToken: AccessTokenPayload = request.user;
+    if (userToken.id === vehicle.owner) {
       return true;
     }
   }
