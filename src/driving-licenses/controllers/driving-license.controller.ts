@@ -1,7 +1,3 @@
-import { UserModel } from './../../users/models';
-import { UserSchemaName } from './../../users/schemas';
-import { DrivingLicenseSchemaName } from './../schemas';
-import { AbstractController, ParamModel } from './../../../lib';
 import { FastifyRequest } from 'fastify';
 import { ApiTags } from '@nestjs/swagger';
 import {
@@ -13,12 +9,21 @@ import {
   Patch,
   Req,
 } from '@nestjs/common';
+import { AbstractController, ParamModel } from './../../../lib';
+import { UserModel } from './../../users/models';
+import { UserSchemaName } from './../../users/schemas';
+import { DrivingLicenseSchemaName } from './../schemas';
 import { CreateDrivingLicenseDto, UpdateDrivingLicenseDto } from './../dtos';
 import { DrivingLicenseService } from './../services';
 import { JwtAuthGuard } from './../../auth/guards';
 import { DrivingLicenseInterface } from '../interfaces';
 import { DrivingLicenseModel } from '../models';
-import { DrivingLicenseCreateVoter, DrivingLicenseReadVoter } from '../voters';
+import {
+  DrivingLicenseCreateVoter,
+  DrivingLicenseReadVoter,
+  DrivingLicenseUpdateVoter,
+  DrivingLicenseReadAllVoter,
+} from '../voters';
 
 const ID: string = ':id';
 
@@ -36,7 +41,7 @@ export class DrivingLicenseController extends AbstractController {
     @Req() request: FastifyRequest,
   ): Promise<DrivingLicenseInterface[]> {
     await this.denyAccessUnlessGranted(
-      DrivingLicenseReadVoter.READ,
+      DrivingLicenseReadAllVoter.READALL,
       user,
       request,
     );
@@ -46,14 +51,13 @@ export class DrivingLicenseController extends AbstractController {
 
   @Get(ID)
   public async getDrivingLicense(
-    @ParamModel(':userId', UserSchemaName) user: UserModel,
-    @ParamModel(':id', DrivingLicenseSchemaName, true)
+    @ParamModel({ _id: ':id', user: ':userId' }, DrivingLicenseSchemaName)
     drivingLicense: DrivingLicenseModel,
     @Req() request: FastifyRequest,
   ): Promise<DrivingLicenseModel> {
     await this.denyAccessUnlessGranted(
       DrivingLicenseReadVoter.READ,
-      user,
+      drivingLicense,
       request,
     );
 
@@ -77,15 +81,14 @@ export class DrivingLicenseController extends AbstractController {
 
   @Patch(ID)
   public async updateDrivingLicenseDto(
-    @ParamModel(':userId', UserSchemaName) user: UserModel,
-    @ParamModel(':id', DrivingLicenseSchemaName)
+    @ParamModel({ _id: ':id', user: ':userId' }, DrivingLicenseSchemaName)
     drivingLicense: DrivingLicenseModel,
     @Body() dto: UpdateDrivingLicenseDto,
     @Req() request: FastifyRequest,
   ): Promise<DrivingLicenseInterface> {
     await this.denyAccessUnlessGranted(
-      DrivingLicenseCreateVoter.CREATE,
-      user,
+      DrivingLicenseUpdateVoter.UPDATE,
+      drivingLicense,
       request,
     );
 
