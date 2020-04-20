@@ -25,10 +25,10 @@ async function bootstrap(): Promise<void> {
   app.enableCors();
 
   const options: any = new DocumentBuilder()
-    .setTitle('Test api')
+    .setTitle('osar-posar api')
+    .setDescription('Built with ❤️ from 🇩🇪')
     .setVersion('1.0')
     .setBasePath('/api/')
-    .addTag('test')
     .addBearerAuth()
     .build();
   const document: any = SwaggerModule.createDocument(app, options);
