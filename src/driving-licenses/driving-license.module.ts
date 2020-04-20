@@ -8,6 +8,7 @@ import {
   DrivingLicenseReadAllVoter,
   DrivingLicenseReadVoter,
   DrivingLicenseUpdateVoter,
+  DrivingLicenseDeleteVoter,
 } from './voters';
 
 @Module({
@@ -26,6 +27,7 @@ import {
     DrivingLicenseReadVoter,
     DrivingLicenseReadAllVoter,
     DrivingLicenseUpdateVoter,
+    DrivingLicenseDeleteVoter,
   ],
 })
 export class DrivingLicenseModule {}

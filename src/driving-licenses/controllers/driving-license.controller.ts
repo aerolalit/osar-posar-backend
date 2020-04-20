@@ -1,5 +1,3 @@
-import { FastifyRequest } from 'fastify';
-import { ApiTags } from '@nestjs/swagger';
 import {
   Controller,
   UseGuards,
@@ -8,7 +6,10 @@ import {
   Body,
   Patch,
   Req,
+  Delete,
 } from '@nestjs/common';
+import { FastifyRequest } from 'fastify';
+import { ApiTags } from '@nestjs/swagger';
 import { AbstractController, ParamModel } from './../../../lib';
 import { UserModel } from './../../users/models';
 import { UserSchemaName } from './../../users/schemas';
@@ -23,6 +24,7 @@ import {
   DrivingLicenseReadVoter,
   DrivingLicenseUpdateVoter,
   DrivingLicenseReadAllVoter,
+  DrivingLicenseDeleteVoter,
 } from '../voters';
 
 const ID: string = ':id';
@@ -80,7 +82,7 @@ export class DrivingLicenseController extends AbstractController {
   }
 
   @Patch(ID)
-  public async updateDrivingLicenseDto(
+  public async updateDrivingLicense(
     @ParamModel({ _id: ':id', user: ':userId' }, DrivingLicenseSchemaName)
     drivingLicense: DrivingLicenseModel,
     @Body() dto: UpdateDrivingLicenseDto,
@@ -93,5 +95,20 @@ export class DrivingLicenseController extends AbstractController {
     );
 
     return this.drivingLicenseService.update(drivingLicense.id, dto);
+  }
+
+  @Delete(ID)
+  public async deleteDrivingLicense(
+    @ParamModel({ _id: ':id', user: ':userId' }, DrivingLicenseSchemaName)
+    drivingLicense: DrivingLicenseModel,
+    @Req() request: FastifyRequest,
+  ): Promise<DrivingLicenseInterface> {
+    await this.denyAccessUnlessGranted(
+      DrivingLicenseDeleteVoter.DELETE,
+      drivingLicense,
+      request,
+    );
+
+    return this.drivingLicenseService.deleteById(drivingLicense.id);
   }
 }

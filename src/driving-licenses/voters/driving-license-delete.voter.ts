@@ -1,13 +1,13 @@
-import { Injectable } from '@nestjs/common';
-import { Voter, AbstractVoter } from '../../../lib';
 import { DrivingLicenseModel } from './../models';
 import { DrivingLicenseInterface } from './../interfaces';
 import { AccessTokenPayload } from './../../auth/dtos';
+import { Injectable } from '@nestjs/common';
+import { Voter, AbstractVoter } from '../../../lib';
 
 @Voter()
 @Injectable()
-export class DrivingLicenseUpdateVoter extends AbstractVoter {
-  public static readonly UPDATE: string = 'driving-license-update';
+export class DrivingLicenseDeleteVoter extends AbstractVoter {
+  public static readonly DELETE: string = 'driving-license-delete';
 
   constructor() {
     super();
@@ -18,8 +18,8 @@ export class DrivingLicenseUpdateVoter extends AbstractVoter {
     drivingLicense: any,
   ): Promise<boolean> {
     return (
-      attribute === DrivingLicenseUpdateVoter.UPDATE &&
-      DrivingLicenseUpdateVoter.isDrivingLicense(drivingLicense)
+      attribute === DrivingLicenseDeleteVoter.DELETE &&
+      DrivingLicenseDeleteVoter.isDrivingLicense(drivingLicense)
     );
   }
 
