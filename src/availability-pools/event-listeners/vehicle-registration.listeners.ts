@@ -15,7 +15,6 @@ export class VehicleRegistrationListner {
     vehicle: VehicleModel,
     driver: string,
   ): Promise<void> {
-    console.log(vehicle);
     await this.availabilityPoolService.createAvailability(
       vehicle,
       driver,

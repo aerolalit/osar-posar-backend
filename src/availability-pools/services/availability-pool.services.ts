@@ -49,23 +49,14 @@ export class AvailabilityPoolService {
       combinedBlockedTimeWindows,
     );
 
-    const resultTimeWindows: AvailabilityPoolInterface[] = []
-      .concat(
-        this.createAvailablityPoolEntries(
-          combinedAvailableTimeWindows,
-          AvailabilityTypeEnum.Available,
-          driver,
-          vehicle,
-        ),
-      )
-      .concat(
-        this.createAvailablityPoolEntries(
-          combinedAvailableTimeWindows,
-          AvailabilityTypeEnum.Blocked,
-          driver,
-          vehicle,
-        ),
-      );
+    const resultTimeWindows: AvailabilityPoolInterface[] = [].concat(
+      this.createAvailablityPoolEntries(
+        combinedAvailableTimeWindows,
+        AvailabilityTypeEnum.Available,
+        driver,
+        vehicle,
+      ),
+    );
 
     return this.availabilityPoolModel.insertMany(resultTimeWindows);
   }
