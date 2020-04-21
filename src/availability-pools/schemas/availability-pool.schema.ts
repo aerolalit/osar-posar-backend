@@ -17,7 +17,7 @@ export const AvailabilityPoolSchema: Schema = new Schema({
   },
   driver: { type: String, ref: UserSchemaName, required: true },
   endTime: { type: Date, required: true },
-  location: { type: GeoSchema, required: true },
+  loc: { type: GeoSchema, required: true },
   startTime: { type: Date, required: true },
   vehicle: { type: String, ref: VehicleSchemaName, required: true },
   vehicleType: {
