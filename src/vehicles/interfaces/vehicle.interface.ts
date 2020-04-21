@@ -1,5 +1,11 @@
 import { UserInterface } from './../../users/interfaces';
-import { LengthUnitEnum, WeightUnitEnum } from './../../../common';
+import {
+  LengthUnitEnum,
+  WeightUnitEnum,
+  VehicleTypeEnum,
+  GeoPointInterface,
+} from './../../../common';
+
 export interface VehicleInterface {
   brand?: string;
   capacity?: VehicleCapacityInterface;
@@ -8,7 +14,10 @@ export interface VehicleInterface {
   modelNo?: string;
   name: string;
   owner: string | UserInterface;
+  parkingLoc: GeoPointInterface;
   plateNumber: string;
+  recentLoc: GeoPointInterface;
+  vehicleType: VehicleTypeEnum;
 }
 
 interface VehicleCapacityInterface {

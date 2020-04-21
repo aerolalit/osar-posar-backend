@@ -1,11 +1,24 @@
+import {
+  VehicleTypeEnum,
+  GeoPointValidatorFunction,
+  GeoPointInterface,
+} from './../../../common';
 import { VehicleMaxWeightDto } from './vehicle-max-weight.dto';
 import { VehicleCapacityDto } from './vehicle-capacity.dto';
-import { IsString, IsOptional, ValidateNested } from 'class-validator';
+import {
+  IsString,
+  IsOptional,
+  ValidateNested,
+  IsEnum,
+  Allow,
+  IsNotEmptyObject,
+  IsNotEmpty,
+} from 'class-validator';
 import {
   ApiModelPropertyOptional,
   ApiModelProperty,
 } from '@nestjs/swagger/dist/decorators/api-model-property.decorator';
-import { Type } from 'class-transformer';
+import { Type, Transform } from 'class-transformer';
 
 export class CreateVehicleDto {
   @ApiModelPropertyOptional()
@@ -37,4 +50,14 @@ export class CreateVehicleDto {
   @ApiModelProperty()
   @IsString()
   public plateNumber: string;
+
+  @ApiModelProperty()
+  @IsEnum(VehicleTypeEnum)
+  public vehicleType: VehicleTypeEnum;
+
+  @ApiModelProperty()
+  @Allow()
+  @IsNotEmptyObject()
+  @Transform(GeoPointValidatorFunction)
+  public parkingLoc: GeoPointInterface;
 }

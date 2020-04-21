@@ -1,18 +1,20 @@
-import { UpdateVehicleDto } from './../dtos/update-vehicle.dto';
-import { CreateVehicleDto } from './../dtos';
-import { VehicleModel } from './../models';
-import { VehicleSchemaName } from './../schemas';
+import { EventDispatcher } from './../../../lib';
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import * as $ from 'mongo-dot-notation';
+import { CreateVehicleDto, UpdateVehicleDto } from './../dtos';
+import { VehicleModel } from './../models';
+import { VehicleSchemaName } from './../schemas';
 import { VehicleInterface } from '../interfaces';
+import { VEHICLE_REGISTRATION_EVENT } from '../constants';
 
 @Injectable()
 export class VehicleService {
   constructor(
     @InjectModel(VehicleSchemaName)
     private readonly vehicleModel: Model<VehicleModel>,
+    private readonly eventDispatcher: EventDispatcher,
   ) {}
 
   public async findAllByUserId(userId: string): Promise<VehicleInterface[]> {
@@ -29,7 +31,19 @@ export class VehicleService {
     userId: string,
     dto: CreateVehicleDto,
   ): Promise<VehicleModel> {
-    return this.vehicleModel.create({ ...dto, owner: userId });
+    const vehicle: VehicleModel = await this.vehicleModel.create({
+      ...dto,
+      drivers: [userId],
+      owner: userId,
+    });
+
+    await this.eventDispatcher.dispatch(
+      VEHICLE_REGISTRATION_EVENT,
+      vehicle,
+      userId,
+    );
+
+    return vehicle;
   }
 
   public async update(

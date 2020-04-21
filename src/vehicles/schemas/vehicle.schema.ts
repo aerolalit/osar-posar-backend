@@ -1,3 +1,6 @@
+import { GeoPointSchema } from './../../../common/schemas/geo-point.schema';
+import { GeoSchema } from '../../../common/schemas/geo-shema.schema';
+import { VehicleTypeEnum } from './../../../common/enums/vehicle-type.enum';
 import { Schema } from 'mongoose';
 import { v4 as uuid } from 'uuid';
 import { UserSchemaName } from './../../users/schemas';
@@ -15,5 +18,12 @@ export const VehicleSchema: Schema = new Schema({
   modelNo: { type: String },
   name: { type: String, required: true },
   owner: { type: String, required: true, ref: UserSchemaName },
+  parkingLoc: { type: GeoPointSchema },
   plateNumber: { type: String, required: true },
-});
+  recentLoc: { type: GeoPointSchema },
+  vehicleType: {
+    enum: Object.values(VehicleTypeEnum),
+    required: true,
+    type: String,
+  },
+}).index({ parkingLoc: '2dsphere' });

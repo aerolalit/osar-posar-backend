@@ -1,16 +1,7 @@
-import { VehicleUpdateVoter } from './../voters/vehicle-update.voter';
-import { VehicleModel } from './../models/vehicle.model';
-import { VehicleSchemaName } from './../schemas/vehicle.schema';
-import { UserSchemaName } from './../../users/schemas/user.schema';
-import { UserModel } from './../../users/models/user.model';
-import { VehicleDeleteVoter } from './../voters';
-import { FastifyRequest } from 'fastify';
-import { AbstractController, ParamModel } from './../../../lib';
 import {
   Controller,
   UseGuards,
   Get,
-  Param,
   Post,
   Body,
   Patch,
@@ -19,14 +10,18 @@ import {
   BadRequestException,
 } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
+import { VehicleModel } from './../models';
+import { VehicleSchemaName } from './../schemas';
+import { UserSchemaName } from './../../users/schemas';
+import { UserModel } from './../../users/models';
+import { VehicleDeleteVoter } from './../voters';
+import { FastifyRequest } from 'fastify';
+import { AbstractController, ParamModel } from './../../../lib';
 import { JwtAuthGuard } from './../../auth/guards';
 import { VehicleService } from './../services';
 import { CreateVehicleDto, UpdateVehicleDto } from './../dtos';
 import { VehicleInterface } from '../interfaces';
-import { User } from '../../auth/decorator';
-import { UserTokenInterface } from '../../auth';
-import { VehicleCreateVoter } from '../voters';
-import { request } from 'http';
+import { VehicleCreateVoter, VehicleUpdateVoter } from '../voters';
 
 @ApiTags('vehicles')
 @Controller('user/:userId/vehicles')
