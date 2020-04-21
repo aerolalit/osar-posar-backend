@@ -1,10 +1,9 @@
 import { Schema } from 'mongoose';
 import { v4 as uuid } from 'uuid';
-import { VehicleTypeEnum } from './../../../common';
+import { VehicleTypeEnum, GeoSchema } from './../../../common';
 import { AvailabilityTypeEnum } from './../enums';
 import { VehicleSchemaName } from './../../vehicles/schemas';
 import { UserSchemaName } from './../../users/schemas';
-import { GeoSchema } from './geo-shema.schema';
 
 export const AvailabilityPoolSchemaName: string = 'availability-pool';
 

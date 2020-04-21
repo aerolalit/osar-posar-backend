@@ -1,2 +1,2 @@
 export * from './availability-pool.interface';
-export * from './geo-point.interface';
+export * from './time-window.interface';

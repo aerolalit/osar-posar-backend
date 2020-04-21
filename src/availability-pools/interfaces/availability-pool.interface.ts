@@ -1,14 +1,13 @@
-import { VehicleTypeEnum } from './../../../common/enums';
+import { TimeWindowInterface } from './time-window.interface';
+import { VehicleTypeEnum, GeoCoordinateTypeEnum } from './../../../common';
 import { VehicleInterface } from './../../vehicles/interfaces';
-import { GeoCoordinateTypeEnum, AvailabilityTypeEnum } from '../enums';
+import { AvailabilityTypeEnum } from '../enums';
 import { UserInterface } from '../../users/interfaces';
 
-export interface AvailabilityPoolInterface {
+export interface AvailabilityPoolInterface extends TimeWindowInterface {
   availability: AvailabilityTypeEnum;
   driver: string | UserInterface;
-  endTime: Date;
   loc: GeoInterface;
-  startTime: Date;
   vehicle: string | VehicleInterface;
   vehicleType: VehicleTypeEnum;
 }

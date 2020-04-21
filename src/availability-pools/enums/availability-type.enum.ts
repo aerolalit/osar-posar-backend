@@ -1,5 +1,6 @@
 export enum AvailabilityTypeEnum {
   Available = 'AVAILABLE',
-  NotAvailable = 'NOT_AVAILABLE',
+  Blocked = 'BLOCKED',
+  Booked = 'BOOKED',
   PartiallyAvailable = 'PARTIALLY_AVAILABLE',
 }
