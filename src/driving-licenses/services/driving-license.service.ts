@@ -6,7 +6,7 @@ import { EventDispatcher } from './../../../lib';
 import { DrivingLicenseSchemaName } from './../schemas';
 import { UpdateDrivingLicenseDto } from './../dtos/update-driving-license.dto';
 import { CreateDrivingLicenseDto } from './../dtos';
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotAcceptableException } from '@nestjs/common';
 import { Model } from 'mongoose';
 import { DrivingLicenseModel } from '../models';
 import { DrivingLicenseInterface } from '../interfaces';
@@ -24,6 +24,12 @@ export class DrivingLicenseService {
     userId: string,
     dto: CreateDrivingLicenseDto,
   ): Promise<DrivingLicenseModel> {
+    if (await this.drivingLicenseModel.findOne({ user: userId })) {
+      throw new NotAcceptableException(
+        'only one driving license registration allowed for now!',
+      );
+    }
+
     return this.drivingLicenseModel.create({
       ...dto,
       user: userId,

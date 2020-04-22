@@ -1,5 +1,5 @@
 import { EventDispatcher } from './../../../lib';
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotAcceptableException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import * as $ from 'mongo-dot-notation';
@@ -31,6 +31,12 @@ export class VehicleService {
     userId: string,
     dto: CreateVehicleDto,
   ): Promise<VehicleModel> {
+    if (await this.vehicleModel.findOne({ owner: userId })) {
+      throw new NotAcceptableException(
+        'Only one vehicle per owner allowed for now',
+      );
+    }
+
     const vehicle: VehicleModel = await this.vehicleModel.create({
       ...dto,
       drivers: [userId],
