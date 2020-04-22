@@ -7,6 +7,7 @@ import {
   Patch,
   Req,
   Delete,
+  BadRequestException,
 } from '@nestjs/common';
 import { FastifyRequest } from 'fastify';
 import { ApiTags } from '@nestjs/swagger';
@@ -79,6 +80,56 @@ export class DrivingLicenseController extends AbstractController {
     );
 
     return this.drivingLicenseService.create(user.id, dto);
+  }
+
+  @Post(':id/request-verification')
+  public async requestVerification(
+    @ParamModel({ _id: ':id', user: ':userId' }, DrivingLicenseSchemaName)
+    drivingLicense: DrivingLicenseModel,
+    @Req() request: FastifyRequest,
+  ): Promise<DrivingLicenseInterface> {
+    await this.denyAccessUnlessGranted(
+      DrivingLicenseUpdateVoter.UPDATE,
+      drivingLicense,
+      request,
+    );
+
+    if (drivingLicense.isVerified) {
+      throw new BadRequestException(
+        `driving license with id ${drivingLicense.id} is already verified`,
+      );
+    } else if (drivingLicense.verificationRequested) {
+      throw new BadRequestException(
+        `Verification already requested for driving license with id ${drivingLicense.id}`,
+      );
+    }
+
+    return this.drivingLicenseService.requestVerification(drivingLicense);
+  }
+
+  @Post(':id/cancel-verification-request')
+  public async cancelVerificationRequest(
+    @ParamModel({ _id: ':id', user: ':userId' }, DrivingLicenseSchemaName)
+    drivingLicense: DrivingLicenseModel,
+    @Req() request: FastifyRequest,
+  ): Promise<DrivingLicenseInterface> {
+    await this.denyAccessUnlessGranted(
+      DrivingLicenseUpdateVoter.UPDATE,
+      drivingLicense,
+      request,
+    );
+
+    if (drivingLicense.isVerified) {
+      throw new BadRequestException(
+        `driving license with id ${drivingLicense.id} is already verified`,
+      );
+    } else if (!drivingLicense.verificationRequested) {
+      throw new BadRequestException(
+        `No verification request was made for driving license with id ${drivingLicense.id}`,
+      );
+    }
+
+    return this.drivingLicenseService.cancelVerificationRequest(drivingLicense);
   }
 
   @Patch(ID)

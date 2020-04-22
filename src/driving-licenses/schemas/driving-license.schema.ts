@@ -9,9 +9,9 @@ export const DrivingLicenseSchema: Schema = new Schema({
   _id: { type: String, default: uuid },
   categories: [
     {
-      type: String,
-      required: true,
       enum: Object.values(DrivingLicenseCategoryEnum),
+      required: true,
+      type: String,
     },
   ],
   expiryDate: { type: Date, required: true },
@@ -20,4 +20,5 @@ export const DrivingLicenseSchema: Schema = new Schema({
   issuedOn: { type: Date, required: true },
   licenseNo: { type: String, required: true },
   user: { type: String, required: true, ref: UserSchemaName },
+  verificationRequested: { type: Boolean, default: false },
 });

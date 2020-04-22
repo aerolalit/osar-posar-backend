@@ -1,3 +1,8 @@
+import {
+  LICENSE_VERIFICATION_REQUESTED_EVENT,
+  LICENSE_VERIFICATION_REQUEST_CANCELLED_EVENT,
+} from './../constants';
+import { EventDispatcher } from './../../../lib';
 import { DrivingLicenseSchemaName } from './../schemas';
 import { UpdateDrivingLicenseDto } from './../dtos/update-driving-license.dto';
 import { CreateDrivingLicenseDto } from './../dtos';
@@ -12,6 +17,7 @@ export class DrivingLicenseService {
   constructor(
     @InjectModel(DrivingLicenseSchemaName)
     private readonly drivingLicenseModel: Model<DrivingLicenseModel>,
+    private readonly eventDispatcher: EventDispatcher,
   ) {}
 
   public async create(
@@ -49,5 +55,33 @@ export class DrivingLicenseService {
     drivingLicenseId: string,
   ): Promise<DrivingLicenseInterface> {
     return this.drivingLicenseModel.findByIdAndDelete(drivingLicenseId);
+  }
+
+  public async requestVerification(
+    drivingLicense: DrivingLicenseModel,
+  ): Promise<DrivingLicenseInterface> {
+    drivingLicense.verificationRequested = true;
+    drivingLicense.save();
+
+    await this.eventDispatcher.dispatch(
+      LICENSE_VERIFICATION_REQUESTED_EVENT,
+      drivingLicense,
+    );
+
+    return drivingLicense;
+  }
+
+  public async cancelVerificationRequest(
+    drivingLicense: DrivingLicenseModel,
+  ): Promise<DrivingLicenseInterface> {
+    drivingLicense.verificationRequested = false;
+    drivingLicense.save();
+
+    await this.eventDispatcher.dispatch(
+      LICENSE_VERIFICATION_REQUEST_CANCELLED_EVENT,
+      drivingLicense,
+    );
+
+    return drivingLicense;
   }
 }

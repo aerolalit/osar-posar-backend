@@ -18,7 +18,7 @@ export class TicketService {
   ): Promise<TicketModel> {
     const ticket: TicketModel = await this.ticketModel.findOne({
       refDocId: drivingLicense.id,
-      type: TicketTypeEnum.LicenseVerification,
+      ticketType: TicketTypeEnum.LicenseVerification,
     });
 
     if (ticket) {
@@ -27,7 +27,7 @@ export class TicketService {
 
     return this.ticketModel.create({
       refDocId: drivingLicense.id,
-      type: TicketTypeEnum.LicenseVerification,
+      ticketType: TicketTypeEnum.LicenseVerification,
     });
   }
 
@@ -35,8 +35,8 @@ export class TicketService {
     drivingLicense: DrivingLicenseModel,
   ): Promise<void> {
     await this.ticketModel.deleteOne({
-      refDocId: drivingLicense.id,
-      type: TicketTypeEnum.LicenseVerification,
+      refDocId: drivingLicense._id,
+      ticketType: TicketTypeEnum.LicenseVerification,
     });
   }
 }
