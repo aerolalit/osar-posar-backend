@@ -5,15 +5,23 @@ import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { TicketModel } from '../models';
 import { Model } from 'mongoose';
+import { TicketInterface } from '../interfaces';
 
 @Injectable()
-export class TicketService {
+export class DrivingLicenseVerificationTicketService {
   constructor(
     @InjectModel(TicketSchemaName)
     private readonly ticketModel: Model<TicketModel>,
   ) {}
 
-  public async createLicenseVerificationRequestTicket(
+  public async getAllTickets(): Promise<TicketInterface[]> {
+    return this.ticketModel.aggregate([
+      { $match: { ticketType: TicketTypeEnum.LicenseVerification } },
+      { $sort: { createdAt: 1 } },
+    ]);
+  }
+
+  public async createTicket(
     drivingLicense: DrivingLicenseModel,
   ): Promise<TicketModel> {
     const ticket: TicketModel = await this.ticketModel.findOne({
@@ -31,7 +39,7 @@ export class TicketService {
     });
   }
 
-  public async deleteLicenseVerificationRequestTicket(
+  public async deleteTicket(
     drivingLicense: DrivingLicenseModel,
   ): Promise<void> {
     await this.ticketModel.deleteOne({

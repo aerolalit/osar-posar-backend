@@ -31,12 +31,6 @@ export class VehicleService {
     userId: string,
     dto: CreateVehicleDto,
   ): Promise<VehicleModel> {
-    if (await this.vehicleModel.findOne({ owner: userId })) {
-      throw new NotAcceptableException(
-        'Only one vehicle per owner allowed for now',
-      );
-    }
-
     const vehicle: VehicleModel = await this.vehicleModel.create({
       ...dto,
       drivers: [userId],

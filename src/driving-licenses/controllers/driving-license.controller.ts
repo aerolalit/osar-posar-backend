@@ -160,6 +160,6 @@ export class DrivingLicenseController extends AbstractController {
       request,
     );
 
-    return this.drivingLicenseService.deleteById(drivingLicense.id);
+    return this.drivingLicenseService.delete(drivingLicense);
   }
 }

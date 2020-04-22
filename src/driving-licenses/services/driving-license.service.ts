@@ -1,6 +1,7 @@
 import {
   LICENSE_VERIFICATION_REQUESTED_EVENT,
   LICENSE_VERIFICATION_REQUEST_CANCELLED_EVENT,
+  LICENSE_DELETED_EVENT,
 } from './../constants';
 import { EventDispatcher } from './../../../lib';
 import { DrivingLicenseSchemaName } from './../schemas';
@@ -57,10 +58,12 @@ export class DrivingLicenseService {
     );
   }
 
-  public async deleteById(
-    drivingLicenseId: string,
+  public async delete(
+    drivingLicense: DrivingLicenseModel,
   ): Promise<DrivingLicenseInterface> {
-    return this.drivingLicenseModel.findByIdAndDelete(drivingLicenseId);
+    await this.eventDispatcher.dispatch(LICENSE_DELETED_EVENT, drivingLicense);
+
+    return this.drivingLicenseModel.findByIdAndDelete(drivingLicense.id);
   }
 
   public async requestVerification(
