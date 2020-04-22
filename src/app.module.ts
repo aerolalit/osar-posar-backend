@@ -1,3 +1,4 @@
+import { TicketModule } from './tickets/ticket-module';
 import { AvailabilityPoolModule } from './availability-pools';
 import { VehicleModule } from './vehicles/vehicle.module';
 import { JwtAuthModule, EventDispatcherModule } from './../lib';
@@ -23,6 +24,7 @@ import { ConfigModule } from '@nestjs/config';
     VehicleModule,
     EventDispatcherModule,
     TempTokenModule,
+    TicketModule,
     MongooseModule.forRoot(environment.mongodb, {
       useCreateIndex: true,
       useFindAndModify: false,

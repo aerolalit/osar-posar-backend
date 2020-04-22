@@ -9,21 +9,26 @@ import { VehicleCapacitySchema } from './vehicle-capacity.schema';
 
 export const VehicleSchemaName: string = 'vehicle';
 
-export const VehicleSchema: Schema = new Schema({
-  _id: { type: String, default: uuid },
-  brand: { type: String },
-  capacity: { type: VehicleCapacitySchema },
-  drivers: [{ type: String, ref: UserSchemaName }],
-  maxWeight: { type: VehicleMaxWeightSchema },
-  modelNo: { type: String },
-  name: { type: String, required: true },
-  owner: { type: String, required: true, ref: UserSchemaName },
-  parkingLoc: { type: GeoPointSchema },
-  plateNumber: { type: String, required: true },
-  recentLoc: { type: GeoPointSchema },
-  vehicleType: {
-    enum: Object.values(VehicleTypeEnum),
-    required: true,
-    type: String,
+export const VehicleSchema: Schema = new Schema(
+  {
+    _id: { type: String, default: uuid },
+    brand: { type: String },
+    capacity: { type: VehicleCapacitySchema },
+    drivers: [{ type: String, ref: UserSchemaName }],
+    maxWeight: { type: VehicleMaxWeightSchema },
+    modelNo: { type: String },
+    name: { type: String, required: true },
+    owner: { type: String, required: true, ref: UserSchemaName },
+    parkingLoc: { type: GeoPointSchema },
+    plateNumber: { type: String, required: true },
+    recentLoc: { type: GeoPointSchema },
+    vehicleType: {
+      enum: Object.values(VehicleTypeEnum),
+      required: true,
+      type: String,
+    },
   },
-}).index({ parkingLoc: '2dsphere' });
+  {
+    timestamps: true,
+  },
+).index({ parkingLoc: '2dsphere' });
