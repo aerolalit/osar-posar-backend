@@ -1,24 +1,15 @@
+import { CalendarService } from './../services';
 import { Injectable } from '@nestjs/common';
 import { VehicleModel } from './../../vehicles/models';
 import { VEHICLE_REGISTRATION_EVENT } from './../../vehicles/constants';
-import { AvailabilityPoolService } from '../services';
 import { EventListener } from '../../../lib';
 
 @Injectable()
 export class VehicleRegistrationListner {
-  constructor(
-    private readonly availabilityPoolService: AvailabilityPoolService,
-  ) {}
+  constructor(private readonly calendarService: CalendarService) {}
 
   @EventListener(VEHICLE_REGISTRATION_EVENT)
-  public async onVehicleRegistration(
-    vehicle: VehicleModel,
-    driver: string,
-  ): Promise<void> {
-    await this.availabilityPoolService.createAvailability(
-      vehicle,
-      driver,
-      new Date(),
-    );
+  public async onVehicleRegistration(vehicle: VehicleModel): Promise<void> {
+    await this.calendarService.createVehicleCalendar(vehicle);
   }
 }

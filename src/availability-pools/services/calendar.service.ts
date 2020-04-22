@@ -1,3 +1,9 @@
+import { AvailabilityTypeEnum } from './../enums';
+import { VehicleModel } from './../../vehicles/models';
+import {
+  DEFAULT_CALEDAR_PERIOD,
+  DEFAULT_INITIAL_CALENDAR_OPEN,
+} from './../constants';
 import { AvailabilityPoolInterface } from './../interfaces';
 import { AvailabilityPoolSchemaName } from './../schemas';
 import { Injectable } from '@nestjs/common';
@@ -14,8 +20,8 @@ export class CalendarService {
 
   public async getVehiclesCalendarEntries(
     vehicleId: string,
-    sTime: Date = this.getDate3MonthBefore(),
-    eTime: Date = this.getDate3MonthAfter(),
+    sTime: Date = this.getDateBefore(),
+    eTime: Date = this.getDateAfter(),
   ): Promise<AvailabilityPoolInterface[]> {
     return this.availabilityPoolModel.find({
       endTime: { $gte: sTime },
@@ -26,8 +32,8 @@ export class CalendarService {
 
   public async getDriversCalendarEntries(
     driverId: string,
-    sTime: Date = this.getDate3MonthBefore(),
-    eTime: Date = this.getDate3MonthAfter(),
+    sTime: Date = this.getDateBefore(),
+    eTime: Date = this.getDateAfter(),
   ): Promise<AvailabilityPoolInterface[]> {
     return this.availabilityPoolModel.find({
       driver: driverId,
@@ -38,8 +44,8 @@ export class CalendarService {
 
   public async getCustomersCalendarEntries(
     customerId: string,
-    sTime: Date = this.getDate3MonthBefore(),
-    eTime: Date = this.getDate3MonthAfter(),
+    sTime: Date = this.getDateBefore(),
+    eTime: Date = this.getDateAfter(),
   ): Promise<AvailabilityPoolInterface[]> {
     return this.availabilityPoolModel.find({
       customer: customerId,
@@ -48,10 +54,42 @@ export class CalendarService {
     });
   }
 
-  private getDate3MonthBefore(now: Date = new Date()): Date {
-    return new Date(now.getFullYear(), now.getMonth() - 3, now.getDay());
+  public async createDriversCalendar(
+    driverId: string,
+    months: number = DEFAULT_INITIAL_CALENDAR_OPEN,
+  ): Promise<AvailabilityPoolInterface> {
+    return this.availabilityPoolModel.create({
+      availability: AvailabilityTypeEnum.Available,
+      driver: driverId,
+      endTime: this.getDateAfter(months),
+      startTime: new Date(),
+    });
   }
-  private getDate3MonthAfter(now: Date = new Date()): Date {
-    return new Date(now.getFullYear(), now.getMonth() + 3, now.getDay());
+
+  public async createVehicleCalendar(
+    vehicle: VehicleModel,
+    months: number = DEFAULT_INITIAL_CALENDAR_OPEN,
+  ): Promise<AvailabilityPoolInterface> {
+    return this.availabilityPoolModel.create({
+      availability: AvailabilityTypeEnum.Available,
+      endTime: this.getDateAfter(months),
+      loc: vehicle.parkingLoc,
+      startTime: new Date(),
+      vehicle: vehicle.id,
+      vehicleType: vehicle.vehicleType,
+    });
+  }
+
+  private getDateBefore(
+    months: number = DEFAULT_CALEDAR_PERIOD,
+    now: Date = new Date(),
+  ): Date {
+    return new Date(now.getFullYear(), now.getMonth() - months, now.getDay());
+  }
+  private getDateAfter(
+    months: number = DEFAULT_CALEDAR_PERIOD,
+    now: Date = new Date(),
+  ): Date {
+    return new Date(now.getFullYear(), now.getMonth() + months, now.getDay());
   }
 }

@@ -17,12 +17,11 @@ export const AvailabilityPoolSchema: Schema = new Schema({
   customer: { type: String, ref: UserSchemaName },
   driver: { type: String, ref: UserSchemaName },
   endTime: { type: Date, required: true },
-  loc: { type: GeoSchema, required: true },
+  loc: { type: GeoSchema },
   startTime: { type: Date, required: true },
   vehicle: { type: String, ref: VehicleSchemaName },
   vehicleType: {
     enum: Object.values(VehicleTypeEnum),
-    required: true,
     type: String,
   },
 })
