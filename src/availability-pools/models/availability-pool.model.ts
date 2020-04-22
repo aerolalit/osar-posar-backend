@@ -6,6 +6,7 @@ import { AvailabilityPoolInterface } from './../interfaces';
 export interface AvailabilityPoolModel
   extends AvailabilityPoolInterface,
     Document {
-  driver: string | UserModel;
-  vehicle: string | VehicleModel;
+  customer?: string | UserModel;
+  driver?: string | UserModel;
+  vehicle?: string | VehicleModel;
 }

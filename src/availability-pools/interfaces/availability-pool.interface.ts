@@ -6,10 +6,11 @@ import { UserInterface } from '../../users/interfaces';
 
 export interface AvailabilityPoolInterface extends TimeWindowInterface {
   availability: AvailabilityTypeEnum;
-  driver: string | UserInterface;
+  customer?: string | UserInterface;
+  driver?: string | UserInterface;
   loc: GeoInterface;
-  vehicle: string | VehicleInterface;
-  vehicleType: VehicleTypeEnum;
+  vehicle?: string | VehicleInterface;
+  vehicleType?: VehicleTypeEnum;
 }
 
 interface GeoInterface {
