@@ -16,7 +16,12 @@ import { UserSchemaName } from './../../users/schemas';
 import { UserModel } from './../../users/models';
 import { VehicleDeleteVoter } from './../voters';
 import { FastifyRequest } from 'fastify';
-import { AbstractController, ParamModel } from './../../../lib';
+import {
+  AbstractController,
+  ParamModel,
+  Roles,
+  RolesEnum,
+} from './../../../lib';
 import { JwtAuthGuard } from './../../auth/guards';
 import { VehicleService } from './../services';
 import { CreateVehicleDto, UpdateVehicleDto } from './../dtos';
@@ -32,6 +37,7 @@ export class VehicleController extends AbstractController {
   }
 
   @Get()
+  @Roles(RolesEnum.user)
   public async gelAllVehicles(
     @ParamModel(':userId', UserSchemaName) user: UserModel,
   ): Promise<VehicleInterface[]> {
@@ -39,6 +45,7 @@ export class VehicleController extends AbstractController {
   }
 
   @Get(':id')
+  @Roles(RolesEnum.user)
   public async findById(
     @ParamModel(':userId', UserSchemaName) user: UserModel,
     @ParamModel(':id', VehicleSchemaName) vehicle: VehicleModel,
@@ -49,6 +56,7 @@ export class VehicleController extends AbstractController {
   }
 
   @Post()
+  @Roles(RolesEnum.user)
   public async createVehicle(
     @ParamModel(':userId', UserSchemaName) user: UserModel,
     @Body() dto: CreateVehicleDto,
@@ -63,10 +71,10 @@ export class VehicleController extends AbstractController {
     return this.vehicleService.create(user.id, dto);
   }
 
-  @Patch(':id')
+  @Patch(':vehicleId')
+  @Roles(RolesEnum.driver, RolesEnum.sahuji) // TODO Test this endpoint
   public async updateVehicleById(
-    @ParamModel(':userId', UserSchemaName) user: UserModel,
-    @ParamModel(':id', VehicleSchemaName) vehicle: VehicleModel,
+    @ParamModel(':vehicleId', VehicleSchemaName) vehicle: VehicleModel,
     @Body() dto: UpdateVehicleDto,
     @Req() request: FastifyRequest,
   ): Promise<VehicleInterface> {
@@ -80,6 +88,7 @@ export class VehicleController extends AbstractController {
   }
 
   @Delete(':id')
+  @Roles(RolesEnum.sahuji) // TODO Test endpoint
   public async deleteVehicleById(
     @ParamModel(':userId', UserSchemaName) user: UserModel,
     @ParamModel(':id', VehicleSchemaName) vehicle: VehicleModel,

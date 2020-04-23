@@ -34,6 +34,7 @@ const ID: string = ':id';
 @ApiTags('driving-license')
 @Controller('user/:userId/driving-licenses')
 @UseGuards(JwtAuthGuard)
+@Roles(RolesEnum.user)
 export class DrivingLicenseController extends AbstractController {
   constructor(private readonly drivingLicenseService: DrivingLicenseService) {
     super();

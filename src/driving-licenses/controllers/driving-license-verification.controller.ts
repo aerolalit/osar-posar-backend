@@ -1,14 +1,15 @@
 import { DrivingLicenseInterface } from './../interfaces';
 import { VerifyDrivingLicenseDto } from './../dtos';
 import { DrivingLicenseVerificationService } from './../services';
-import { AbstractController } from './../../../lib';
+import { AbstractController, Roles, RolesEnum } from './../../../lib';
 import { JwtAuthGuard } from './../../auth/guards';
-import { Controller, UseGuards, Post, Param, Body } from '@nestjs/common';
+import { Controller, UseGuards, Post, Body } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import {} from '../../tickets/services';
 
 @Controller('verifications')
 @ApiTags('User Verifications')
+@Roles(RolesEnum.admin)
 @UseGuards(JwtAuthGuard) // TODO make it only accessible for site admins
 export class DrivingLicenseVerificationController extends AbstractController {
   constructor(

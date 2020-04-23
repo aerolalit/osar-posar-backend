@@ -1,7 +1,7 @@
 import { JwtAuthGuard } from './../../auth/guards';
 import { AvailabilityPoolInterface } from './../interfaces';
-import { CalendarService } from './../services/calendar.service';
-import { AbstractController } from './../../../lib';
+import { CalendarService } from './../services';
+import { AbstractController, Roles, RolesEnum } from './../../../lib';
 import { Controller, Get, Param, UseGuards } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 
@@ -14,6 +14,7 @@ export class CalendarController extends AbstractController {
   }
 
   @Get('vehicle/:id')
+  @Roles(RolesEnum.driver, RolesEnum.sahuji) // TODO test endpoint
   public async getVehicleCalendar(
     @Param('id') vehicleId: string,
   ): Promise<AvailabilityPoolInterface[]> {
@@ -21,6 +22,7 @@ export class CalendarController extends AbstractController {
   }
 
   @Get('driver/:id')
+  @Roles(RolesEnum.user)
   public async getDriverCalendar(
     @Param('id') driverId: string,
   ): Promise<AvailabilityPoolInterface[]> {
@@ -28,6 +30,7 @@ export class CalendarController extends AbstractController {
   }
 
   @Get('customer/:id')
+  @Roles(RolesEnum.user)
   public async getCustomerCalendar(
     @Param('id') customerId: string,
   ): Promise<AvailabilityPoolInterface[]> {
