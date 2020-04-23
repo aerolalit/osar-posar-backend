@@ -15,11 +15,13 @@ import { UserTokenInterface } from '../../../auth';
 import { User } from '../../../auth/decorator';
 import { IdentityInfoInterface } from '../../interfaces';
 import { ApiTags } from '@nestjs/swagger';
+import { Roles, RolesEnum } from '../../../../lib';
 
 const IDENTITY_INFO: string = 'identity-info';
 
 @ApiTags('kyc')
 @Controller('user/kyc')
+@Roles(RolesEnum.user)
 @UseGuards(JwtAuthGuard)
 export class KycIdentityInfoController {
   constructor(protected readonly kycService: KycIdentityInfoService) {}

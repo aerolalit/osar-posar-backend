@@ -15,12 +15,14 @@ import { UserTokenInterface } from '../../../auth';
 import { User } from '../../../auth/decorator';
 import { FamilyInfoInterface } from '../../interfaces';
 import { ApiTags } from '@nestjs/swagger';
+import { Roles, RolesEnum } from '../../../../lib';
 
 const FAMILY_INFO: string = 'family-info';
 
 @ApiTags('kyc')
 @Controller('user/kyc')
 @UseGuards(JwtAuthGuard)
+@Roles(RolesEnum.user)
 export class KycFamilyInfoController {
   constructor(protected readonly kycService: KycFamilyInfoService) {}
 

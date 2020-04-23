@@ -9,7 +9,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
-import { ParamModel } from '../../../lib';
+import { ParamModel, Roles, RolesEnum } from '../../../lib';
 import { UserSchemaName } from './../schemas';
 import { JwtAuthGuard } from './../../auth/guards';
 import { RequestParser } from './../../auth/services';
@@ -33,6 +33,7 @@ export class UserController {
   ) {}
 
   @Post('register')
+  @Roles(RolesEnum.anonymous)
   @HttpCode(HttpStatus.CREATED)
   public async register(
     @Body() dto: RegisterUserDto,
@@ -46,6 +47,7 @@ export class UserController {
   }
 
   @Get()
+  @Roles(RolesEnum.user)
   @UseGuards(JwtAuthGuard)
   public async getOwnerInfo(
     @User() userToken: UserTokenInterface,
@@ -54,6 +56,7 @@ export class UserController {
   }
 
   @Get(':id')
+  @Roles(RolesEnum.user)
   @UseGuards(JwtAuthGuard)
   public async getUser(
     @ParamModel(':id', UserSchemaName) user: UserInterface,

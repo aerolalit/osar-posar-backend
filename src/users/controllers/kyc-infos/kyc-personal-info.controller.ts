@@ -1,4 +1,4 @@
-import { JwtAuthGuard } from '../../../auth/guards/jwt-auth.guard';
+import { JwtAuthGuard } from '../../../auth/guards';
 import { PersonalInfoUpdateDto, PersonalInfoCreateDto } from '../../dtos';
 import { KycPersonalInfoService } from '../../services';
 import {
@@ -15,11 +15,13 @@ import { UserTokenInterface } from '../../../auth';
 import { User } from '../../../auth/decorator';
 import { PersonalInfoInterface } from '../../interfaces';
 import { ApiTags } from '@nestjs/swagger';
+import { Roles, RolesEnum } from '../../../../lib';
 
 const PERSONAL_INFO: string = 'personal-info';
 
 @ApiTags('kyc')
 @Controller('user/kyc')
+@Roles(RolesEnum.user)
 @UseGuards(JwtAuthGuard)
 export class KycPersonalInfoController {
   constructor(protected readonly kycService: KycPersonalInfoService) {}
