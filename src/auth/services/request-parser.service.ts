@@ -1,7 +1,9 @@
-import { RequestFingerPrintInterface } from '../interfaces/request-fingerprint';
-import { FastifyRequestWithIpInterface } from '../interfaces/fastify-request-with-ip.interface';
+import { Hash } from './../tools';
+import {
+  RequestFingerPrintInterface,
+  FastifyRequestWithIpInterface,
+} from '../interfaces';
 import * as userAgentParser from 'useragent';
-import * as crypto from 'crypto';
 
 export class RequestParser {
   public static parse(
@@ -17,10 +19,7 @@ export class RequestParser {
     let os: string;
 
     if (userAgent) {
-      userAgentHash = crypto
-        .createHash('sha256')
-        .update(userAgent)
-        .digest('hex');
+      userAgentHash = Hash.generate(userAgent);
 
       const parsedUserAgent: userAgentParser.Agent = userAgentParser.parse(
         userAgent,

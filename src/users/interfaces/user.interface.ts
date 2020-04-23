@@ -1,3 +1,4 @@
+import { UserRoleInterface } from './user-role.interface';
 export interface UserInterface {
   dob: Date;
   email?: string;
@@ -8,4 +9,5 @@ export interface UserInterface {
   mobileNumber: string;
   password?: string;
   salt: string;
+  roles: UserRoleInterface[];
 }

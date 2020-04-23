@@ -1,3 +1,4 @@
+import { UserRoleInterface } from './../../users/interfaces/user-role.interface';
 export interface UserTokenInterface {
   readonly tokenId: string;
   readonly id: string;
@@ -5,4 +6,5 @@ export interface UserTokenInterface {
   readonly firstName: string;
   readonly lastName: string;
   readonly hash?: string;
+  readonly roles: UserRoleInterface[];
 }

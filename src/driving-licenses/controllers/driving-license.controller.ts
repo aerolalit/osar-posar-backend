@@ -1,3 +1,4 @@
+import { RolesEnum } from './../../../lib/auth/enum/roles.enum';
 import {
   Controller,
   UseGuards,
@@ -11,7 +12,7 @@ import {
 } from '@nestjs/common';
 import { FastifyRequest } from 'fastify';
 import { ApiTags } from '@nestjs/swagger';
-import { AbstractController, ParamModel } from './../../../lib';
+import { AbstractController, ParamModel, Roles } from './../../../lib';
 import { UserModel } from './../../users/models';
 import { UserSchemaName } from './../../users/schemas';
 import { DrivingLicenseSchemaName } from './../schemas';
@@ -53,6 +54,7 @@ export class DrivingLicenseController extends AbstractController {
   }
 
   @Get(ID)
+  @Roles(RolesEnum.user)
   public async getDrivingLicense(
     @ParamModel({ _id: ':id', user: ':userId' }, DrivingLicenseSchemaName)
     drivingLicense: DrivingLicenseModel,
