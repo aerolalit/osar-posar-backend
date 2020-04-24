@@ -2,7 +2,7 @@ import { AccessTokenPayload } from './../dtos';
 import { plainToClass } from 'class-transformer';
 import { ExtractJwt, Strategy } from 'passport-jwt';
 import { PassportStrategy } from '@nestjs/passport';
-import { Injectable } from '@nestjs/common';
+import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { UserTokenInterface } from '../interfaces';
 
@@ -18,6 +18,10 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
 
   public async validate(payload: { user: UserTokenInterface }): Promise<any> {
     const plain: UserTokenInterface = payload.user;
+
+    if (!payload.user) {
+      throw new UnauthorizedException('Unauthorized');
+    }
 
     return plainToClass(AccessTokenPayload, plain);
   }
