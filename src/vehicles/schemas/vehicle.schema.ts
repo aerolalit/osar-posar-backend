@@ -14,7 +14,7 @@ export const VehicleSchema: Schema = new Schema(
     _id: { type: String, default: uuid },
     brand: { type: String },
     capacity: { type: VehicleCapacitySchema },
-    drivers: [{ type: String, ref: UserSchemaName }],
+    driver: { type: String, ref: UserSchemaName },
     maxWeight: { type: VehicleMaxWeightSchema },
     modelNo: { type: String },
     name: { type: String, required: true },

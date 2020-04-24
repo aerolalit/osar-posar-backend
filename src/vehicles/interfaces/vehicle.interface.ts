@@ -9,7 +9,7 @@ import {
 export interface VehicleInterface {
   brand?: string;
   capacity?: VehicleCapacityInterface;
-  drivers: string[] | UserInterface[];
+  driver: string | UserInterface;
   maxWeight?: VehicleMaxWeightInterface;
   modelNo?: string;
   name: string;

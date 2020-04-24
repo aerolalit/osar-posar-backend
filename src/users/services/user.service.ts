@@ -1,3 +1,4 @@
+import { PermissionInterface } from './../../auth/interfaces';
 import { UserRoleInterface } from './../interfaces';
 import { VehicleModel } from './../../vehicles/models';
 import { Model } from 'mongoose';
@@ -75,6 +76,33 @@ export class UserService {
     user.save();
 
     return;
+  }
+
+  public async removePermissionsForVehicle(vehicleId: string): Promise<void> {
+    const users: UserModel[] = await this.userModel.find({
+      roles: {
+        $elemMatch: {
+          permissions: {
+            $elemMatch: {
+              vehicleId,
+            },
+          },
+        },
+      },
+    });
+
+    for (const user of users) {
+      for (const role of user.roles) {
+        // tslint:disable-next-line: forin
+        for (const i in role.permissions) {
+          const permission: PermissionInterface = role.permissions[i];
+          if (permission.vehicleId === vehicleId) {
+            role.permissions.splice(Number(i));
+          }
+        }
+      }
+      user.save();
+    }
   }
 
   private async assignAbsolutePermision(user: UserModel): Promise<UserModel> {

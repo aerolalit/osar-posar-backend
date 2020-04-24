@@ -7,14 +7,12 @@ import {
   Patch,
   Delete,
   Req,
-  BadRequestException,
 } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { VehicleModel } from './../models';
 import { VehicleSchemaName } from './../schemas';
 import { UserSchemaName } from './../../users/schemas';
 import { UserModel } from './../../users/models';
-import { VehicleDeleteVoter } from './../voters';
 import { FastifyRequest } from 'fastify';
 import {
   AbstractController,
@@ -47,11 +45,8 @@ export class VehicleController extends AbstractController {
   @Get(':id')
   @Roles(RolesEnum.user)
   public async findById(
-    @ParamModel(':userId', UserSchemaName) user: UserModel,
     @ParamModel(':id', VehicleSchemaName) vehicle: VehicleModel,
   ): Promise<VehicleInterface> {
-    await this.denyAccessIfVehicleDoesNotBelongToUser(vehicle, user);
-
     return vehicle;
   }
 
@@ -87,31 +82,11 @@ export class VehicleController extends AbstractController {
     return this.vehicleService.update(vehicle.id, dto);
   }
 
-  @Delete(':id')
+  @Delete(':vehicleId')
   @Roles(RolesEnum.sahuji) // TODO Test endpoint
   public async deleteVehicleById(
-    @ParamModel(':userId', UserSchemaName) user: UserModel,
-    @ParamModel(':id', VehicleSchemaName) vehicle: VehicleModel,
-    @Req() request: FastifyRequest,
+    @ParamModel(':vehicleId', VehicleSchemaName) vehicle: VehicleModel,
   ): Promise<VehicleInterface> {
-    await this.denyAccessIfVehicleDoesNotBelongToUser(vehicle, user);
-    await this.denyAccessUnlessGranted(
-      VehicleDeleteVoter.DELETE,
-      vehicle,
-      request,
-    );
-
-    return this.vehicleService.delete(vehicle.id);
-  }
-
-  private async denyAccessIfVehicleDoesNotBelongToUser(
-    vehicle: VehicleModel,
-    user: UserModel,
-  ): Promise<void> {
-    if (vehicle.owner !== user.id || vehicle.drivers.includes(user.id)) {
-      throw new BadRequestException(
-        `user with id ${user.id} does not have update/delete access to vehicle with id ${vehicle.id}.`,
-      );
-    }
+    return this.vehicleService.delete(vehicle);
   }
 }
