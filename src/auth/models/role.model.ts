@@ -13,8 +13,8 @@ export class RoleModel implements UserRoleInterface {
 
   public static fromRole(role: UserRoleInterface): RoleModel {
     const roleModel: RoleModel = plainToClass<RoleModel, {}>(RoleModel, {
-      name: role.type,
       permissions: [],
+      type: role.type,
     });
 
     for (const permission of role.permissions) {

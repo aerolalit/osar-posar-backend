@@ -1,3 +1,4 @@
+import { VehicleRegistrationEventListener } from './event-listeners';
 import { AuthModule } from './../auth/auth.module';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Module, forwardRef } from '@nestjs/common';
@@ -52,6 +53,7 @@ import {
     KycIdentityInfoService,
     KycFamilyInfoService,
     KycPersonalInfoService,
+    VehicleRegistrationEventListener,
   ],
 })
 export class UserModule {}
