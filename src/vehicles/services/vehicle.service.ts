@@ -10,6 +10,7 @@ import { VehicleInterface } from '../interfaces';
 import {
   VEHICLE_REGISTRATION_EVENT,
   VEHICLE_DELETED_EVENT,
+  VEHICLE_DRIVER_UPDATED,
 } from '../constants';
 
 @Injectable()
@@ -36,7 +37,6 @@ export class VehicleService {
   ): Promise<VehicleModel> {
     const vehicle: VehicleModel = await this.vehicleModel.create({
       ...dto,
-      driver: userId,
       owner: userId,
     });
 
@@ -56,6 +56,21 @@ export class VehicleService {
     return this.vehicleModel.findByIdAndUpdate(vehicleId, $.flatten(dto), {
       new: true,
     });
+  }
+
+  public async updateDriver(
+    vehicle: VehicleModel,
+    driver: string,
+  ): Promise<VehicleModel> {
+    // TODO add invitation and invitation acceptance if the driver is not sahuji
+    vehicle = await this.vehicleModel.findByIdAndUpdate(
+      vehicle.id,
+      { driver },
+      { new: true },
+    );
+    await this.eventDispatcher.dispatch(VEHICLE_DRIVER_UPDATED, vehicle);
+
+    return vehicle;
   }
 
   public async delete(vehicle: VehicleModel): Promise<VehicleModel> {

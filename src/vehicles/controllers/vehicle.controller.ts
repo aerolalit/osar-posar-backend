@@ -89,4 +89,13 @@ export class VehicleController extends AbstractController {
   ): Promise<VehicleInterface> {
     return this.vehicleService.delete(vehicle);
   }
+
+  @Post(':vehicleId/assign-driver')
+  @Roles(RolesEnum.sahuji)
+  public async assignDriver(
+    @ParamModel(':vehicleId', VehicleSchemaName) vehicle: VehicleModel,
+    @ParamModel(':userId', UserSchemaName) user: UserModel,
+  ): Promise<VehicleInterface> {
+    return this.vehicleService.updateDriver(vehicle, user.id);
+  }
 }

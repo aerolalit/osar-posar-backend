@@ -1,3 +1,4 @@
+import { UserModel } from './../../users/models/user.model';
 import { AvailabilityTypeEnum } from './../enums';
 import { VehicleModel } from './../../vehicles/models';
 import {
@@ -54,16 +55,27 @@ export class CalendarService {
     });
   }
 
-  public async createDriversCalendar(
-    driverId: string,
-    months: number = DEFAULT_INITIAL_CALENDAR_OPEN,
-  ): Promise<AvailabilityPoolInterface> {
-    return this.availabilityPoolModel.create({
-      availability: AvailabilityTypeEnum.Available,
-      driver: driverId,
-      endTime: this.getDateAfter(months),
-      startTime: new Date(),
-    });
+  public async linkDriverToVehicleCalendar(
+    vehicle: VehicleModel,
+    driver: UserModel,
+  ): Promise<void> {
+    await this.availabilityPoolModel.updateMany(
+      {
+        vehicle: vehicle.id,
+      },
+      { driver: driver.id },
+    );
+  }
+
+  public async unlinkDriverToVehicleCalendar(
+    vehicle: VehicleModel,
+  ): Promise<void> {
+    await this.availabilityPoolModel.updateMany(
+      {
+        vehicle: vehicle.id,
+      },
+      { driver: null },
+    );
   }
 
   public async createVehicleCalendar(
@@ -74,6 +86,7 @@ export class CalendarService {
       availability: AvailabilityTypeEnum.Available,
       endTime: this.getDateAfter(months),
       loc: vehicle.parkingLoc,
+      owner: vehicle.owner,
       startTime: new Date(),
       vehicle: vehicle.id,
       vehicleType: vehicle.vehicleType,

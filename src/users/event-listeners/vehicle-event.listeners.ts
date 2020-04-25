@@ -2,6 +2,7 @@ import { VehicleModel } from '../../vehicles/models';
 import {
   VEHICLE_REGISTRATION_EVENT,
   VEHICLE_DELETED_EVENT,
+  VEHICLE_DRIVER_UPDATED,
 } from '../../vehicles/constants';
 import { UserService } from '../services';
 import { Injectable } from '@nestjs/common';
@@ -22,5 +23,16 @@ export class VehicleEventListener {
   @EventListener(VEHICLE_DELETED_EVENT)
   public async onVehicleDeletion(vehicle: VehicleModel): Promise<void> {
     await this.userService.removePermissionsForVehicle(vehicle.id);
+  }
+
+  @EventListener(VEHICLE_DRIVER_UPDATED)
+  public async onVehicleDriverUpdatedEvent(
+    vehicle: VehicleModel,
+  ): Promise<void> {
+    await this.userService.removeDriverPermissionVehicle(vehicle.id);
+    await this.userService.assignDriverPermission(
+      vehicle.id,
+      String(vehicle.owner),
+    );
   }
 }

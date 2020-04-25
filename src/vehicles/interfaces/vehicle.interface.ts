@@ -28,6 +28,6 @@ interface VehicleCapacityInterface {
 }
 
 interface VehicleMaxWeightInterface {
-  value: string;
+  value: string; // TODO make it number
   unit: WeightUnitEnum;
 }

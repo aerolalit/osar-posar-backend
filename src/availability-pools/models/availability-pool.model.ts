@@ -8,5 +8,6 @@ export interface AvailabilityPoolModel
     Document {
   customer?: string | UserModel;
   driver?: string | UserModel;
-  vehicle?: string | VehicleModel;
+  owner: string | UserModel;
+  vehicle: string | VehicleModel;
 }

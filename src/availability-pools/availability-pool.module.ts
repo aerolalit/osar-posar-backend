@@ -1,7 +1,4 @@
-import {
-  DriverRegistrationListner,
-  VehicleRegistrationListner,
-} from './event-listeners';
+import { VehicleRegistrationListner } from './event-listeners';
 import { CalendarController } from './controllers';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Module } from '@nestjs/common';
@@ -18,10 +15,6 @@ import { AvailabilityPoolSchemaName, AvailabilityPoolSchema } from './schemas';
       },
     ]),
   ],
-  providers: [
-    DriverRegistrationListner,
-    VehicleRegistrationListner,
-    CalendarService,
-  ],
+  providers: [VehicleRegistrationListner, CalendarService],
 })
 export class AvailabilityPoolModule {}

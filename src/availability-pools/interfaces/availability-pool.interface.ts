@@ -9,8 +9,9 @@ export interface AvailabilityPoolInterface extends TimeWindowInterface {
   customer?: string | UserInterface;
   driver?: string | UserInterface;
   loc: GeoInterface;
-  vehicle?: string | VehicleInterface;
-  vehicleType?: VehicleTypeEnum;
+  owner: string | UserInterface;
+  vehicle: string | VehicleInterface;
+  vehicleType: VehicleTypeEnum;
 }
 
 interface GeoInterface {

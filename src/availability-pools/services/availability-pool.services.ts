@@ -105,16 +105,18 @@ export class AvailabilityPoolService {
     vehicle: VehicleModel,
   ): AvailabilityPoolInterface[] {
     const resultTimeWindows: AvailabilityPoolInterface[] = [];
-    for (const win of wins) {
-      resultTimeWindows.push({
-        ...win,
-        availability,
-        driver: driver,
-        loc: vehicle.parkingLoc,
-        vehicle: vehicle.id,
-        vehicleType: vehicle.vehicleType,
-      });
-    }
+
+    // TODO
+    // for (const win of wins) {
+    //   resultTimeWindows.push({
+    //     ...win,
+    //     availability,
+    //     driver: driver,
+    //     loc: vehicle.parkingLoc,
+    //     vehicle: vehicle.id,
+    //     vehicleType: vehicle.vehicleType,
+    //   });
+    // }
 
     return resultTimeWindows;
   }

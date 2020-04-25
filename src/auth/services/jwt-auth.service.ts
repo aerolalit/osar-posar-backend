@@ -1,7 +1,7 @@
 import { RolesEnum } from './../../../lib';
 import { AclConfigInterface } from './../interfaces';
 import { AccessTokenPayload } from './../dtos';
-import { Injectable } from '@nestjs/common';
+import { Injectable, UnauthorizedException } from '@nestjs/common';
 
 @Injectable()
 export class JwtAuthService {
@@ -16,7 +16,7 @@ export class JwtAuthService {
     }
 
     if (user === undefined) {
-      return false;
+      throw new UnauthorizedException();
     }
 
     if (user.isAdmin() || user.isSystem()) {
