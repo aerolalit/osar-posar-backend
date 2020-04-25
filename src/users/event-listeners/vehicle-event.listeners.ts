@@ -30,9 +30,8 @@ export class VehicleEventListener {
     vehicle: VehicleModel,
   ): Promise<void> {
     await this.userService.removeDriverPermissionVehicle(vehicle.id);
-    await this.userService.assignDriverPermission(
-      vehicle.id,
-      String(vehicle.owner),
-    );
+    const driverId: string =
+      typeof vehicle.driver === 'string' ? vehicle.driver : vehicle.driver.id;
+    await this.userService.assignDriverPermission(vehicle.id, driverId);
   }
 }

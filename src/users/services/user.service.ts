@@ -6,7 +6,11 @@ import { RegisterUserDto } from '../dtos';
 import { UserModel } from '../models';
 import { UserSchemaName } from '../schemas';
 import { InjectModel } from '@nestjs/mongoose';
-import { Injectable, InternalServerErrorException } from '@nestjs/common';
+import {
+  Injectable,
+  InternalServerErrorException,
+  NotFoundException,
+} from '@nestjs/common';
 import { RolesEnum } from '../../../lib';
 
 @Injectable()
@@ -111,7 +115,7 @@ export class UserService {
 
     for (const user of users) {
       for (const role of user.roles) {
-        if (role.type === RolesEnum.sahuji) {
+        if (role.type === RolesEnum.driver) {
           // tslint:disable-next-line: forin
           for (const i in role.permissions) {
             const permission: PermissionInterface = role.permissions[i];
