@@ -5,12 +5,10 @@ export const GeoPointValidatorFunction: any = (
   geoData: GeoPointInterface,
 ): GeoPointInterface => {
   if (geoData.type !== GeoCoordinateTypeEnum.Point) {
-    throw new BadRequestException('"parkingLocation.type" should be "Point"');
+    throw new BadRequestException('"type" property should be "Point"');
   }
   if (!geoData.coordinates || geoData.coordinates.length !== 2) {
-    throw new BadRequestException(
-      '"parkingLocation.coordinates" should be array of lenght 2.',
-    );
+    throw new BadRequestException('"coordinates" should be array of lenght 2.');
   }
   let lat: number;
   let lon: number;

@@ -1,12 +1,12 @@
 import { VehicleEventsListener } from './event-listeners';
-import { CalendarController } from './controllers';
+import { CalendarController, VehicleSearchController } from './controllers';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Module } from '@nestjs/common';
-import { CalendarService } from './services';
+import { CalendarService, VehicleSearchService } from './services';
 import { CalendarSchemaName, CalendarSchema } from './schemas';
 
 @Module({
-  controllers: [CalendarController],
+  controllers: [VehicleSearchController, CalendarController],
   imports: [
     MongooseModule.forFeature([
       {
@@ -15,6 +15,6 @@ import { CalendarSchemaName, CalendarSchema } from './schemas';
       },
     ]),
   ],
-  providers: [VehicleEventsListener, CalendarService],
+  providers: [VehicleEventsListener, CalendarService, VehicleSearchService],
 })
 export class CalendarModule {}
