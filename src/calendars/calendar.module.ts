@@ -1,4 +1,4 @@
-import { VehicleRegistrationListner } from './event-listeners';
+import { VehicleEventsListener } from './event-listeners';
 import { CalendarController } from './controllers';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Module } from '@nestjs/common';
@@ -15,6 +15,6 @@ import { CalendarSchemaName, CalendarSchema } from './schemas';
       },
     ]),
   ],
-  providers: [VehicleRegistrationListner, CalendarService],
+  providers: [VehicleEventsListener, CalendarService],
 })
 export class CalendarModule {}

@@ -1,4 +1,3 @@
-import { UserModel } from '../../users/models/user.model';
 import { AvailabilityTypeEnum } from '../enums';
 import { VehicleModel } from '../../vehicles/models';
 import {
@@ -55,26 +54,12 @@ export class CalendarService {
     });
   }
 
-  public async linkDriverToVehicleCalendar(
-    vehicle: VehicleModel,
-    driver: UserModel,
-  ): Promise<void> {
+  public async updateDriverToVehicle(vehicle: VehicleModel): Promise<void> {
     await this.calendarModel.updateMany(
       {
         vehicle: vehicle.id,
       },
-      { driver: driver.id },
-    );
-  }
-
-  public async unlinkDriverToVehicleCalendar(
-    vehicle: VehicleModel,
-  ): Promise<void> {
-    await this.calendarModel.updateMany(
-      {
-        vehicle: vehicle.id,
-      },
-      { driver: null },
+      { driver: vehicle.driver },
     );
   }
 
