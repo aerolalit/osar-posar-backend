@@ -1,30 +1,30 @@
-import { UserModel } from './../../users/models/user.model';
-import { AvailabilityTypeEnum } from './../enums';
-import { VehicleModel } from './../../vehicles/models';
+import { UserModel } from '../../users/models/user.model';
+import { AvailabilityTypeEnum } from '../enums';
+import { VehicleModel } from '../../vehicles/models';
 import {
-  DEFAULT_CALEDAR_PERIOD,
+  DEFAULT_CALENDAR_PERIOD,
   DEFAULT_INITIAL_CALENDAR_OPEN,
-} from './../constants';
-import { AvailabilityPoolInterface } from './../interfaces';
-import { AvailabilityPoolSchemaName } from './../schemas';
+} from '../constants';
+import { CalendarInterface } from '../interfaces';
+import { CalendarSchemaName } from '../schemas';
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
-import { AvailabilityPoolModel } from '../models';
+import { CalendarModel } from '../models';
 
 @Injectable()
 export class CalendarService {
   constructor(
-    @InjectModel(AvailabilityPoolSchemaName)
-    private readonly availabilityPoolModel: Model<AvailabilityPoolModel>,
+    @InjectModel(CalendarSchemaName)
+    private readonly calendarModel: Model<CalendarModel>,
   ) {}
 
   public async getVehiclesCalendarEntries(
     vehicleId: string,
     sTime: Date = this.getDateBefore(),
     eTime: Date = this.getDateAfter(),
-  ): Promise<AvailabilityPoolInterface[]> {
-    return this.availabilityPoolModel.find({
+  ): Promise<CalendarInterface[]> {
+    return this.calendarModel.find({
       endTime: { $gte: sTime },
       startTime: { $lte: eTime },
       vehicle: vehicleId,
@@ -35,8 +35,8 @@ export class CalendarService {
     driverId: string,
     sTime: Date = this.getDateBefore(),
     eTime: Date = this.getDateAfter(),
-  ): Promise<AvailabilityPoolInterface[]> {
-    return this.availabilityPoolModel.find({
+  ): Promise<CalendarInterface[]> {
+    return this.calendarModel.find({
       driver: driverId,
       endTime: { $gte: sTime },
       startTime: { $lte: eTime },
@@ -47,8 +47,8 @@ export class CalendarService {
     customerId: string,
     sTime: Date = this.getDateBefore(),
     eTime: Date = this.getDateAfter(),
-  ): Promise<AvailabilityPoolInterface[]> {
-    return this.availabilityPoolModel.find({
+  ): Promise<CalendarInterface[]> {
+    return this.calendarModel.find({
       customer: customerId,
       endTime: { $gte: sTime },
       startTime: { $lte: eTime },
@@ -59,7 +59,7 @@ export class CalendarService {
     vehicle: VehicleModel,
     driver: UserModel,
   ): Promise<void> {
-    await this.availabilityPoolModel.updateMany(
+    await this.calendarModel.updateMany(
       {
         vehicle: vehicle.id,
       },
@@ -70,7 +70,7 @@ export class CalendarService {
   public async unlinkDriverToVehicleCalendar(
     vehicle: VehicleModel,
   ): Promise<void> {
-    await this.availabilityPoolModel.updateMany(
+    await this.calendarModel.updateMany(
       {
         vehicle: vehicle.id,
       },
@@ -81,8 +81,8 @@ export class CalendarService {
   public async createVehicleCalendar(
     vehicle: VehicleModel,
     months: number = DEFAULT_INITIAL_CALENDAR_OPEN,
-  ): Promise<AvailabilityPoolInterface> {
-    return this.availabilityPoolModel.create({
+  ): Promise<CalendarInterface> {
+    return this.calendarModel.create({
       availability: AvailabilityTypeEnum.Available,
       endTime: this.getDateAfter(months),
       loc: vehicle.parkingLoc,
@@ -94,13 +94,13 @@ export class CalendarService {
   }
 
   private getDateBefore(
-    months: number = DEFAULT_CALEDAR_PERIOD,
+    months: number = DEFAULT_CALENDAR_PERIOD,
     now: Date = new Date(),
   ): Date {
     return new Date(now.getFullYear(), now.getMonth() - months, now.getDay());
   }
   private getDateAfter(
-    months: number = DEFAULT_CALEDAR_PERIOD,
+    months: number = DEFAULT_CALENDAR_PERIOD,
     now: Date = new Date(),
   ): Date {
     return new Date(now.getFullYear(), now.getMonth() + months, now.getDay());

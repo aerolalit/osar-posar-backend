@@ -1,5 +1,5 @@
 import { TicketModule } from './tickets/ticket-module';
-import { AvailabilityPoolModule } from './availability-pools';
+import { CalendarModule } from './calendars';
 import { VehicleModule } from './vehicles/vehicle.module';
 import { JwtAuthModule, EventDispatcherModule } from './../lib';
 import { DrivingLicenseModule } from './driving-licenses/driving-license.module';
@@ -14,7 +14,7 @@ import { ConfigModule } from '@nestjs/config';
 @Module({
   imports: [
     AuthModule,
-    AvailabilityPoolModule,
+    CalendarModule,
     JwtAuthModule,
     ConfigModule.forRoot({
       isGlobal: true,

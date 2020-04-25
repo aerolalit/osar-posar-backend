@@ -1,7 +1,7 @@
-import { CalendarService } from './../services';
+import { CalendarService } from '../services';
 import { Injectable } from '@nestjs/common';
-import { VehicleModel } from './../../vehicles/models';
-import { VEHICLE_REGISTRATION_EVENT } from './../../vehicles/constants';
+import { VehicleModel } from '../../vehicles/models';
+import { VEHICLE_REGISTRATION_EVENT } from '../../vehicles/constants';
 import { EventListener } from '../../../lib';
 
 @Injectable()

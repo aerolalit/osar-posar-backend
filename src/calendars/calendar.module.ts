@@ -3,18 +3,18 @@ import { CalendarController } from './controllers';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Module } from '@nestjs/common';
 import { CalendarService } from './services';
-import { AvailabilityPoolSchemaName, AvailabilityPoolSchema } from './schemas';
+import { CalendarSchemaName, CalendarSchema } from './schemas';
 
 @Module({
   controllers: [CalendarController],
   imports: [
     MongooseModule.forFeature([
       {
-        name: AvailabilityPoolSchemaName,
-        schema: AvailabilityPoolSchema,
+        name: CalendarSchemaName,
+        schema: CalendarSchema,
       },
     ]),
   ],
   providers: [VehicleRegistrationListner, CalendarService],
 })
-export class AvailabilityPoolModule {}
+export class CalendarModule {}

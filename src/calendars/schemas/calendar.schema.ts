@@ -1,13 +1,13 @@
 import { Schema } from 'mongoose';
 import { v4 as uuid } from 'uuid';
-import { VehicleTypeEnum, GeoSchema } from './../../../common';
-import { AvailabilityTypeEnum } from './../enums';
-import { VehicleSchemaName } from './../../vehicles/schemas';
-import { UserSchemaName } from './../../users/schemas';
+import { VehicleTypeEnum, GeoSchema } from '../../../common';
+import { AvailabilityTypeEnum } from '../enums';
+import { VehicleSchemaName } from '../../vehicles/schemas';
+import { UserSchemaName } from '../../users/schemas';
 
-export const AvailabilityPoolSchemaName: string = 'availability-pool';
+export const CalendarSchemaName: string = 'availability-pool';
 
-export const AvailabilityPoolSchema: Schema = new Schema({
+export const CalendarSchema: Schema = new Schema({
   _id: { type: String, default: uuid },
   availability: {
     enum: Object.values(AvailabilityTypeEnum),

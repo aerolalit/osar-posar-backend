@@ -1,19 +1,18 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
-import { VehicleModel } from './../../vehicles';
-import { VehicleTypeEnum, GeoPointInterface } from './../../../common';
-import { AvailabilityPoolSchemaName } from './../schemas';
-import { AvailabilityPoolModel } from '../models';
-import { TimeWindowInterface, AvailabilityPoolInterface } from '../interfaces';
-import { VehicleInterface } from '../../vehicles';
+import { VehicleModel, VehicleInterface } from '../../vehicles';
+import { VehicleTypeEnum, GeoPointInterface } from '../../../common';
+import { CalendarSchemaName } from '../schemas';
+import { CalendarModel } from '../models';
+import { TimeWindowInterface, CalendarInterface } from '../interfaces';
 import { AvailabilityTypeEnum } from '../enums';
 
 @Injectable()
 export class AvailabilityPoolService {
   constructor(
-    @InjectModel(AvailabilityPoolSchemaName)
-    private readonly availabilityPoolModel: Model<AvailabilityPoolModel>,
+    @InjectModel(CalendarSchemaName)
+    private readonly availabilityPoolModel: Model<CalendarModel>,
   ) {}
 
   public async findAvailableVehicles(
@@ -32,7 +31,7 @@ export class AvailabilityPoolService {
     driver: string,
     sTime: Date = new Date(),
     eTime: Date = this.getDate3MonthFromNow(),
-  ): Promise<AvailabilityPoolModel[]> {
+  ): Promise<CalendarModel[]> {
     const blockedTimeWindows: TimeWindowInterface[] = await this.queryBlockedTimeWindows(
       vehicle,
       driver,
@@ -49,7 +48,7 @@ export class AvailabilityPoolService {
       combinedBlockedTimeWindows,
     );
 
-    const resultTimeWindows: AvailabilityPoolInterface[] = [].concat(
+    const resultTimeWindows: CalendarInterface[] = [].concat(
       this.createAvailablityPoolEntries(
         combinedAvailableTimeWindows,
         AvailabilityTypeEnum.Available,
@@ -103,8 +102,8 @@ export class AvailabilityPoolService {
     availability: AvailabilityTypeEnum,
     driver: string,
     vehicle: VehicleModel,
-  ): AvailabilityPoolInterface[] {
-    const resultTimeWindows: AvailabilityPoolInterface[] = [];
+  ): CalendarInterface[] {
+    const resultTimeWindows: CalendarInterface[] = [];
 
     // TODO
     // for (const win of wins) {
