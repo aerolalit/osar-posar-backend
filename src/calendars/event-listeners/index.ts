@@ -1,1 +1,1 @@
-export * from './vehicle-registration.listeners';
+export * from './vehicle.listeners';

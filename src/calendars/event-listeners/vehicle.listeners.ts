@@ -1,10 +1,10 @@
-import { VEHICLE_DELETED_EVENT } from './../../vehicles/constants';
 import { CalendarService } from '../services';
 import { Injectable } from '@nestjs/common';
 import { VehicleModel } from '../../vehicles/models';
 import {
   VEHICLE_REGISTRATION_EVENT,
   VEHICLE_DRIVER_UPDATED,
+  VEHICLE_DELETED_EVENT,
 } from '../../vehicles/constants';
 import { EventListener } from '../../../lib';
 
