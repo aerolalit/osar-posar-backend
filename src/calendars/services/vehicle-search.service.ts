@@ -16,24 +16,31 @@ export class VehicleSearchService {
   public async findAvailableVehicles(dto: VehicleSearchDto): Promise<any[]> {
     return this.calendarModel.aggregate([
       {
-        $match: {
-          availability: {
-            $in: [
-              AvailabilityTypeEnum.Available,
-              AvailabilityTypeEnum.PartiallyAvailable,
-            ],
+        $geoNear: {
+          distanceField: 'distance.calculated',
+          includeLocs: 'distance.location',
+          near: dto.startPoint,
+          query: {
+            availability: {
+              $in: [
+                AvailabilityTypeEnum.Available,
+                AvailabilityTypeEnum.PartiallyAvailable,
+              ],
+            },
+            endTime: { $gt: dto.endTime },
+            startTime: { $lt: dto.startTime },
+            vehicleType: dto.vehicleType,
           },
-          endTime: { $gt: dto.endTime },
-          startTime: { $lt: dto.startTime },
-          vehicleType: dto.vehicleType,
+          spherical: true,
         },
       },
       {
         $project: {
           _id: false,
+          dist: true,
           driver: true,
           owner: true,
-          vehicle: 1,
+          vehicle: true,
         },
       },
     ]);

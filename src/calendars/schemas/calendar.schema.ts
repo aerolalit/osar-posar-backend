@@ -32,6 +32,6 @@ export const CalendarSchema: Schema = new Schema({
   .index({ startTime: 1 })
   .index({ endTime: 1 })
   .index({})
-  .index({ location: '2dsphere' });
+  .index({ loc: '2dsphere' });
 
 // TODO check other indexing oders as well
