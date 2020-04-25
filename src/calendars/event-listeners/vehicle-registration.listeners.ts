@@ -1,3 +1,4 @@
+import { VEHICLE_DELETED_EVENT } from './../../vehicles/constants';
 import { CalendarService } from '../services';
 import { Injectable } from '@nestjs/common';
 import { VehicleModel } from '../../vehicles/models';
@@ -19,5 +20,10 @@ export class VehicleEventsListener {
   @EventListener(VEHICLE_DRIVER_UPDATED)
   public async onDriverUpdate(vehicle: VehicleModel): Promise<void> {
     await this.calendarService.updateDriverToVehicle(vehicle);
+  }
+
+  @EventListener(VEHICLE_DELETED_EVENT)
+  public async onVehicleDeleten(vehicle: VehicleModel): Promise<void> {
+    await this.calendarService.deleteVehicleCalendar(vehicle);
   }
 }

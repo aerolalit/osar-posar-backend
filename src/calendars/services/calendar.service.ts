@@ -63,6 +63,12 @@ export class CalendarService {
     );
   }
 
+  public async deleteVehicleCalendar(vehicle: VehicleModel): Promise<void> {
+    // TODO: Add checks if  vehicle has any booking in future
+
+    await this.calendarModel.findOneAndDelete({ vehicle: vehicle.id });
+  }
+
   public async createVehicleCalendar(
     vehicle: VehicleModel,
     months: number = DEFAULT_INITIAL_CALENDAR_OPEN,
