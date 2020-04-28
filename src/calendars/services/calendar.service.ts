@@ -76,8 +76,8 @@ export class CalendarService {
     return this.calendarModel.create({
       availability: AvailabilityTypeEnum.Available,
       endTime: this.getDateAfter(months),
-      loc: vehicle.parkingLoc,
       owner: vehicle.owner,
+      startLocation: vehicle.parkingLoc,
       startTime: new Date(),
       vehicle: vehicle.id,
       vehicleType: vehicle.vehicleType,

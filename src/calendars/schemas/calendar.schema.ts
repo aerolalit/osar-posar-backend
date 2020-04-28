@@ -16,9 +16,10 @@ export const CalendarSchema: Schema = new Schema({
   },
   customer: { type: String, ref: UserSchemaName },
   driver: { type: String, ref: UserSchemaName },
+  endLocation: { type: GeoSchema },
   endTime: { type: Date, required: true },
-  loc: { type: GeoSchema },
   owner: { type: String, ref: UserSchemaName, required: true },
+  startLocation: { type: GeoSchema, required: true },
   startTime: { type: Date, required: true },
   vehicle: { type: String, ref: VehicleSchemaName, required: true },
   vehicleType: {
@@ -31,7 +32,7 @@ export const CalendarSchema: Schema = new Schema({
   .index({ availability: 1 })
   .index({ startTime: 1 })
   .index({ endTime: 1 })
-  .index({})
-  .index({ loc: '2dsphere' });
+  .index({ startLocation: '2dsphere' })
+  .index({ endLocation: '2dsphere' });
 
 // TODO check other indexing oders as well

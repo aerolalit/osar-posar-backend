@@ -17,8 +17,8 @@ export class VehicleSearchService {
     return this.calendarModel.aggregate([
       {
         $geoNear: {
-          distanceField: 'distance.calculated',
-          includeLocs: 'distance.location',
+          distanceField: 'distance',
+          key: 'startLocation',
           near: dto.startPoint,
           query: {
             availability: {
@@ -27,7 +27,9 @@ export class VehicleSearchService {
                 AvailabilityTypeEnum.PartiallyAvailable,
               ],
             },
-            endTime: { $gt: dto.endTime },
+            endTime: {
+              $gt: dto.endTime,
+            },
             startTime: { $lt: dto.startTime },
             vehicleType: dto.vehicleType,
           },
@@ -35,9 +37,12 @@ export class VehicleSearchService {
         },
       },
       {
+        $sort: { distance: 1 },
+      },
+      {
         $project: {
           _id: false,
-          dist: true,
+          distance: true,
           driver: true,
           owner: true,
           vehicle: true,

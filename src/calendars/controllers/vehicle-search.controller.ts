@@ -1,3 +1,5 @@
+import { DistanceDurationInterface } from './../../maps/interfaces';
+import { MapsService } from './../../maps/services';
 import { VehicleSearchDto } from './../dtos';
 import { RolesEnum } from './../../../lib/auth/enum';
 import { JwtAuthGuard } from './../../auth/guards';
@@ -11,7 +13,10 @@ import { Roles } from '../../../lib';
 @Controller('search/vehicle')
 @UseGuards(JwtAuthGuard)
 export class VehicleSearchController extends AbstractController {
-  constructor(private readonly vehicleSearchService: VehicleSearchService) {
+  constructor(
+    private readonly vehicleSearchService: VehicleSearchService,
+    private readonly mapsService: MapsService,
+  ) {
     super();
   }
 
@@ -20,6 +25,14 @@ export class VehicleSearchController extends AbstractController {
   public async searchAvailableVehicles(
     @Body() dto: VehicleSearchDto,
   ): Promise<any[]> {
+    dto.startTime = new Date(dto.startTime);
+    if (!dto.endTime) {
+      const distDur: DistanceDurationInterface = await this.mapsService.getDistanceDuration(
+        dto,
+      );
+      dto.endTime = new Date(dto.startTime.getTime() + distDur.duration * 1000);
+    }
+
     return this.vehicleSearchService.findAvailableVehicles(dto);
   }
 }

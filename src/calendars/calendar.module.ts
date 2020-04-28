@@ -1,3 +1,4 @@
+import { MapsModule } from './../maps/maps.module';
 import { VehicleEventsListener } from './event-listeners';
 import { CalendarController, VehicleSearchController } from './controllers';
 import { MongooseModule } from '@nestjs/mongoose';
@@ -8,6 +9,7 @@ import { CalendarSchemaName, CalendarSchema } from './schemas';
 @Module({
   controllers: [VehicleSearchController, CalendarController],
   imports: [
+    MapsModule,
     MongooseModule.forFeature([
       {
         name: CalendarSchemaName,

@@ -1,3 +1,4 @@
+import { MapsModule } from './maps/maps.module';
 import { TicketModule } from './tickets/ticket-module';
 import { CalendarModule } from './calendars';
 import { VehicleModule } from './vehicles/vehicle.module';
@@ -13,6 +14,7 @@ import { ConfigModule } from '@nestjs/config';
 
 @Module({
   imports: [
+    MapsModule,
     AuthModule,
     CalendarModule,
     JwtAuthModule,

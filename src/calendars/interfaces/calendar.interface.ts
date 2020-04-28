@@ -8,7 +8,8 @@ export interface CalendarInterface extends TimeWindowInterface {
   availability: AvailabilityTypeEnum;
   customer?: string | UserInterface;
   driver?: string | UserInterface;
-  loc: GeoInterface;
+  endLocation?: GeoInterface;
+  startLocation: GeoInterface;
   owner: string | UserInterface;
   vehicle: string | VehicleInterface;
   vehicleType: VehicleTypeEnum;

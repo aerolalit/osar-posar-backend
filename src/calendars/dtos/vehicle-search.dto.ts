@@ -8,6 +8,7 @@ import {
   Allow,
   IsNotEmptyObject,
   IsOptional,
+  MinDate,
 } from 'class-validator';
 import {
   ApiModelProperty,
@@ -18,9 +19,11 @@ export class VehicleSearchDto {
   @ApiModelProperty()
   @IsDate()
   @Type(() => Date)
+  @MinDate(new Date())
   public startTime: Date;
 
   @ApiModelProperty()
+  @IsOptional()
   @IsDate()
   @Type(() => Date)
   public endTime: Date;
