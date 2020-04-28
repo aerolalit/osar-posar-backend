@@ -3,7 +3,11 @@ import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import * as $ from 'mongo-dot-notation';
-import { CreateVehicleDto, UpdateVehicleDto } from './../dtos';
+import {
+  CreateVehicleDto,
+  UpdateVehicleDto,
+  RecentLocationDto,
+} from './../dtos';
 import { VehicleModel } from './../models';
 import { VehicleSchemaName } from './../schemas';
 import { VehicleInterface } from '../interfaces';
@@ -56,6 +60,13 @@ export class VehicleService {
     return this.vehicleModel.findByIdAndUpdate(vehicleId, $.flatten(dto), {
       new: true,
     });
+  }
+
+  public async updateRecentLocation(
+    vehicleId: string,
+    dto: RecentLocationDto,
+  ): Promise<VehicleModel> {
+    return this.vehicleModel.findByIdAndUpdate(vehicleId, dto, { new: true });
   }
 
   public async updateDriver(

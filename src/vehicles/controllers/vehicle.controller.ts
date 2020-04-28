@@ -22,7 +22,11 @@ import {
 } from './../../../lib';
 import { JwtAuthGuard } from './../../auth/guards';
 import { VehicleService } from './../services';
-import { CreateVehicleDto, UpdateVehicleDto } from './../dtos';
+import {
+  CreateVehicleDto,
+  UpdateVehicleDto,
+  RecentLocationDto,
+} from './../dtos';
 import { VehicleInterface } from '../interfaces';
 import { VehicleCreateVoter, VehicleUpdateVoter } from '../voters';
 
@@ -97,5 +101,22 @@ export class VehicleController extends AbstractController {
     @ParamModel(':userId', UserSchemaName) user: UserModel,
   ): Promise<VehicleInterface> {
     return this.vehicleService.updateDriver(vehicle, user.id);
+  }
+
+  @Post(':vehicleId/recent-location')
+  @Roles(RolesEnum.driver)
+  public async updateRecentLocation(
+    @ParamModel(':vehicleId', VehicleSchemaName) vehicle: VehicleModel,
+    @Body() dto: RecentLocationDto,
+  ): Promise<VehicleModel> {
+    return this.vehicleService.updateRecentLocation(vehicle.id, dto);
+  }
+
+  @Get(':vehicleId/recent-location')
+  @Roles(RolesEnum.user)
+  public async getRecentLocation(
+    @ParamModel(':vehicleId', VehicleSchemaName) vehicle: VehicleModel,
+  ): Promise<RecentLocationDto> {
+    return { recentLoc: vehicle.recentLoc };
   }
 }
