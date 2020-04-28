@@ -1,9 +1,17 @@
+import { PermissionInterface } from './../../auth/interfaces';
+import { UserRoleInterface } from './../interfaces';
+import { VehicleModel } from './../../vehicles/models';
 import { Model } from 'mongoose';
-import { RegisterUserDto } from '../dtos/register-user.dto';
+import { RegisterUserDto } from '../dtos';
 import { UserModel } from '../models';
-import { UserSchemaName } from '../schemas/user.schema';
+import { UserSchemaName } from '../schemas';
 import { InjectModel } from '@nestjs/mongoose';
-import { Injectable } from '@nestjs/common';
+import {
+  Injectable,
+  InternalServerErrorException,
+  NotFoundException,
+} from '@nestjs/common';
+import { RolesEnum } from '../../../lib';
 
 @Injectable()
 export class UserService {
@@ -32,12 +40,141 @@ export class UserService {
   }
 
   public async create(dto: RegisterUserDto): Promise<UserModel> {
-    return this.userModel.create({
+    const user: UserModel = await this.userModel.create({
       dob: dto.dob,
       email: dto.email,
       firstName: dto.firstName,
       lastName: dto.lastName,
       mobileNumber: dto.mobileNumber,
+      roles: [],
     });
+
+    await this.assignAbsolutePermision(user);
+
+    return user;
+  }
+
+  public async assignSahujiRoleToUser(
+    vehicle: VehicleModel,
+    userId: string,
+  ): Promise<UserModel> {
+    const user: UserModel = await this.userModel.findById(userId);
+
+    const roles: UserRoleInterface[] = user.roles.filter(
+      (_role: UserRoleInterface): boolean => _role.type === RolesEnum.sahuji,
+    );
+
+    if (roles.length !== 1) {
+      throw new InternalServerErrorException('Something went wong');
+    }
+
+    user.roles.forEach((_role: UserRoleInterface): void => {
+      if (_role.type === RolesEnum.sahuji) {
+        _role.permissions.push({
+          acls: [],
+          vehicleId: vehicle.id,
+        });
+      }
+    });
+
+    user.save();
+
+    return;
+  }
+
+  public async assignDriverPermission(
+    vehicleId: string,
+    userId: string,
+  ): Promise<void> {
+    const user: UserModel = await this.findOneById(userId);
+
+    for (const role of user.roles) {
+      if (role.type === RolesEnum.driver) {
+        role.permissions.push({
+          acls: [],
+          vehicleId,
+        });
+      }
+    }
+    user.save();
+  }
+
+  public async removeDriverPermissionVehicle(vehicleId: string): Promise<void> {
+    const users: UserModel[] = await this.userModel.find({
+      roles: {
+        $elemMatch: {
+          permissions: {
+            $elemMatch: {
+              vehicleId,
+            },
+          },
+          type: RolesEnum.driver,
+        },
+      },
+    });
+
+    for (const user of users) {
+      for (const role of user.roles) {
+        if (role.type === RolesEnum.driver) {
+          // tslint:disable-next-line: forin
+          for (const i in role.permissions) {
+            const permission: PermissionInterface = role.permissions[i];
+            if (permission.vehicleId === vehicleId) {
+              role.permissions.splice(Number(i));
+            }
+          }
+        }
+      }
+      user.save();
+    }
+  }
+
+  public async removePermissionsForVehicle(vehicleId: string): Promise<void> {
+    const users: UserModel[] = await this.userModel.find({
+      roles: {
+        $elemMatch: {
+          permissions: {
+            $elemMatch: {
+              vehicleId,
+            },
+          },
+        },
+      },
+    });
+
+    for (const user of users) {
+      for (const role of user.roles) {
+        // tslint:disable-next-line: forin
+        for (const i in role.permissions) {
+          const permission: PermissionInterface = role.permissions[i];
+          if (permission.vehicleId === vehicleId) {
+            role.permissions.splice(Number(i));
+          }
+        }
+      }
+      user.save();
+    }
+  }
+
+  private async assignAbsolutePermision(user: UserModel): Promise<UserModel> {
+    if (user.roles.length) {
+      throw new InternalServerErrorException(
+        "Can't assign absolute permission to user",
+      );
+    }
+    const roles: UserRoleInterface[] = [
+      {
+        permissions: [],
+        type: RolesEnum.sahuji,
+      },
+      {
+        permissions: [],
+        type: RolesEnum.driver,
+      },
+    ];
+
+    user = await this.userModel.findByIdAndUpdate(user.id, { roles });
+
+    return user;
   }
 }

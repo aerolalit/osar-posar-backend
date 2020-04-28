@@ -1,23 +1,35 @@
-import { UpdateVehicleDto } from './../dtos/update-vehicle.dto';
-import { CreateVehicleDto } from './../dtos';
-import { VehicleModel } from './../models';
-import { VehicleSchemaName } from './../schemas';
+import { VehicleSearchDto } from './../../calendars/dtos';
+import { EventDispatcher } from './../../../lib';
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import * as $ from 'mongo-dot-notation';
-import { VehicleInterface } from '../interfaces';
+import {
+  CreateVehicleDto,
+  UpdateVehicleDto,
+  RecentLocationDto,
+} from './../dtos';
+import { VehicleModel } from './../models';
+import { VehicleSchemaName } from './../schemas';
+import { VehicleInterface, VehicelDistanceInterface } from '../interfaces';
+import {
+  VEHICLE_REGISTRATION_EVENT,
+  VEHICLE_DELETED_EVENT,
+  VEHICLE_DRIVER_UPDATED,
+} from '../constants';
+import { ONLINE_THRESHOLD_HOURS } from '../../calendars/constants';
 
 @Injectable()
 export class VehicleService {
   constructor(
     @InjectModel(VehicleSchemaName)
     private readonly vehicleModel: Model<VehicleModel>,
+    private readonly eventDispatcher: EventDispatcher,
   ) {}
 
   public async findAllByUserId(userId: string): Promise<VehicleInterface[]> {
     return this.vehicleModel.find({
-      $or: [{ owner: userId }, { drivers: { $in: [userId] } }],
+      $or: [{ owner: userId }, { driver: userId }],
     });
   }
 
@@ -29,7 +41,18 @@ export class VehicleService {
     userId: string,
     dto: CreateVehicleDto,
   ): Promise<VehicleModel> {
-    return this.vehicleModel.create({ ...dto, owner: userId });
+    const vehicle: VehicleModel = await this.vehicleModel.create({
+      ...dto,
+      owner: userId,
+    });
+
+    await this.eventDispatcher.dispatch(
+      VEHICLE_REGISTRATION_EVENT,
+      vehicle,
+      userId,
+    );
+
+    return vehicle;
   }
 
   public async update(
@@ -41,7 +64,66 @@ export class VehicleService {
     });
   }
 
-  public async delete(vehicleId: string): Promise<VehicleModel> {
-    return this.vehicleModel.findByIdAndDelete(vehicleId);
+  public async updateRecentLocation(
+    vehicleId: string,
+    dto: RecentLocationDto,
+  ): Promise<VehicleModel> {
+    return this.vehicleModel.findByIdAndUpdate(vehicleId, dto, { new: true });
+  }
+
+  public async updateDriver(
+    vehicle: VehicleModel,
+    driver: string,
+  ): Promise<VehicleModel> {
+    // TODO add invitation and invitation acceptance if the driver is not sahuji
+    vehicle = await this.vehicleModel.findByIdAndUpdate(
+      vehicle.id,
+      { driver },
+      { new: true },
+    );
+    await this.eventDispatcher.dispatch(VEHICLE_DRIVER_UPDATED, vehicle);
+
+    return vehicle;
+  }
+
+  public async delete(vehicle: VehicleModel): Promise<VehicleModel> {
+    this.eventDispatcher.dispatch(VEHICLE_DELETED_EVENT, vehicle);
+
+    return this.vehicleModel.findByIdAndDelete(vehicle.id);
+  }
+
+  public async searchRecentlyUpdatedNearbyVehicles(
+    dto: VehicleSearchDto,
+  ): Promise<VehicelDistanceInterface[]> {
+    const currentTime: Date = new Date();
+
+    const lastOnlineThresholdTime: Date = new Date(
+      currentTime.setHours(currentTime.getHours() - ONLINE_THRESHOLD_HOURS),
+    );
+
+    return this.vehicleModel.aggregate([
+      {
+        $geoNear: {
+          distanceField: 'distance',
+          near: dto.startPoint,
+          query: {
+            updatedAt: {
+              $gt: lastOnlineThresholdTime,
+            },
+            vehicleType: dto.vehicleType,
+          },
+        },
+      },
+      {
+        $sort: { distance: 1 },
+      },
+      { $limit: 100 },
+      {
+        $project: {
+          _id: true,
+          distance: true,
+        },
+      },
+    ]);
   }
 }

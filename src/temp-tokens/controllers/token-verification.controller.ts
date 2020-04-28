@@ -1,3 +1,4 @@
+import { RolesEnum } from './../../../lib/auth/enum/roles.enum';
 import { JwtAuthGuard } from './../../auth/guards/jwt-auth.guard';
 import { VerifyTempTokenDto } from './../dtos/temp-token.dto';
 import { MobileNoVerificationTokenService } from './../services/mobile-no-verification-token.service';
@@ -13,6 +14,7 @@ import {
 } from '@nestjs/common';
 import { User } from '../../auth/decorator';
 import { UserTokenInterface } from '../../auth';
+import { Roles } from '../../../lib';
 
 @ApiTags('verify')
 @Controller('verify')
@@ -24,6 +26,7 @@ export class TokenVerificationController {
 
   @Post()
   @HttpCode(HttpStatus.CREATED)
+  @Roles(RolesEnum.user)
   public async verify(
     @Body() dto: VerifyTempTokenDto,
     @User() userToken: UserTokenInterface,

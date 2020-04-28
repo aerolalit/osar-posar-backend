@@ -1,3 +1,4 @@
+import { RolesEnum } from './../../../lib/auth/enum/roles.enum';
 import {
   Controller,
   UseGuards,
@@ -7,10 +8,11 @@ import {
   Patch,
   Req,
   Delete,
+  BadRequestException,
 } from '@nestjs/common';
 import { FastifyRequest } from 'fastify';
 import { ApiTags } from '@nestjs/swagger';
-import { AbstractController, ParamModel } from './../../../lib';
+import { AbstractController, ParamModel, Roles } from './../../../lib';
 import { UserModel } from './../../users/models';
 import { UserSchemaName } from './../../users/schemas';
 import { DrivingLicenseSchemaName } from './../schemas';
@@ -32,6 +34,7 @@ const ID: string = ':id';
 @ApiTags('driving-license')
 @Controller('user/:userId/driving-licenses')
 @UseGuards(JwtAuthGuard)
+@Roles(RolesEnum.user)
 export class DrivingLicenseController extends AbstractController {
   constructor(private readonly drivingLicenseService: DrivingLicenseService) {
     super();
@@ -52,6 +55,7 @@ export class DrivingLicenseController extends AbstractController {
   }
 
   @Get(ID)
+  @Roles(RolesEnum.user)
   public async getDrivingLicense(
     @ParamModel({ _id: ':id', user: ':userId' }, DrivingLicenseSchemaName)
     drivingLicense: DrivingLicenseModel,
@@ -79,6 +83,56 @@ export class DrivingLicenseController extends AbstractController {
     );
 
     return this.drivingLicenseService.create(user.id, dto);
+  }
+
+  @Post(':id/request-verification')
+  public async requestVerification(
+    @ParamModel({ _id: ':id', user: ':userId' }, DrivingLicenseSchemaName)
+    drivingLicense: DrivingLicenseModel,
+    @Req() request: FastifyRequest,
+  ): Promise<DrivingLicenseInterface> {
+    await this.denyAccessUnlessGranted(
+      DrivingLicenseUpdateVoter.UPDATE,
+      drivingLicense,
+      request,
+    );
+
+    if (drivingLicense.isVerified) {
+      throw new BadRequestException(
+        `driving license with id ${drivingLicense.id} is already verified`,
+      );
+    } else if (drivingLicense.verificationRequested) {
+      throw new BadRequestException(
+        `Verification already requested for driving license with id ${drivingLicense.id}`,
+      );
+    }
+
+    return this.drivingLicenseService.requestVerification(drivingLicense);
+  }
+
+  @Post(':id/cancel-verification-request')
+  public async cancelVerificationRequest(
+    @ParamModel({ _id: ':id', user: ':userId' }, DrivingLicenseSchemaName)
+    drivingLicense: DrivingLicenseModel,
+    @Req() request: FastifyRequest,
+  ): Promise<DrivingLicenseInterface> {
+    await this.denyAccessUnlessGranted(
+      DrivingLicenseUpdateVoter.UPDATE,
+      drivingLicense,
+      request,
+    );
+
+    if (drivingLicense.isVerified) {
+      throw new BadRequestException(
+        `driving license with id ${drivingLicense.id} is already verified`,
+      );
+    } else if (!drivingLicense.verificationRequested) {
+      throw new BadRequestException(
+        `No verification request was made for driving license with id ${drivingLicense.id}`,
+      );
+    }
+
+    return this.drivingLicenseService.cancelVerificationRequest(drivingLicense);
   }
 
   @Patch(ID)
@@ -109,6 +163,6 @@ export class DrivingLicenseController extends AbstractController {
       request,
     );
 
-    return this.drivingLicenseService.deleteById(drivingLicense.id);
+    return this.drivingLicenseService.delete(drivingLicense);
   }
 }

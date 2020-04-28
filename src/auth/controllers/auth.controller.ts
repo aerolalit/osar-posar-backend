@@ -23,6 +23,7 @@ import {
 } from '@nestjs/common';
 import { ApiResponse, ApiTags } from '@nestjs/swagger';
 import { User } from '../decorator';
+import { Roles, RolesEnum } from '../../../lib';
 
 @Controller('auth')
 @ApiTags('auth')
@@ -30,6 +31,7 @@ export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
   @Post('login')
+  @Roles(RolesEnum.anonymous)
   @ApiResponse({
     description: INVALID_CREDENTIALS_MESSAGE,
     status: HttpStatus.UNAUTHORIZED,
@@ -51,6 +53,7 @@ export class AuthController {
   }
 
   @Get('refresh')
+  @Roles(RolesEnum.user)
   @UseGuards(RefreshAuthGuard)
   public async refresh(
     @User() refreshTokenPayload: RefreshTokenPayloadInterface,

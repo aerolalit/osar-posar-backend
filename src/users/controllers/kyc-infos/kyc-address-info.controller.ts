@@ -15,12 +15,14 @@ import { UserTokenInterface } from '../../../auth';
 import { User } from '../../../auth/decorator';
 import { AddressInfoInterface } from '../../interfaces';
 import { ApiTags } from '@nestjs/swagger';
+import { Roles, RolesEnum } from '../../../../lib';
 
 const ADRESS_INFO: string = 'address-info';
 
 @ApiTags('kyc')
 @Controller('user/kyc')
 @UseGuards(JwtAuthGuard)
+@Roles(RolesEnum.user)
 export class KycAddressInfoController {
   constructor(protected readonly kycService: KycAddressInfoService) {}
 

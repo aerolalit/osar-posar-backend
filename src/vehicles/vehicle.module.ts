@@ -11,6 +11,7 @@ import {
 
 @Module({
   controllers: [VehicleController],
+  exports: [VehicleService],
   imports: [
     MongooseModule.forFeature([
       {

@@ -1,3 +1,6 @@
+import { MapsModule } from './maps/maps.module';
+import { TicketModule } from './tickets/ticket-module';
+import { CalendarModule } from './calendars';
 import { VehicleModule } from './vehicles/vehicle.module';
 import { JwtAuthModule, EventDispatcherModule } from './../lib';
 import { DrivingLicenseModule } from './driving-licenses/driving-license.module';
@@ -11,7 +14,9 @@ import { ConfigModule } from '@nestjs/config';
 
 @Module({
   imports: [
+    MapsModule,
     AuthModule,
+    CalendarModule,
     JwtAuthModule,
     ConfigModule.forRoot({
       isGlobal: true,
@@ -21,6 +26,7 @@ import { ConfigModule } from '@nestjs/config';
     VehicleModule,
     EventDispatcherModule,
     TempTokenModule,
+    TicketModule,
     MongooseModule.forRoot(environment.mongodb, {
       useCreateIndex: true,
       useFindAndModify: false,

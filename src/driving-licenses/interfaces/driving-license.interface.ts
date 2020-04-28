@@ -9,4 +9,5 @@ export interface DrivingLicenseInterface {
   issuedOn: Date;
   licenseNo: string;
   user: string | UserInterface;
+  verificationRequested: boolean;
 }

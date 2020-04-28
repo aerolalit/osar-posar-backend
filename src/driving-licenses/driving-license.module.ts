@@ -1,8 +1,14 @@
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { DrivingLicenseSchema, DrivingLicenseSchemaName } from './schemas';
-import { DrivingLicenseController } from './controllers';
-import { DrivingLicenseService } from './services';
+import {
+  DrivingLicenseController,
+  DrivingLicenseVerificationController,
+} from './controllers';
+import {
+  DrivingLicenseService,
+  DrivingLicenseVerificationService,
+} from './services';
 import {
   DrivingLicenseCreateVoter,
   DrivingLicenseReadAllVoter,
@@ -12,7 +18,7 @@ import {
 } from './voters';
 
 @Module({
-  controllers: [DrivingLicenseController],
+  controllers: [DrivingLicenseController, DrivingLicenseVerificationController],
   imports: [
     MongooseModule.forFeature([
       {
@@ -23,6 +29,7 @@ import {
   ],
   providers: [
     DrivingLicenseService,
+    DrivingLicenseVerificationService,
     DrivingLicenseCreateVoter,
     DrivingLicenseReadVoter,
     DrivingLicenseReadAllVoter,

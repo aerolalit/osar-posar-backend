@@ -1,3 +1,4 @@
+import { JwtAuthService } from './services/jwt-auth.service';
 import { environment } from './../environments';
 import { JwtStrategy, RefreshStrategy } from './stratagies';
 import {
@@ -33,6 +34,7 @@ import { JwtModule } from '@nestjs/jwt';
     TokenGenerationService,
     JwtStrategy,
     RefreshStrategy,
+    JwtAuthService,
   ],
 })
 export class AuthModule {}

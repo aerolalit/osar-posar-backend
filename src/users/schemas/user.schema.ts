@@ -1,3 +1,4 @@
+import { UserRoleSchema } from './user-role.schema';
 import { Schema } from 'mongoose';
 import { v4 as uuid } from 'uuid';
 
@@ -13,6 +14,7 @@ export const UserSchema: Schema = new Schema({
   lastName: { type: String, required: true },
   mobileNumber: { type: String, required: true, unique: true },
   password: { type: String },
+  roles: [UserRoleSchema],
   salt: { type: String },
 });
 
