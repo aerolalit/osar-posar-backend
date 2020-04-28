@@ -1,3 +1,4 @@
+import { VehicleSearchDto } from './../../calendars/dtos';
 import { EventDispatcher } from './../../../lib';
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
@@ -10,12 +11,13 @@ import {
 } from './../dtos';
 import { VehicleModel } from './../models';
 import { VehicleSchemaName } from './../schemas';
-import { VehicleInterface } from '../interfaces';
+import { VehicleInterface, VehicelDistanceInterface } from '../interfaces';
 import {
   VEHICLE_REGISTRATION_EVENT,
   VEHICLE_DELETED_EVENT,
   VEHICLE_DRIVER_UPDATED,
 } from '../constants';
+import { ONLINE_THRESHOLD_HOURS } from '../../calendars/constants';
 
 @Injectable()
 export class VehicleService {
@@ -88,5 +90,40 @@ export class VehicleService {
     this.eventDispatcher.dispatch(VEHICLE_DELETED_EVENT, vehicle);
 
     return this.vehicleModel.findByIdAndDelete(vehicle.id);
+  }
+
+  public async searchRecentlyUpdatedNearbyVehicles(
+    dto: VehicleSearchDto,
+  ): Promise<VehicelDistanceInterface[]> {
+    const currentTime: Date = new Date();
+
+    const lastOnlineThresholdTime: Date = new Date(
+      currentTime.setHours(currentTime.getHours() - ONLINE_THRESHOLD_HOURS),
+    );
+
+    return this.vehicleModel.aggregate([
+      {
+        $geoNear: {
+          distanceField: 'distance',
+          near: dto.startPoint,
+          query: {
+            updatedAt: {
+              $gt: lastOnlineThresholdTime,
+            },
+            vehicleType: dto.vehicleType,
+          },
+        },
+      },
+      {
+        $sort: { distance: 1 },
+      },
+      { $limit: 100 },
+      {
+        $project: {
+          _id: true,
+          distance: true,
+        },
+      },
+    ]);
   }
 }

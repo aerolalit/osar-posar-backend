@@ -1,3 +1,4 @@
+import { VehicleSearchResultInterface } from './../interfaces';
 import { DistanceDurationInterface } from './../../maps/interfaces';
 import { MapsService } from './../../maps/services';
 import { VehicleSearchDto } from './../dtos';
@@ -24,7 +25,7 @@ export class VehicleSearchController extends AbstractController {
   @Roles(RolesEnum.user)
   public async searchAvailableVehicles(
     @Body() dto: VehicleSearchDto,
-  ): Promise<any[]> {
+  ): Promise<VehicleSearchResultInterface[]> {
     dto.startTime = new Date(dto.startTime);
     if (!dto.endTime) {
       const distDur: DistanceDurationInterface = await this.mapsService.getDistanceDuration(

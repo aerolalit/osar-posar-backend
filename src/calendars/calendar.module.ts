@@ -1,3 +1,4 @@
+import { VehicleModule } from './../vehicles/vehicle.module';
 import { MapsModule } from './../maps/maps.module';
 import { VehicleEventsListener } from './event-listeners';
 import { CalendarController, VehicleSearchController } from './controllers';
@@ -10,6 +11,7 @@ import { CalendarSchemaName, CalendarSchema } from './schemas';
   controllers: [VehicleSearchController, CalendarController],
   imports: [
     MapsModule,
+    VehicleModule,
     MongooseModule.forFeature([
       {
         name: CalendarSchemaName,

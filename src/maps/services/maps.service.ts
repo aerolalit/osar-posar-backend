@@ -1,4 +1,4 @@
-import { DEFAULT_DISTANCE, DEFAUKT_DURATION } from './../constants';
+import { DEFAULT_DISTANCE, DEFAULT_DURATION } from './../constants';
 import { ConfigService } from '@nestjs/config';
 import { VehicleSearchDto } from './../../calendars/dtos/vehicle-search.dto';
 import {
@@ -29,7 +29,7 @@ export class MapsService {
 
     const distanceDuration: DistanceDurationInterface = {
       distance: DEFAULT_DISTANCE,
-      duration: DEFAUKT_DURATION,
+      duration: DEFAULT_DURATION,
     };
 
     if (
