@@ -1,4 +1,4 @@
-import { RolesEnum } from './../../../lib/auth/enum/roles.enum';
+import { RolesEnum } from '../../../lib/auth/enums/roles.enum';
 import {
   Controller,
   UseGuards,
