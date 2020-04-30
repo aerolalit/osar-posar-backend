@@ -18,7 +18,9 @@ export class VehicleSearchService {
     private readonly vehicleService: VehicleService,
   ) {}
 
-  public async findAvailableVehicles(dto: VehicleSearchDto): Promise<any[]> {
+  public async findAvailableVehicles(
+    dto: VehicleSearchDto,
+  ): Promise<VehicleSearchResultInterface[]> {
     if (
       dto.startTime.getTime() <
       this.addHours(new Date(), INSTANT_SEARCH_HOURS).getTime()

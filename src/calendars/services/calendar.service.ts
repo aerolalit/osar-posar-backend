@@ -10,6 +10,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { CalendarModel } from '../models';
+import { BookingModel } from '../../bookings/models';
 
 @Injectable()
 export class CalendarService {
@@ -61,6 +62,18 @@ export class CalendarService {
       },
       { driver: vehicle.driver },
     );
+  }
+
+  public async isVehicleAvailable(
+    vehicleId: string,
+    startTime: Date,
+    endTime: Date,
+  ): Promise<boolean> {
+    return !!(await this.calendarModel.findOne({
+      endTime: { $gt: endTime },
+      startTime: { $lt: startTime },
+      vehicle: vehicleId,
+    }));
   }
 
   public async deleteVehicleCalendar(vehicle: VehicleModel): Promise<void> {

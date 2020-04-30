@@ -1,0 +1,57 @@
+import { BookingStatusEnum } from '../enums';
+import { BookingRequestDto } from '../dtos';
+import { BookingSchemaName } from '../schemas';
+import { Injectable, NotAcceptableException } from '@nestjs/common';
+import { InjectModel } from '@nestjs/mongoose';
+import { Model } from 'mongoose';
+import { BookingModel } from '../models';
+
+@Injectable()
+export class BookingService {
+  constructor(
+    @InjectModel(BookingSchemaName)
+    private readonly bookingModel: Model<BookingModel>,
+  ) {}
+
+  public async createRequest(
+    dto: BookingRequestDto,
+    vehicleId: string,
+    customerId: string,
+  ): Promise<BookingModel> {
+    return this.bookingModel.create({
+      ...dto,
+      customer: customerId,
+      status: BookingStatusEnum.Pending,
+      vehicle: vehicleId,
+    });
+  }
+
+  public async declineRequest(
+    bookingRequest: BookingModel,
+  ): Promise<BookingModel> {
+    if (bookingRequest.status !== BookingStatusEnum.Pending) {
+      throw new NotAcceptableException(
+        'This booking request is not in declinable state',
+      );
+    }
+
+    return this.bookingModel.findByIdAndUpdate(
+      bookingRequest.id,
+      {
+        status: BookingStatusEnum.Declined,
+      },
+      { new: true },
+    );
+  }
+
+  public async getBookings(vehicleIds: string[]): Promise<BookingModel[]> {
+    return this.bookingModel.aggregate([
+      {
+        $match: { vehicle: { $in: vehicleIds } },
+      },
+      {
+        $sort: { createdAt: 1 },
+      },
+    ]);
+  }
+}

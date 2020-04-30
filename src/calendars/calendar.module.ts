@@ -9,6 +9,7 @@ import { CalendarSchemaName, CalendarSchema } from './schemas';
 
 @Module({
   controllers: [VehicleSearchController, CalendarController],
+  exports: [CalendarService],
   imports: [
     MapsModule,
     VehicleModule,
