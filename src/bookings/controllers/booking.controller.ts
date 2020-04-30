@@ -79,4 +79,16 @@ export class BookingController {
   ): Promise<BookingModel> {
     return this.bookingService.declineRequest(booking);
   }
+
+  @Post('vehicle/:vehicleId/accept-request/:bookingRequestId')
+  @Roles(RolesEnum.driver, RolesEnum.sahuji)
+  public async acceptRequest(
+    @ParamModel(
+      { _id: 'bookingRequestId', vehicle: ':vehicleId' },
+      BookingSchemaName,
+    )
+    booking: BookingModel,
+  ): Promise<BookingModel> {
+    return this.bookingService.acceptRequest(booking);
+  }
 }

@@ -31,7 +31,7 @@ export class BookingService {
   ): Promise<BookingModel> {
     if (bookingRequest.status !== BookingStatusEnum.Pending) {
       throw new NotAcceptableException(
-        'This booking request is not in declinable state',
+        'This booking request is not in declinable anymore.',
       );
     }
 
@@ -39,6 +39,24 @@ export class BookingService {
       bookingRequest.id,
       {
         status: BookingStatusEnum.Declined,
+      },
+      { new: true },
+    );
+  }
+
+  public async acceptRequest(
+    bookingRequest: BookingModel,
+  ): Promise<BookingModel> {
+    if (bookingRequest.status !== BookingStatusEnum.Pending) {
+      throw new NotAcceptableException(
+        'This booking request is not in acceptable anymore.',
+      );
+    }
+
+    return this.bookingModel.findByIdAndUpdate(
+      bookingRequest.id,
+      {
+        status: BookingStatusEnum.Accepted,
       },
       { new: true },
     );
