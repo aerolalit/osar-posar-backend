@@ -35,19 +35,49 @@ export class VehicleSearchService {
           key: 'startLocation',
           near: dto.startPoint,
           query: {
-            availability: {
-              $in: [
-                AvailabilityTypeEnum.Available,
-                AvailabilityTypeEnum.PartiallyAvailable,
-              ],
-            },
-            endTime: {
-              $gt: dto.endTime,
-            },
-            startTime: { $lt: dto.startTime },
-            vehicleType: dto.vehicleType,
+            $or: [
+              {
+                $or: [
+                  { startTime: { $gte: dto.startTime, $lt: dto.endTime } },
+                  { endTime: { $gt: dto.startTime, $lte: dto.endTime } },
+                ],
+                vehicleType: dto.vehicleType,
+              },
+              {
+                availability: {
+                  $in: [
+                    AvailabilityTypeEnum.Available,
+                    AvailabilityTypeEnum.PartiallyAvailable,
+                  ],
+                },
+                endTime: {
+                  $gt: dto.endTime,
+                },
+                startTime: { $lt: dto.startTime },
+                vehicleType: dto.vehicleType,
+              },
+            ],
           },
           spherical: true,
+        },
+      },
+
+      {
+        $group: {
+          _id: '$vehicle',
+          availabilities: { $addToSet: '$availability' },
+          availability: { $first: '$availability' },
+          distance: { $first: '$distance' },
+          startLocation: { $first: '$startLocation' },
+          vehicle: { $first: '$vehicle' },
+          vehicleType: { $first: '$vehicleType' },
+        },
+      },
+      {
+        $match: {
+          availabilities: {
+            $nin: [AvailabilityTypeEnum.Booked, AvailabilityTypeEnum.Blocked],
+          },
         },
       },
       {
@@ -56,10 +86,11 @@ export class VehicleSearchService {
       {
         $project: {
           _id: false,
+          availability: true,
           distance: true,
-          driver: true,
-          owner: true,
+          startLocation: true,
           vehicle: true,
+          vehicleType: true,
         },
       },
     ]);

@@ -6,11 +6,8 @@ import { UserInterface } from '../../users/interfaces';
 
 export interface CalendarInterface extends TimeWindowInterface {
   availability: AvailabilityTypeEnum;
-  customer?: string | UserInterface;
-  driver?: string | UserInterface;
   endLocation?: GeoInterface;
   startLocation: GeoInterface;
-  owner: string | UserInterface;
   vehicle: string | VehicleInterface;
   vehicleType: VehicleTypeEnum;
 }

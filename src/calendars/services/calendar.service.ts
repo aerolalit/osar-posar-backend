@@ -6,7 +6,7 @@ import {
 } from '../constants';
 import { CalendarInterface } from '../interfaces';
 import { CalendarSchemaName } from '../schemas';
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotAcceptableException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { CalendarModel } from '../models';
@@ -55,15 +55,6 @@ export class CalendarService {
     });
   }
 
-  public async updateDriverToVehicle(vehicle: VehicleModel): Promise<void> {
-    await this.calendarModel.updateMany(
-      {
-        vehicle: vehicle.id,
-      },
-      { driver: vehicle.driver },
-    );
-  }
-
   public async isVehicleAvailable(
     vehicleId: string,
     startTime: Date,
@@ -89,7 +80,6 @@ export class CalendarService {
     return this.calendarModel.create({
       availability: AvailabilityTypeEnum.Available,
       endTime: this.getDateAfter(months),
-      owner: vehicle.owner,
       startLocation: vehicle.parkingLoc,
       startTime: new Date(),
       vehicle: vehicle.id,

@@ -3,4 +3,5 @@ export enum AvailabilityTypeEnum {
   Blocked = 'BLOCKED',
   Booked = 'BOOKED',
   PartiallyAvailable = 'PARTIALLY_AVAILABLE',
+  TravellingBack = 'TRAVELLING_BACK',
 }
