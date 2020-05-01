@@ -4,7 +4,7 @@ import { VehicleTypeEnum, GeoSchema } from '../../../common';
 import { AvailabilityTypeEnum } from '../enums';
 import { VehicleSchemaName } from '../../vehicles/schemas';
 
-export const CalendarSchemaName: string = 'availability-pool';
+export const CalendarSchemaName: string = 'calendar';
 
 export const CalendarSchema: Schema = new Schema({
   _id: { type: String, default: uuid },

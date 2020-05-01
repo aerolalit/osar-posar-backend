@@ -9,7 +9,6 @@ import { InjectModel } from '@nestjs/mongoose';
 import { CalendarSchemaName } from '../schemas';
 import { CalendarModel } from '../models';
 import { Model } from 'mongoose';
-import { AvailabilityTypeEnum } from '../enums';
 
 @Injectable()
 export class VehicleSearchService {
