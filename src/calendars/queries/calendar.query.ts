@@ -1,11 +1,11 @@
+import { VehicleTypeEnum } from './../../../common';
 import { AvailabilityTypeEnum } from '../enums';
-import { VehicleSearchDto } from '../dtos/vehicle-search.dto';
 import { Injectable } from '@nestjs/common';
 
 @Injectable()
 export class CalendarQuery {
   public static getVehicleCalendarsOverTimeSlot(
-    dto: VehicleSearchDto,
+    dto: { startTime: Date; endTime: Date; vehicleType: VehicleTypeEnum },
     vehicleIds?: string[],
   ): any {
     return {
@@ -44,7 +44,7 @@ export class CalendarQuery {
           availabilities: { $addToSet: '$availability' },
           availability: { $first: '$availability' },
           distance: { $first: '$distance' },
-          startLocation: { $first: '$startLocation' },
+          startPoint: { $first: '$startPoint' },
           vehicle: { $first: '$vehicle' },
           vehicleType: { $first: '$vehicleType' },
         },
@@ -61,7 +61,7 @@ export class CalendarQuery {
           _id: false,
           availability: true,
           distance: true,
-          startLocation: true,
+          startPoint: true,
           vehicle: true,
           vehicleType: true,
         },

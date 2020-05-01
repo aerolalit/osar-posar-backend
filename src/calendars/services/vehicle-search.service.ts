@@ -32,7 +32,7 @@ export class VehicleSearchService {
       {
         $geoNear: {
           distanceField: 'distance',
-          key: 'startLocation',
+          key: 'startPoint',
           near: dto.startPoint,
           query: CalendarQuery.getVehicleCalendarsOverTimeSlot(dto),
           spherical: true,

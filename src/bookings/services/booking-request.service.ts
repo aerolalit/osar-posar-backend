@@ -1,3 +1,4 @@
+import { CalendarService } from './../../calendars';
 import { BookingStatusEnum } from '../enums';
 import { BookingRequestDto } from '../dtos';
 import { BookingSchemaName } from '../schemas';
@@ -11,6 +12,7 @@ export class BookingService {
   constructor(
     @InjectModel(BookingSchemaName)
     private readonly bookingModel: Model<BookingModel>,
+    private readonly calendarService: CalendarService,
   ) {}
 
   public async createRequest(
@@ -60,6 +62,25 @@ export class BookingService {
       },
       { new: true },
     );
+  }
+
+  public async book(
+    bookingRequest: BookingModel,
+    userId: string,
+  ): Promise<BookingModel> {
+    if (bookingRequest.status !== BookingStatusEnum.Accepted) {
+      throw new NotAcceptableException(
+        'This booking request is not valid anymore',
+      );
+    }
+    // TODO invalidate other booking request for this time period
+
+    await this.calendarService.bookCalendar(bookingRequest);
+    bookingRequest.status = BookingStatusEnum.Booked;
+    bookingRequest.customer = userId;
+    bookingRequest.save();
+
+    return bookingRequest;
   }
 
   public async getBookings(vehicleIds: string[]): Promise<BookingModel[]> {

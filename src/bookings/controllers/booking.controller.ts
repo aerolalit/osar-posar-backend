@@ -55,7 +55,7 @@ export class BookingController {
   ): Promise<any> {
     if (
       await this.calendarService.isVehicleAvailable(
-        vehicle.id,
+        vehicle,
         dto.startTime,
         dto.endTime,
       )

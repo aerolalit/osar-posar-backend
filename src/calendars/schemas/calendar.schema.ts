@@ -1,3 +1,4 @@
+import { GeoPointSchema } from './../../../common';
 import { Schema } from 'mongoose';
 import { v4 as uuid } from 'uuid';
 import { VehicleTypeEnum, GeoSchema } from '../../../common';
@@ -13,9 +14,9 @@ export const CalendarSchema: Schema = new Schema({
     required: true,
     type: String,
   },
-  endLocation: { type: GeoSchema },
+  endPoint: { type: GeoPointSchema },
   endTime: { type: Date, required: true },
-  startLocation: { type: GeoSchema, required: true },
+  startPoint: { type: GeoPointSchema, required: true },
   startTime: { type: Date, required: true },
   vehicle: { type: String, ref: VehicleSchemaName, required: true },
   vehicleType: {
@@ -28,7 +29,7 @@ export const CalendarSchema: Schema = new Schema({
   .index({ availability: 1 })
   .index({ startTime: 1 })
   .index({ endTime: 1 })
-  .index({ startLocation: '2dsphere' })
-  .index({ endLocation: '2dsphere' });
+  .index({ startPoint: '2dsphere' })
+  .index({ endPoint: '2dsphere' });
 
 // TODO check other indexing oders as well

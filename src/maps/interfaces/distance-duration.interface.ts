@@ -1,4 +1,4 @@
 export interface DistanceDurationInterface {
-  distance: number;
-  duration: number;
+  distance: number; // in meters
+  duration: number; // in seconds
 }
