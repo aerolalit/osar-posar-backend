@@ -1,3 +1,4 @@
+import { CalendarQuery } from './../queries';
 import { VehicleSearchResultInterface } from './../interfaces';
 import { VehicelDistanceInterface } from '../../vehicles/interfaces';
 import { INSTANT_SEARCH_HOURS } from './../constants';
@@ -34,64 +35,13 @@ export class VehicleSearchService {
           distanceField: 'distance',
           key: 'startLocation',
           near: dto.startPoint,
-          query: {
-            $or: [
-              {
-                $or: [
-                  { startTime: { $gte: dto.startTime, $lt: dto.endTime } },
-                  { endTime: { $gt: dto.startTime, $lte: dto.endTime } },
-                ],
-                vehicleType: dto.vehicleType,
-              },
-              {
-                availability: {
-                  $in: [
-                    AvailabilityTypeEnum.Available,
-                    AvailabilityTypeEnum.PartiallyAvailable,
-                  ],
-                },
-                endTime: {
-                  $gt: dto.endTime,
-                },
-                startTime: { $lt: dto.startTime },
-                vehicleType: dto.vehicleType,
-              },
-            ],
-          },
+          query: CalendarQuery.getVehicleCalendarsOverTimeSlot(dto),
           spherical: true,
         },
       },
-
-      {
-        $group: {
-          _id: '$vehicle',
-          availabilities: { $addToSet: '$availability' },
-          availability: { $first: '$availability' },
-          distance: { $first: '$distance' },
-          startLocation: { $first: '$startLocation' },
-          vehicle: { $first: '$vehicle' },
-          vehicleType: { $first: '$vehicleType' },
-        },
-      },
-      {
-        $match: {
-          availabilities: {
-            $nin: [AvailabilityTypeEnum.Booked, AvailabilityTypeEnum.Blocked],
-          },
-        },
-      },
+      ...CalendarQuery.filterBlockedOrBookedVehicles(),
       {
         $sort: { distance: 1 },
-      },
-      {
-        $project: {
-          _id: false,
-          availability: true,
-          distance: true,
-          startLocation: true,
-          vehicle: true,
-          vehicleType: true,
-        },
       },
     ]);
   }
@@ -116,24 +66,12 @@ export class VehicleSearchService {
     const results: VehicleSearchResultInterface[] = await this.calendarModel.aggregate(
       [
         {
-          $match: {
-            availability: AvailabilityTypeEnum.Available,
-            endTime: {
-              $gt: dto.endTime,
-            },
-            startTime: { $lt: dto.startTime },
-            vehicle: { $in: vehicleIds },
-            vehicleType: dto.vehicleType,
-          },
+          $match: CalendarQuery.getVehicleCalendarsOverTimeSlot(
+            dto,
+            vehicleIds,
+          ),
         },
-        {
-          $project: {
-            _id: false,
-            driver: true,
-            owner: true,
-            vehicle: true,
-          },
-        },
+        ...CalendarQuery.filterBlockedOrBookedVehicles(),
       ],
     );
 
