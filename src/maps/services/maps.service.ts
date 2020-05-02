@@ -55,7 +55,9 @@ export class MapsService {
       distanceDuration.distance =
         distanceMatrixData.rows[0].elements[0].distance.value;
     } else {
-      throw new NotAcceptableException('Booking not possible for this request');
+      throw new NotAcceptableException(
+        `No routes found. ${distanceMatrixData.rows[0].elements[0].status}`,
+      );
     }
 
     return distanceDuration;
