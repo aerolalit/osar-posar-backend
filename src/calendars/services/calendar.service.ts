@@ -18,6 +18,7 @@ import {
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { CalendarModel } from '../models';
+import { GeoPointInterface } from '../../../common';
 
 @Injectable()
 export class CalendarService {
@@ -71,14 +72,16 @@ export class CalendarService {
   ): Promise<boolean> {
     const calendarEntries: CalendarModel[] = await this.calendarModel.aggregate(
       [
-        CalendarQuery.getVehicleCalendarsOverTimeSlot(
-          {
-            endTime,
-            startTime,
-            vehicleType: vehicle.vehicleType,
-          },
-          [vehicle.id],
-        ),
+        {
+          $match: CalendarQuery.getVehicleCalendarsOverTimeSlot(
+            {
+              endTime,
+              startTime,
+              vehicleType: vehicle.vehicleType,
+            },
+            [vehicle.id],
+          ),
+        },
         ...CalendarQuery.filterBlockedOrBookedVehicles(),
       ],
     );
@@ -160,12 +163,17 @@ export class CalendarService {
       startPoint: cf.startPoint,
       startTime: br.startTime, // is 'departure_time' only required for detecting traffic condition
     });
+    const travelBackEndPoint: GeoPointInterface =
+      cl.availability === AvailabilityTypeEnum.TravellingBack
+        ? cl.endPoint
+        : cl.startPoint; // if the vehicle is travelling back it should return to cl.endpoint after service
 
     const travelBackTime: number = await this.mapsService.getDuration({
-      endPoint: cl.startPoint,
+      endPoint: travelBackEndPoint,
       startPoint: br.endPoint,
       startTime: br.endTime,
     });
+
     const entries: any = [];
 
     const garageLeavingTime: Date = new Date(
@@ -200,10 +208,13 @@ export class CalendarService {
       });
     }
 
-    if (cl.endTime.getTime() < garageArriveBackTime.getTime()) {
+    if (
+      cl.endTime.getTime() < garageArriveBackTime.getTime() ||
+      cl.availability === AvailabilityTypeEnum.TravellingBack
+    ) {
       entries.push({
         availability: AvailabilityTypeEnum.TravellingBack,
-        endPoint: cl.endPoint,
+        endPoint: travelBackEndPoint,
         endTime: cl.endTime,
         startPoint: br.endPoint,
         startTime: br.endTime,
@@ -211,7 +222,7 @@ export class CalendarService {
     } else {
       entries.push({
         availability: AvailabilityTypeEnum.TravellingBack,
-        endPoint: cl.startPoint,
+        endPoint: travelBackEndPoint,
         endTime: garageArriveBackTime,
         startPoint: br.endPoint,
         startTime: br.endTime,
@@ -220,18 +231,18 @@ export class CalendarService {
         availability: cl.availability,
         endPoint: cl.startPoint,
         endTime: cl.endTime,
-        startPoint: cl.endPoint,
+        startPoint: cl.startPoint,
         startTime: garageArriveBackTime,
       });
     }
     entries.forEach((entry: any): void => {
-      entry.vehice = cf.vehicle;
+      entry.vehicle = cf.vehicle;
       entry.vehicleType = cf.vehicleType;
     });
 
     await this.calendarModel.insertMany(entries);
-    await this.calendarModel.findByIdAndDelete(cf.id);
-    await this.calendarModel.findByIdAndDelete(cl.id);
+    await this.calendarModel.findByIdAndDelete(cf._id);
+    await this.calendarModel.findByIdAndDelete(cl._id);
   }
 
   private getDateBefore(

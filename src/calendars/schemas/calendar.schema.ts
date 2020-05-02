@@ -1,7 +1,7 @@
 import { GeoPointSchema } from './../../../common';
 import { Schema } from 'mongoose';
 import { v4 as uuid } from 'uuid';
-import { VehicleTypeEnum, GeoSchema } from '../../../common';
+import { VehicleTypeEnum } from '../../../common';
 import { AvailabilityTypeEnum } from '../enums';
 import { VehicleSchemaName } from '../../vehicles/schemas';
 

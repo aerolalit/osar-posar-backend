@@ -23,6 +23,7 @@ export class CalendarQuery {
             $in: [
               AvailabilityTypeEnum.Available,
               AvailabilityTypeEnum.PartiallyAvailable,
+              AvailabilityTypeEnum.TravellingBack,
             ],
           },
           endTime: {

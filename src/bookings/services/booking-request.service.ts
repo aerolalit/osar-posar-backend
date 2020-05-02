@@ -64,10 +64,7 @@ export class BookingService {
     );
   }
 
-  public async book(
-    bookingRequest: BookingModel,
-    userId: string,
-  ): Promise<BookingModel> {
+  public async book(bookingRequest: BookingModel): Promise<BookingModel> {
     if (bookingRequest.status !== BookingStatusEnum.Accepted) {
       throw new NotAcceptableException(
         'This booking request is not valid anymore',
@@ -77,7 +74,6 @@ export class BookingService {
 
     await this.calendarService.bookCalendar(bookingRequest);
     bookingRequest.status = BookingStatusEnum.Booked;
-    bookingRequest.customer = userId;
     bookingRequest.save();
 
     return bookingRequest;

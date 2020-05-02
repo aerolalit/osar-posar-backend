@@ -9,7 +9,11 @@ import {
   TrafficModel,
   Status,
 } from '@googlemaps/google-maps-services-js';
-import { Injectable, InternalServerErrorException } from '@nestjs/common';
+import {
+  Injectable,
+  InternalServerErrorException,
+  NotAcceptableException,
+} from '@nestjs/common';
 import { DistanceMatrixResponseData } from '@googlemaps/google-maps-services-js/dist/distance';
 import { DistanceDurationInterface } from '../interfaces';
 
@@ -50,6 +54,8 @@ export class MapsService {
         distanceMatrixData.rows[0].elements[0].duration_in_traffic.value;
       distanceDuration.distance =
         distanceMatrixData.rows[0].elements[0].distance.value;
+    } else {
+      throw new NotAcceptableException('Booking not possible for this request');
     }
 
     return distanceDuration;

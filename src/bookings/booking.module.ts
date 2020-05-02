@@ -1,3 +1,4 @@
+import { BookingBookVoter } from './voters';
 import { MongooseModule } from '@nestjs/mongoose';
 import { BookingSchema, BookingSchemaName } from './schemas';
 import { BookingService } from './services';
@@ -13,6 +14,6 @@ import { Module } from '@nestjs/common';
       { schema: BookingSchema, name: BookingSchemaName },
     ]),
   ],
-  providers: [BookingService],
+  providers: [BookingService, BookingBookVoter],
 })
 export class BookingRequestModule {}
