@@ -212,13 +212,15 @@ export class CalendarService {
       cl.endTime.getTime() < garageArriveBackTime.getTime() ||
       cl.availability === AvailabilityTypeEnum.TravellingBack
     ) {
-      entries.push({
-        availability: AvailabilityTypeEnum.TravellingBack,
-        endPoint: travelBackEndPoint,
-        endTime: cl.endTime,
-        startPoint: br.endPoint,
-        startTime: br.endTime,
-      });
+      if (br.endTime.getTime() !== cl.endTime.getTime()) {
+        entries.push({
+          availability: AvailabilityTypeEnum.TravellingBack,
+          endPoint: travelBackEndPoint,
+          endTime: cl.endTime,
+          startPoint: br.endPoint,
+          startTime: br.endTime,
+        });
+      }
     } else {
       entries.push({
         availability: AvailabilityTypeEnum.TravellingBack,
