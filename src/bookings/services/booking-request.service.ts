@@ -70,11 +70,16 @@ export class BookingService {
         'This booking request is not valid anymore',
       );
     }
-    // TODO invalidate other booking request for this time period
 
     await this.calendarService.bookCalendar(bookingRequest);
     bookingRequest.status = BookingStatusEnum.Booked;
     bookingRequest.save();
+
+    await this.inValidateBookingRequests(
+      bookingRequest.vehicle,
+      bookingRequest.startTime,
+      bookingRequest.endTime,
+    );
 
     return bookingRequest;
   }

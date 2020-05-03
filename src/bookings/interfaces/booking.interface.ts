@@ -4,7 +4,7 @@ import { GeoPointInterface } from '../../../common';
 import { UserInterface } from '../../users';
 
 export interface BookingInterface {
-  customer: string | UserInterface;
+  customer: string;
   endPoint: GeoPointInterface;
   endTime: Date;
   journeyTime: number; // in minutes
@@ -14,5 +14,5 @@ export interface BookingInterface {
   startTime: Date;
   status: BookingStatusEnum;
   unloadTime: number;
-  vehicle: string | VehicleInterface;
+  vehicle: string;
 }

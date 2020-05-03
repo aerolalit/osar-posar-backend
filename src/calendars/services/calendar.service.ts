@@ -110,12 +110,9 @@ export class CalendarService {
   }
 
   public async bookCalendar(bookingRequest: BookingModel): Promise<void> {
-    const vehicleId: string =
-      typeof bookingRequest.vehicle === 'string'
-        ? bookingRequest.vehicle
-        : bookingRequest.vehicle.id;
-
-    const vehicle: VehicleModel = await this.vehicleService.findById(vehicleId);
+    const vehicle: VehicleModel = await this.vehicleService.findById(
+      bookingRequest.vehicle,
+    );
 
     if (
       !(await this.isVehicleAvailable(
@@ -135,7 +132,7 @@ export class CalendarService {
             startTime: bookingRequest.startTime,
             vehicleType: vehicle.vehicleType,
           },
-          [vehicleId],
+          [bookingRequest.vehicle],
         ),
       },
       {
