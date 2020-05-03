@@ -1,3 +1,4 @@
+import { BookingRequestModule } from './bookings/booking.module';
 import { MapsModule } from './maps/maps.module';
 import { TicketModule } from './tickets/ticket-module';
 import { CalendarModule } from './calendars';
@@ -14,6 +15,7 @@ import { ConfigModule } from '@nestjs/config';
 
 @Module({
   imports: [
+    BookingRequestModule,
     MapsModule,
     AuthModule,
     CalendarModule,

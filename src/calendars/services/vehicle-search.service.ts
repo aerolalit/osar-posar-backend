@@ -1,3 +1,4 @@
+import { CalendarQuery } from './../queries';
 import { VehicleSearchResultInterface } from './../interfaces';
 import { VehicelDistanceInterface } from '../../vehicles/interfaces';
 import { INSTANT_SEARCH_HOURS } from './../constants';
@@ -8,7 +9,6 @@ import { InjectModel } from '@nestjs/mongoose';
 import { CalendarSchemaName } from '../schemas';
 import { CalendarModel } from '../models';
 import { Model } from 'mongoose';
-import { AvailabilityTypeEnum } from '../enums';
 
 @Injectable()
 export class VehicleSearchService {
@@ -18,7 +18,9 @@ export class VehicleSearchService {
     private readonly vehicleService: VehicleService,
   ) {}
 
-  public async findAvailableVehicles(dto: VehicleSearchDto): Promise<any[]> {
+  public async findAvailableVehicles(
+    dto: VehicleSearchDto,
+  ): Promise<VehicleSearchResultInterface[]> {
     if (
       dto.startTime.getTime() <
       this.addHours(new Date(), INSTANT_SEARCH_HOURS).getTime()
@@ -30,35 +32,15 @@ export class VehicleSearchService {
       {
         $geoNear: {
           distanceField: 'distance',
-          key: 'startLocation',
+          key: 'startPoint',
           near: dto.startPoint,
-          query: {
-            availability: {
-              $in: [
-                AvailabilityTypeEnum.Available,
-                AvailabilityTypeEnum.PartiallyAvailable,
-              ],
-            },
-            endTime: {
-              $gt: dto.endTime,
-            },
-            startTime: { $lt: dto.startTime },
-            vehicleType: dto.vehicleType,
-          },
+          query: CalendarQuery.getVehicleCalendarsOverTimeSlot(dto),
           spherical: true,
         },
       },
+      ...CalendarQuery.filterBlockedOrBookedVehicles(),
       {
         $sort: { distance: 1 },
-      },
-      {
-        $project: {
-          _id: false,
-          distance: true,
-          driver: true,
-          owner: true,
-          vehicle: true,
-        },
       },
     ]);
   }
@@ -83,24 +65,12 @@ export class VehicleSearchService {
     const results: VehicleSearchResultInterface[] = await this.calendarModel.aggregate(
       [
         {
-          $match: {
-            availability: AvailabilityTypeEnum.Available,
-            endTime: {
-              $gt: dto.endTime,
-            },
-            startTime: { $lt: dto.startTime },
-            vehicle: { $in: vehicleIds },
-            vehicleType: dto.vehicleType,
-          },
+          $match: CalendarQuery.getVehicleCalendarsOverTimeSlot(
+            dto,
+            vehicleIds,
+          ),
         },
-        {
-          $project: {
-            _id: false,
-            driver: true,
-            owner: true,
-            vehicle: true,
-          },
-        },
+        ...CalendarQuery.filterBlockedOrBookedVehicles(),
       ],
     );
 

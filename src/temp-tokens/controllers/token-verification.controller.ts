@@ -1,4 +1,4 @@
-import { RolesEnum } from './../../../lib/auth/enum/roles.enum';
+import { RolesEnum } from '../../../lib/auth/enums/roles.enum';
 import { JwtAuthGuard } from './../../auth/guards/jwt-auth.guard';
 import { VerifyTempTokenDto } from './../dtos/temp-token.dto';
 import { MobileNoVerificationTokenService } from './../services/mobile-no-verification-token.service';

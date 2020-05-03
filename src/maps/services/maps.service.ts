@@ -1,6 +1,6 @@
+import { GeoPointInterface } from './../../../common';
 import { DEFAULT_DISTANCE, DEFAULT_DURATION } from './../constants';
 import { ConfigService } from '@nestjs/config';
-import { VehicleSearchDto } from './../../calendars/dtos/vehicle-search.dto';
 import {
   Client,
   DistanceMatrixResponse,
@@ -9,7 +9,11 @@ import {
   TrafficModel,
   Status,
 } from '@googlemaps/google-maps-services-js';
-import { Injectable, InternalServerErrorException } from '@nestjs/common';
+import {
+  Injectable,
+  InternalServerErrorException,
+  NotAcceptableException,
+} from '@nestjs/common';
 import { DistanceMatrixResponseData } from '@googlemaps/google-maps-services-js/dist/distance';
 import { DistanceDurationInterface } from '../interfaces';
 
@@ -20,9 +24,19 @@ export class MapsService {
     private readonly configService: ConfigService,
   ) {}
 
-  public async getDistanceDuration(
-    dto: VehicleSearchDto,
-  ): Promise<DistanceDurationInterface> {
+  public async getDuration(dto: {
+    startPoint: GeoPointInterface;
+    endPoint: GeoPointInterface;
+    startTime: Date;
+  }): Promise<number> {
+    return (await this.getDistanceDuration(dto)).duration;
+  }
+
+  public async getDistanceDuration(dto: {
+    startPoint: GeoPointInterface;
+    endPoint: GeoPointInterface;
+    startTime: Date;
+  }): Promise<DistanceDurationInterface> {
     const distanceMatrixData: DistanceMatrixResponseData = await this.distanceMatrix(
       dto,
     );
@@ -40,14 +54,20 @@ export class MapsService {
         distanceMatrixData.rows[0].elements[0].duration_in_traffic.value;
       distanceDuration.distance =
         distanceMatrixData.rows[0].elements[0].distance.value;
+    } else {
+      throw new NotAcceptableException(
+        `No routes found. ${distanceMatrixData.rows[0].elements[0].status}`,
+      );
     }
 
     return distanceDuration;
   }
 
-  public async distanceMatrix(
-    dto: VehicleSearchDto,
-  ): Promise<DistanceMatrixResponseData> {
+  public async distanceMatrix(dto: {
+    startPoint: GeoPointInterface;
+    endPoint: GeoPointInterface;
+    startTime: Date;
+  }): Promise<DistanceMatrixResponseData> {
     const response: DistanceMatrixResponse = await this.mapsClient.distancematrix(
       {
         params: {

@@ -10,7 +10,7 @@ import {} from '../../tickets/services';
 @Controller('verifications')
 @ApiTags('User Verifications')
 @Roles(RolesEnum.admin)
-@UseGuards(JwtAuthGuard) // TODO make it only accessible for site admins
+@UseGuards(JwtAuthGuard)
 export class DrivingLicenseVerificationController extends AbstractController {
   constructor(
     private readonly drivingLicenseVerificationService: DrivingLicenseVerificationService,

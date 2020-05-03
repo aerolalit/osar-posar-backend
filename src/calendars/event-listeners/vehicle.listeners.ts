@@ -17,11 +17,6 @@ export class VehicleEventsListener {
     await this.calendarService.createVehicleCalendar(vehicle);
   }
 
-  @EventListener(VEHICLE_DRIVER_UPDATED)
-  public async onDriverUpdate(vehicle: VehicleModel): Promise<void> {
-    await this.calendarService.updateDriverToVehicle(vehicle);
-  }
-
   @EventListener(VEHICLE_DELETED_EVENT)
   public async onVehicleDeleten(vehicle: VehicleModel): Promise<void> {
     await this.calendarService.deleteVehicleCalendar(vehicle);
