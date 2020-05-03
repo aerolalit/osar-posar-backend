@@ -79,6 +79,34 @@ export class BookingService {
     return bookingRequest;
   }
 
+  public async inValidateBookingRequests(
+    vehicleId: string,
+    startTime: Date,
+    endTime: Date,
+  ): Promise<void> {
+    await this.bookingModel.updateMany(
+      {
+        $or: [
+          {
+            endTime: { $gte: endTime },
+            startTime: { $lte: startTime },
+          },
+          {
+            $or: [
+              { startTime: { $gte: startTime, $lt: endTime } },
+              { endTime: { $gt: startTime, $lte: endTime } },
+            ],
+          },
+        ],
+        status: {
+          $in: [BookingStatusEnum.Accepted, BookingStatusEnum.Pending],
+        },
+        vehicle: vehicleId,
+      },
+      { status: BookingStatusEnum.NotPossible },
+    );
+  }
+
   public async getBookings(vehicleIds: string[]): Promise<BookingModel[]> {
     return this.bookingModel.aggregate([
       {

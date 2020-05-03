@@ -24,7 +24,7 @@ import { BookingService } from '../services';
 import { User } from '../../auth/decorator';
 import { VehicleSchemaName } from '../../vehicles';
 
-@ApiTags('Booking Requests')
+@ApiTags('Booking / Requests')
 @Controller()
 @UseGuards(JwtAuthGuard)
 export class BookingController extends AbstractController {
