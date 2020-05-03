@@ -2,7 +2,7 @@ export enum RolesEnum {
   admin = 'admin',
   anonymous = 'anonymous',
   user = 'user',
-  sahuji = 'sahuji',
+  owner = 'owner',
   driver = 'driver',
   system = 'system',
 }

@@ -71,7 +71,7 @@ export class VehicleController extends AbstractController {
   }
 
   @Patch(':vehicleId')
-  @Roles(RolesEnum.driver, RolesEnum.sahuji) // TODO Test this endpoint
+  @Roles(RolesEnum.driver, RolesEnum.owner) // TODO Test this endpoint
   public async updateVehicleById(
     @ParamModel(':vehicleId', VehicleSchemaName) vehicle: VehicleModel,
     @Body() dto: UpdateVehicleDto,
@@ -87,7 +87,7 @@ export class VehicleController extends AbstractController {
   }
 
   @Delete(':vehicleId')
-  @Roles(RolesEnum.sahuji) // TODO Test endpoint
+  @Roles(RolesEnum.owner) // TODO Test endpoint
   public async deleteVehicleById(
     @ParamModel(':vehicleId', VehicleSchemaName) vehicle: VehicleModel,
   ): Promise<VehicleInterface> {
@@ -95,7 +95,7 @@ export class VehicleController extends AbstractController {
   }
 
   @Post(':vehicleId/assign-driver')
-  @Roles(RolesEnum.sahuji)
+  @Roles(RolesEnum.owner)
   public async assignDriver(
     @ParamModel(':vehicleId', VehicleSchemaName) vehicle: VehicleModel,
     @ParamModel(':userId', UserSchemaName) user: UserModel,
