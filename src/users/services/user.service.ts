@@ -54,14 +54,14 @@ export class UserService {
     return user;
   }
 
-  public async assignSahujiRoleToUser(
+  public async assignOwnerRoleToUser(
     vehicle: VehicleModel,
     userId: string,
   ): Promise<UserModel> {
     const user: UserModel = await this.userModel.findById(userId);
 
     const roles: UserRoleInterface[] = user.roles.filter(
-      (_role: UserRoleInterface): boolean => _role.type === RolesEnum.sahuji,
+      (_role: UserRoleInterface): boolean => _role.type === RolesEnum.owner,
     );
 
     if (roles.length !== 1) {
@@ -69,7 +69,7 @@ export class UserService {
     }
 
     user.roles.forEach((_role: UserRoleInterface): void => {
-      if (_role.type === RolesEnum.sahuji) {
+      if (_role.type === RolesEnum.owner) {
         _role.permissions.push({
           acls: [],
           vehicleId: vehicle.id,
@@ -165,7 +165,7 @@ export class UserService {
     const roles: UserRoleInterface[] = [
       {
         permissions: [],
-        type: RolesEnum.sahuji,
+        type: RolesEnum.owner,
       },
       {
         permissions: [],

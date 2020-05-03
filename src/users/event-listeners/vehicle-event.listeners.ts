@@ -17,7 +17,7 @@ export class VehicleEventListener {
     vehicle: VehicleModel,
     userId: string,
   ): Promise<void> {
-    await this.userService.assignSahujiRoleToUser(vehicle, userId);
+    await this.userService.assignOwnerRoleToUser(vehicle, userId);
   }
 
   @EventListener(VEHICLE_DELETED_EVENT)

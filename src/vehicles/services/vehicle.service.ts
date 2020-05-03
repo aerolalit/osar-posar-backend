@@ -75,7 +75,7 @@ export class VehicleService {
     vehicle: VehicleModel,
     driver: string,
   ): Promise<VehicleModel> {
-    // TODO add invitation and invitation acceptance if the driver is not sahuji
+    // TODO add invitation and invitation acceptance if the driver is not owner
     vehicle = await this.vehicleModel.findByIdAndUpdate(
       vehicle.id,
       { driver },

@@ -36,7 +36,7 @@ export class BookingController extends AbstractController {
   }
 
   @Get('bookings')
-  @Roles(RolesEnum.user, RolesEnum.sahuji)
+  @Roles(RolesEnum.user, RolesEnum.owner)
   public async getAllRequests(
     @User() userToken: UserTokenInterface,
   ): Promise<BookingModel[]> {
@@ -73,7 +73,7 @@ export class BookingController extends AbstractController {
     }
   }
 
-  @Roles(RolesEnum.driver, RolesEnum.sahuji)
+  @Roles(RolesEnum.driver, RolesEnum.owner)
   @Post('vehicle/:vehicleId/decline-request/:bookingRequestId')
   public async declineRequest(
     @ParamModel(
@@ -86,7 +86,7 @@ export class BookingController extends AbstractController {
   }
 
   @Post('vehicle/:vehicleId/accept-request/:bookingRequestId')
-  @Roles(RolesEnum.driver, RolesEnum.sahuji)
+  @Roles(RolesEnum.driver, RolesEnum.owner)
   public async acceptRequest(
     @ParamModel(
       { _id: 'bookingRequestId', vehicle: ':vehicleId' },
