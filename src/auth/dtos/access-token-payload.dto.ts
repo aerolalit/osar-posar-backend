@@ -1,13 +1,18 @@
-import { UserRoleInterface } from './../../users/interfaces';
-import { UserTokenInterface, AclInterface } from '../interfaces';
-import {
-  IsString,
-  IsNotEmpty,
-  IsUUID,
-  IsPhoneNumber,
-  IsArray,
-} from 'class-validator';
 import { AclConfigInterface, RolesEnum } from '../../../lib';
+import {
+  AclInterface,
+  PermissionInterface,
+  UserTokenInterface,
+} from '../interfaces';
+import {
+  IsArray,
+  IsNotEmpty,
+  IsPhoneNumber,
+  IsString,
+  IsUUID,
+} from 'class-validator';
+
+import { UserRoleInterface } from './../../users/interfaces';
 
 export class AccessTokenPayload implements UserTokenInterface {
   @IsString()
@@ -52,6 +57,19 @@ export class AccessTokenPayload implements UserTokenInterface {
 
   public isSystem(): boolean {
     return this.hasRole(RolesEnum.system);
+  }
+
+  public getAllVehicleIds(): string[] {
+    const vehicleIds: string[] = [];
+    this.roles.forEach((_role: UserRoleInterface): void => {
+      if (_role.type === RolesEnum.owner || _role.type === RolesEnum.driver) {
+        _role.permissions.forEach((_permission: PermissionInterface): void => {
+          vehicleIds.push(_permission.vehicleId);
+        });
+      }
+    });
+
+    return vehicleIds;
   }
 
   public accessAllowed(

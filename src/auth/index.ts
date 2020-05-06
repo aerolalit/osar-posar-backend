@@ -7,3 +7,4 @@ export * from './schemas';
 export * from './services';
 export * from './tools';
 export * from './auth.module';
+export * from './guards';

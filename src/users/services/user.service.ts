@@ -6,11 +6,7 @@ import { RegisterUserDto } from '../dtos';
 import { UserModel } from '../models';
 import { UserSchemaName } from '../schemas';
 import { InjectModel } from '@nestjs/mongoose';
-import {
-  Injectable,
-  InternalServerErrorException,
-  NotFoundException,
-} from '@nestjs/common';
+import { Injectable, InternalServerErrorException } from '@nestjs/common';
 import { RolesEnum } from '../../../lib';
 
 @Injectable()
