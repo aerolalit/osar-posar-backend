@@ -1,19 +1,21 @@
-import { BookingBookVoter } from './voters';
-import { MongooseModule } from '@nestjs/mongoose';
 import { BookingSchema, BookingSchemaName } from './schemas';
-import { BookingService } from './services';
-import { CalendarModule } from '../calendars';
+import { BookingService, InboxService } from './services';
+
+import { BookingBookVoter } from './voters';
 import { BookingController } from './controllers';
+import { CalendarModule } from '../calendars';
+import { InboxController } from './controllers/inbox.controller';
 import { Module } from '@nestjs/common';
+import { MongooseModule } from '@nestjs/mongoose';
 
 @Module({
-  controllers: [BookingController],
+  controllers: [BookingController, InboxController],
   imports: [
     CalendarModule,
     MongooseModule.forFeature([
       { schema: BookingSchema, name: BookingSchemaName },
     ]),
   ],
-  providers: [BookingService, BookingBookVoter],
+  providers: [BookingService, BookingBookVoter, InboxService],
 })
 export class BookingRequestModule {}

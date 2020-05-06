@@ -20,20 +20,4 @@ export class CalendarController extends AbstractController {
   ): Promise<CalendarInterface[]> {
     return this.calendarService.getVehiclesCalendarEntries(vehicleId);
   }
-
-  @Get('driver/:id')
-  @Roles(RolesEnum.user)
-  public async getDriverCalendar(
-    @Param('id') driverId: string,
-  ): Promise<CalendarInterface[]> {
-    return this.calendarService.getDriversCalendarEntries(driverId);
-  }
-
-  @Get('customer/:id')
-  @Roles(RolesEnum.user)
-  public async getCustomerCalendar(
-    @Param('id') customerId: string,
-  ): Promise<CalendarInterface[]> {
-    return this.calendarService.getCustomersCalendarEntries(customerId);
-  }
 }
