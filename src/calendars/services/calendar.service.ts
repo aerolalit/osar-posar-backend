@@ -41,30 +41,6 @@ export class CalendarService {
     });
   }
 
-  public async getDriversCalendarEntries(
-    driverId: string,
-    sTime: Date = this.getDateBefore(),
-    eTime: Date = this.getDateAfter(),
-  ): Promise<CalendarInterface[]> {
-    return this.calendarModel.find({
-      driver: driverId,
-      endTime: { $gte: sTime },
-      startTime: { $lte: eTime },
-    });
-  }
-
-  public async getCustomersCalendarEntries(
-    customerId: string,
-    sTime: Date = this.getDateBefore(),
-    eTime: Date = this.getDateAfter(),
-  ): Promise<CalendarInterface[]> {
-    return this.calendarModel.find({
-      customer: customerId,
-      endTime: { $gte: sTime },
-      startTime: { $lte: eTime },
-    });
-  }
-
   public async isVehicleAvailable(
     vehicle: VehicleModel,
     startTime: Date,
