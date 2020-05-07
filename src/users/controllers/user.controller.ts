@@ -1,3 +1,8 @@
+import { UserModel } from './../models';
+import { FileInterface } from './../../../common';
+import { S3Service } from './../../media/services';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { GetObjectOutput } from 'aws-sdk/clients/s3';
 import {
   Controller,
   Post,
@@ -7,6 +12,9 @@ import {
   Req,
   Get,
   UseGuards,
+  UseInterceptors,
+  UploadedFile,
+  Res,
 } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { ParamModel, Roles, RolesEnum } from '../../../lib';
@@ -23,6 +31,7 @@ import { RegistrationService, UserService } from '../services';
 import { RegisterUserDto } from '../dtos';
 import { User } from '../../auth/decorator';
 import { UserInterface } from '../interfaces';
+import { AWSContainerNameEnum } from '../../media/enums';
 
 @ApiTags('user')
 @Controller('user')
@@ -30,6 +39,7 @@ export class UserController {
   constructor(
     private readonly registrationService: RegistrationService,
     private readonly userService: UserService,
+    private readonly s3Service: S3Service,
   ) {}
 
   @Post('register')
@@ -62,5 +72,33 @@ export class UserController {
     @ParamModel(':id', UserSchemaName) user: UserInterface,
   ): Promise<UserInterface> {
     return user;
+  }
+
+  @Post(':id/profile-picture')
+  @UseInterceptors(FileInterceptor('image'))
+  public async updateProfilePicture(
+    @ParamModel(':id', UserSchemaName) user: UserModel,
+    @UploadedFile() file: FileInterface,
+  ): Promise<any> {
+    return this.s3Service.upload(
+      `${AWSContainerNameEnum.ProfilePicture}/${user.id}`,
+      file.buffer,
+    );
+  }
+
+  @Get(':id/profile-picture')
+  public async getProfilePicture(
+    @ParamModel(':id', UserSchemaName) user: UserModel,
+    @Res() response: any,
+  ): Promise<any> {
+    const data: GetObjectOutput = await this.s3Service.download(
+      `${AWSContainerNameEnum.ProfilePicture}/${user.id}`,
+    );
+    response.set({
+      'Content-disposition': 'attachment; filename=sme.png',
+      'Content-length': data.ContentLength,
+    });
+
+    response.end(data.Body);
   }
 }
