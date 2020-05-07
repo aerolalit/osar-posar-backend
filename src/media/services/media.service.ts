@@ -49,6 +49,7 @@ export class MediaService {
       });
     } else if (!media.keys.includes(key)) {
       media.keys.push(key);
+      media.save();
     }
 
     return this.s3Service.upload(
