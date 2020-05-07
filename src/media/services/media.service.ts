@@ -1,7 +1,11 @@
 import { S3Service } from './s3-upload.service';
 import { AWSContainerNameEnum } from './../enums/';
 import { MediaSchemaName } from './../schemas/media.schema';
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  InternalServerErrorException,
+} from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { MediaModel } from '../models';
@@ -70,6 +74,12 @@ export class MediaService {
 
     if (!(media && media.keys.includes(key))) {
       throw new NotFoundException();
+    }
+
+    try {
+      await this.s3Service.delete(container + '/' + containerId + '/' + key);
+    } catch (err) {
+      throw new InternalServerErrorException(err.message);
     }
 
     media.keys = media.keys.filter((_key: string): boolean => key !== _key);

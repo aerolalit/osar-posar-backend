@@ -1,3 +1,4 @@
+import { MediaCreateVoter } from './voters';
 import { MediaController } from './controllers';
 import { MediaSchemaName, MediaSchema } from './schemas';
 import { MongooseModule } from '@nestjs/mongoose';
@@ -15,6 +16,6 @@ import { S3Service, MediaService } from './services';
       },
     ]),
   ],
-  providers: [S3Service, MediaService],
+  providers: [S3Service, MediaService, MediaCreateVoter],
 })
 export class MediaModule {}
