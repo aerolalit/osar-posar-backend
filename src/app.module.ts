@@ -1,20 +1,23 @@
-import { BookingRequestModule } from './bookings/booking.module';
-import { MapsModule } from './maps/maps.module';
-import { TicketModule } from './tickets/ticket-module';
-import { CalendarModule } from './calendars';
-import { VehicleModule } from './vehicles/vehicle.module';
-import { JwtAuthModule, EventDispatcherModule } from './../lib';
-import { DrivingLicenseModule } from './driving-licenses/driving-license.module';
-import { TempTokenModule } from './temp-tokens/temp-token.module';
-import { UserModule } from './users/user.module';
+import { EventDispatcherModule, JwtAuthModule } from './../lib';
+
 import { AuthModule } from './auth/auth.module';
-import { MongooseModule } from '@nestjs/mongoose';
-import { environment } from './environments/environment';
-import { Module } from '@nestjs/common';
+import { BookingRequestModule } from './bookings/booking.module';
+import { CalendarModule } from './calendars';
 import { ConfigModule } from '@nestjs/config';
+import { DrivingLicenseModule } from './driving-licenses/driving-license.module';
+import { MapsModule } from './maps/maps.module';
+import { MediaModule } from './media/media.module';
+import { Module } from '@nestjs/common';
+import { MongooseModule } from '@nestjs/mongoose';
+import { TempTokenModule } from './temp-tokens/temp-token.module';
+import { TicketModule } from './tickets/ticket-module';
+import { UserModule } from './users/user.module';
+import { VehicleModule } from './vehicles/vehicle.module';
+import { environment } from './environments/environment';
 
 @Module({
   imports: [
+    MediaModule,
     BookingRequestModule,
     MapsModule,
     AuthModule,

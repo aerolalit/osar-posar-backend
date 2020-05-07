@@ -1,18 +1,20 @@
-import { environment } from './environments/environment';
-import { NestFactory } from '@nestjs/core';
-import { AppModule } from './app.module';
-import {
-  NestFastifyApplication,
-  FastifyAdapter,
-} from '@nestjs/platform-fastify';
-import { ValidationPipe, Logger } from '@nestjs/common';
-import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import * as requestIp from 'request-ip';
+
+import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import {
+  FastifyAdapter,
+  NestFastifyApplication,
+} from '@nestjs/platform-fastify';
+import { Logger, ValidationPipe } from '@nestjs/common';
+
+import { AppModule } from './app.module';
+import { NestFactory } from '@nestjs/core';
+import { environment } from './environments/environment';
 
 async function bootstrap(): Promise<void> {
   const app: NestFastifyApplication = await NestFactory.create<
     NestFastifyApplication
-  >(AppModule, new FastifyAdapter());
+  >(AppModule);
 
   app.useGlobalPipes(
     new ValidationPipe({

@@ -1,28 +1,30 @@
-import { VehicleEventListener } from './event-listeners';
-import { AuthModule } from './../auth/auth.module';
-import { MongooseModule } from '@nestjs/mongoose';
-import { Module, forwardRef } from '@nestjs/common';
+import {
+  KycAddressInfoController,
+  KycFamilyInfoController,
+  KycIdentityInfoController,
+  KycPersonalInfoController,
+  UserController,
+} from './controllers';
+import {
+  KycAddressInfoService,
+  KycFamilyInfoService,
+  KycIdentityInfoService,
+  KycPersonalInfoService,
+  RegistrationService,
+  UserService,
+} from './services';
 import {
   KycSchema,
   KycSchemaName,
-  UserSchemaName,
   UserSchema,
+  UserSchemaName,
 } from './schemas';
-import {
-  UserService,
-  RegistrationService,
-  KycIdentityInfoService,
-  KycPersonalInfoService,
-  KycAddressInfoService,
-  KycFamilyInfoService,
-} from './services';
-import {
-  UserController,
-  KycIdentityInfoController,
-  KycPersonalInfoController,
-  KycAddressInfoController,
-  KycFamilyInfoController,
-} from './controllers';
+import { Module, forwardRef } from '@nestjs/common';
+
+import { AuthModule } from './../auth/auth.module';
+import { MediaModule } from './../media/media.module';
+import { MongooseModule } from '@nestjs/mongoose';
+import { VehicleEventListener } from './event-listeners';
 
 @Module({
   controllers: [
@@ -34,6 +36,7 @@ import {
   ],
   exports: [UserService],
   imports: [
+    MediaModule,
     MongooseModule.forFeature([
       {
         name: UserSchemaName,
