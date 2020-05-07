@@ -1,6 +1,6 @@
 import { UserModel } from './../models';
 import { FileInterface } from './../../../common';
-import { S3UploadService } from './../../media/services';
+import { S3Service } from './../../media/services';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { GetObjectOutput } from 'aws-sdk/clients/s3';
 import {
@@ -39,7 +39,7 @@ export class UserController {
   constructor(
     private readonly registrationService: RegistrationService,
     private readonly userService: UserService,
-    private readonly s3UploadService: S3UploadService,
+    private readonly s3Service: S3Service,
   ) {}
 
   @Post('register')
@@ -80,9 +80,8 @@ export class UserController {
     @ParamModel(':id', UserSchemaName) user: UserModel,
     @UploadedFile() file: FileInterface,
   ): Promise<any> {
-    return this.s3UploadService.upload(
-      AWSContainerNameEnum.ProfilePicture,
-      user.id,
+    return this.s3Service.upload(
+      `${AWSContainerNameEnum.ProfilePicture}/${user.id}`,
       file.buffer,
     );
   }
@@ -92,9 +91,8 @@ export class UserController {
     @ParamModel(':id', UserSchemaName) user: UserModel,
     @Res() response: any,
   ): Promise<any> {
-    const data: GetObjectOutput = await this.s3UploadService.download(
-      AWSContainerNameEnum.ProfilePicture,
-      user.id,
+    const data: GetObjectOutput = await this.s3Service.download(
+      `${AWSContainerNameEnum.ProfilePicture}/${user.id}`,
     );
     response.set({
       'Content-disposition': 'attachment; filename=sme.png',

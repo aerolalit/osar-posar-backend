@@ -1,8 +1,20 @@
+import { MediaController } from './controllers';
+import { MediaSchemaName, MediaSchema } from './schemas';
+import { MongooseModule } from '@nestjs/mongoose';
 import { Module } from '@nestjs/common';
-import { S3UploadService } from './services';
+import { S3Service, MediaService } from './services';
 
 @Module({
-  exports: [S3UploadService],
-  providers: [S3UploadService],
+  controllers: [MediaController],
+  exports: [S3Service],
+  imports: [
+    MongooseModule.forFeature([
+      {
+        name: MediaSchemaName,
+        schema: MediaSchema,
+      },
+    ]),
+  ],
+  providers: [S3Service, MediaService],
 })
 export class MediaModule {}

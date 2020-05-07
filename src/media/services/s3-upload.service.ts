@@ -3,14 +3,12 @@ import {
   GetObjectRequest,
   PutObjectRequest,
 } from 'aws-sdk/clients/s3';
-
-import { AWSContainerNameEnum } from '../enums';
 import { ConfigService } from '@nestjs/config';
 import { Injectable } from '@nestjs/common';
 import S3 from 'aws-sdk/clients/s3';
 
 @Injectable()
-export class S3UploadService {
+export class S3Service {
   private s3: S3 = new S3();
   constructor(private readonly configService: ConfigService) {
     this.s3.config.update({
@@ -19,29 +17,31 @@ export class S3UploadService {
     });
   }
 
-  public async upload(
-    containerName: AWSContainerNameEnum,
-    fileName: string,
-    buffer: Buffer,
-  ): Promise<any> {
+  public async upload(key: string, buffer: Buffer): Promise<any> {
     const params: PutObjectRequest = {
       Body: buffer,
       Bucket: this.configService.get<string>('AWS_S3_BUCKET_NAME'),
-      Key: `${containerName}/${fileName}`,
+      Key: key,
     };
 
     return this.s3.putObject(params).promise();
   }
 
-  public async download(
-    containerName: AWSContainerNameEnum,
-    fileName: string,
-  ): Promise<GetObjectOutput> {
+  public async download(key: string): Promise<GetObjectOutput> {
     const params: GetObjectRequest = {
       Bucket: this.configService.get<string>('AWS_S3_BUCKET_NAME'),
-      Key: `${containerName}/${fileName}`,
+      Key: key,
     };
 
     return this.s3.getObject(params).promise();
+  }
+
+  public async delete(key: string): Promise<any> {
+    const params: GetObjectRequest = {
+      Bucket: this.configService.get<string>('AWS_S3_BUCKET_NAME'),
+      Key: key,
+    };
+
+    return this.s3.deleteObject(params).promise();
   }
 }
