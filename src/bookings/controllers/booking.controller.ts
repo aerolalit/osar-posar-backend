@@ -12,7 +12,7 @@ import { ApiTags } from '@nestjs/swagger';
 import { RolesEnum, ParamModel, Roles, AbstractController } from '../../../lib';
 import { PermissionInterface } from './../../auth';
 import { UserRoleInterface } from './../../users';
-import { BookingBookVoter } from './../voters';
+import { BookingBookVoter, BookingCancelVoter } from './../voters';
 import { BookingSchemaName } from './../schemas';
 import { BookingModel } from './../models';
 import { JwtAuthGuard } from '../../auth/guards';
@@ -94,10 +94,14 @@ export class BookingController extends AbstractController {
   }
 
   @Post('vehicle/:vehicleId/cancel/:bookingRequestId')
+  @Roles(RolesEnum.user)
   public async cancelBooking(
     @ParamModel({ _id: 'bookingRequestId', vehicle: ':vehicleId' }, BookingSchemaName)
     booking: BookingModel,
+    @Req() request: FastifyRequest,
   ): Promise<any> {
+    await this.denyAccessUnlessGranted(BookingCancelVoter.CANCEL, booking, request);
+
     return this.bookingService.cancelBooking(booking);
   }
 }

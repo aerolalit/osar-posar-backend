@@ -82,6 +82,7 @@ export class CalendarService {
       {
         $match: {
           endTime: { $gte: booking.startTime },
+          vehicle: booking.vehicle,
         },
       },
       {
@@ -93,20 +94,23 @@ export class CalendarService {
     ]);
 
     await this.calendarModel.create({
+      availability: AvailabilityTypeEnum.Available,
       endTime:
         calendars[1].availability === AvailabilityTypeEnum.TravellingBack
           ? calendars[1].endTime
-          : null,
+          : calendars[0].endTime,
       startPoint: vehicle.parkingLoc,
       startTime: calendars[0].startTime,
       vehicle: booking.vehicle,
       vehicleType: vehicle.vehicleType,
     });
 
-    await this.calendarModel.findByIdAndDelete(calendars[0].id);
+    await this.calendarModel.findByIdAndDelete(calendars[0]._id);
     if (calendars[1].availability === AvailabilityTypeEnum.TravellingBack) {
-      await this.calendarModel.findByIdAndDelete(calendars[1].id);
+      await this.calendarModel.findByIdAndDelete(calendars[1]._id);
     }
+
+    // TODO call script to combine different availabilit slots
   }
 
   public async bookCalendar(bookingRequest: BookingModel): Promise<void> {

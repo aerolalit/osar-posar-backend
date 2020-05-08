@@ -75,11 +75,15 @@ export class BookingService {
   }
 
   public async cancelBooking(booking: BookingModel): Promise<BookingModel> {
-    if (booking.status !== BookingStatusEnum.Booked) {
-      throw new NotAcceptableException("This booking hasn't been made yet");
+    if (
+      booking.status !== BookingStatusEnum.Booked ||
+      booking.endTime.getTime() < new Date().getTime()
+    ) {
+      throw new NotAcceptableException("This booking can't be cancelled");
     }
     booking.status = BookingStatusEnum.Cancelled;
     booking.save();
+    await this.calendarService.unBookCalendar(booking);
 
     return booking;
   }
