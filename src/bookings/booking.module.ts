@@ -1,7 +1,6 @@
 import { BookingSchema, BookingSchemaName } from './schemas';
 import { BookingService, InboxService } from './services';
-
-import { BookingBookVoter } from './voters';
+import { BookingBookVoter, BookingCancelVoter } from './voters';
 import { BookingController } from './controllers';
 import { CalendarModule } from '../calendars';
 import { InboxController } from './controllers/inbox.controller';
@@ -14,6 +13,6 @@ import { MongooseModule } from '@nestjs/mongoose';
     CalendarModule,
     MongooseModule.forFeature([{ schema: BookingSchema, name: BookingSchemaName }]),
   ],
-  providers: [BookingService, BookingBookVoter, InboxService],
+  providers: [BookingService, BookingBookVoter, BookingCancelVoter, InboxService],
 })
 export class BookingRequestModule {}
