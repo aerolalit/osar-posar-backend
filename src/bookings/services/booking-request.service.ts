@@ -28,13 +28,9 @@ export class BookingService {
     });
   }
 
-  public async declineRequest(
-    bookingRequest: BookingModel,
-  ): Promise<BookingModel> {
+  public async declineRequest(bookingRequest: BookingModel): Promise<BookingModel> {
     if (bookingRequest.status !== BookingStatusEnum.Pending) {
-      throw new NotAcceptableException(
-        'This booking request is not in declinable anymore.',
-      );
+      throw new NotAcceptableException('This booking request is not in declinable anymore.');
     }
 
     return this.bookingModel.findByIdAndUpdate(
@@ -46,13 +42,9 @@ export class BookingService {
     );
   }
 
-  public async acceptRequest(
-    bookingRequest: BookingModel,
-  ): Promise<BookingModel> {
+  public async acceptRequest(bookingRequest: BookingModel): Promise<BookingModel> {
     if (bookingRequest.status !== BookingStatusEnum.Pending) {
-      throw new NotAcceptableException(
-        'This booking request is not in acceptable anymore.',
-      );
+      throw new NotAcceptableException('This booking request is not in acceptable anymore.');
     }
 
     return this.bookingModel.findByIdAndUpdate(
@@ -66,9 +58,7 @@ export class BookingService {
 
   public async book(bookingRequest: BookingModel): Promise<BookingModel> {
     if (bookingRequest.status !== BookingStatusEnum.Accepted) {
-      throw new NotAcceptableException(
-        'This booking request is not valid anymore',
-      );
+      throw new NotAcceptableException('This booking request is not valid anymore');
     }
 
     await this.calendarService.bookCalendar(bookingRequest);

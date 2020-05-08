@@ -1,8 +1,4 @@
-import {
-  GetObjectOutput,
-  GetObjectRequest,
-  PutObjectRequest,
-} from 'aws-sdk/clients/s3';
+import { GetObjectOutput, GetObjectRequest, PutObjectRequest } from 'aws-sdk/clients/s3';
 import { ConfigService } from '@nestjs/config';
 import { Injectable } from '@nestjs/common';
 import S3 from 'aws-sdk/clients/s3';

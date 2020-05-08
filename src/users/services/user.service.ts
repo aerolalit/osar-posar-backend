@@ -11,9 +11,7 @@ import { RolesEnum } from '../../../lib';
 
 @Injectable()
 export class UserService {
-  constructor(
-    @InjectModel(UserSchemaName) private readonly userModel: Model<UserModel>,
-  ) {}
+  constructor(@InjectModel(UserSchemaName) private readonly userModel: Model<UserModel>) {}
 
   public async findOneById(userId: string): Promise<UserModel> {
     return this.userModel.findOne({ _id: userId });
@@ -29,10 +27,7 @@ export class UserService {
   }
 
   public async markMobileNumberVerified(userId: string): Promise<void> {
-    await this.userModel.findOneAndUpdate(
-      { _id: userId },
-      { $set: { isMobileVerified: true } },
-    );
+    await this.userModel.findOneAndUpdate({ _id: userId }, { $set: { isMobileVerified: true } });
   }
 
   public async create(dto: RegisterUserDto): Promise<UserModel> {
@@ -50,10 +45,7 @@ export class UserService {
     return user;
   }
 
-  public async assignOwnerRoleToUser(
-    vehicle: VehicleModel,
-    userId: string,
-  ): Promise<UserModel> {
+  public async assignOwnerRoleToUser(vehicle: VehicleModel, userId: string): Promise<UserModel> {
     const user: UserModel = await this.userModel.findById(userId);
 
     const roles: UserRoleInterface[] = user.roles.filter(
@@ -78,10 +70,7 @@ export class UserService {
     return;
   }
 
-  public async assignDriverPermission(
-    vehicleId: string,
-    userId: string,
-  ): Promise<void> {
+  public async assignDriverPermission(vehicleId: string, userId: string): Promise<void> {
     const user: UserModel = await this.findOneById(userId);
 
     for (const role of user.roles) {
@@ -154,9 +143,7 @@ export class UserService {
 
   private async assignAbsolutePermision(user: UserModel): Promise<UserModel> {
     if (user.roles.length) {
-      throw new InternalServerErrorException(
-        "Can't assign absolute permission to user",
-      );
+      throw new InternalServerErrorException("Can't assign absolute permission to user");
     }
     const roles: UserRoleInterface[] = [
       {

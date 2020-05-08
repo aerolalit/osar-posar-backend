@@ -1,17 +1,10 @@
 import { TokenService } from './../../auth/services';
-import {
-  RequestFingerPrintInterface,
-  TokenResultInterface,
-} from './../../auth/interfaces';
+import { RequestFingerPrintInterface, TokenResultInterface } from './../../auth/interfaces';
 import { EventDispatcher } from './../../../lib';
 import { USER_REGISTRATION_EVENT } from './../constants';
 import { UserModel } from '../models';
 import { UserService } from './user.service';
-import {
-  VALIDATION_FAILED,
-  BLACKLISTED_PASSWORD,
-  USER_EXISTS,
-} from '../constants';
+import { VALIDATION_FAILED, BLACKLISTED_PASSWORD, USER_EXISTS } from '../constants';
 import { RegisterUserDto } from '../dtos';
 import {
   Injectable,

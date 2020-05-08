@@ -10,9 +10,7 @@ import * as $ from 'mongo-dot-notation';
 
 @Injectable()
 export class KycAddressInfoService extends AbstractKycService {
-  constructor(
-    @InjectModel(KycSchemaName) protected readonly kycModel: Model<KycModel>,
-  ) {
+  constructor(@InjectModel(KycSchemaName) protected readonly kycModel: Model<KycModel>) {
     super(kycModel);
   }
 
@@ -37,16 +35,12 @@ export class KycAddressInfoService extends AbstractKycService {
     let kyc: KycModel = await this.findOneByUserId(userId);
 
     if (!kyc || !kyc.addressInfo) {
-      throw new NotFoundException(
-        'Address information does not exist for user',
-      );
+      throw new NotFoundException('Address information does not exist for user');
     }
 
-    kyc = await this.kycModel.findOneAndUpdate(
-      { _id: kyc.id },
-      $.flatten({ addressInfo: dto }),
-      { new: true },
-    );
+    kyc = await this.kycModel.findOneAndUpdate({ _id: kyc.id }, $.flatten({ addressInfo: dto }), {
+      new: true,
+    });
 
     return kyc.addressInfo;
   }

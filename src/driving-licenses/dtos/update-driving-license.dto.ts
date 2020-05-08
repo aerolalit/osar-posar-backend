@@ -1,13 +1,6 @@
 import { Type } from 'class-transformer';
 import { DrivingLicenseCategoryEnum } from './../enums/';
-import {
-  IsString,
-  IsEnum,
-  IsDate,
-  MinDate,
-  IsOptional,
-  MaxDate,
-} from 'class-validator';
+import { IsString, IsEnum, IsDate, MinDate, IsOptional, MaxDate } from 'class-validator';
 import { ApiModelPropertyOptional } from '@nestjs/swagger/dist/decorators/api-model-property.decorator';
 
 export class UpdateDrivingLicenseDto {
@@ -20,13 +13,7 @@ export class UpdateDrivingLicenseDto {
   @IsOptional()
   @IsDate()
   @Type(() => Date)
-  @MinDate(
-    new Date(
-      new Date().getFullYear(),
-      new Date().getMonth(),
-      new Date().getDate(),
-    ),
-  )
+  @MinDate(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()))
   public expiryDate: Date;
 
   @ApiModelPropertyOptional()
@@ -37,13 +24,7 @@ export class UpdateDrivingLicenseDto {
   @ApiModelPropertyOptional()
   @IsOptional()
   @IsDate()
-  @MaxDate(
-    new Date(
-      new Date().getFullYear(),
-      new Date().getMonth(),
-      new Date().getDate(),
-    ),
-  )
+  @MaxDate(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()))
   @Type(() => Date)
   public issuedOn: Date;
 

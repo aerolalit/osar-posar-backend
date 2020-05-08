@@ -27,9 +27,7 @@ export class KycIdentityInfoController {
   constructor(protected readonly kycService: KycIdentityInfoService) {}
 
   @Get(IDENTITY_INFO)
-  public async getIdentityInfo(
-    @User() user: UserTokenInterface,
-  ): Promise<IdentityInfoInterface> {
+  public async getIdentityInfo(@User() user: UserTokenInterface): Promise<IdentityInfoInterface> {
     return this.kycService.getInfo(user.id);
   }
 

@@ -23,18 +23,15 @@ export class UserTokenModel implements UserTokenInterface {
   public roles: UserRoleInterface[];
 
   public static fromUser(user: UserModel): UserTokenModel {
-    const userModel: UserTokenModel = plainToClass<UserTokenModel, {}>(
-      UserTokenModel,
-      {
-        email: user.email,
-        firstName: user.firstName,
-        id: user.id,
-        lastName: user.lastName,
-        mobileNumber: user.mobileNumber,
-        roles: [],
-        tokenId: uuid(),
-      },
-    );
+    const userModel: UserTokenModel = plainToClass<UserTokenModel, {}>(UserTokenModel, {
+      email: user.email,
+      firstName: user.firstName,
+      id: user.id,
+      lastName: user.lastName,
+      mobileNumber: user.mobileNumber,
+      roles: [],
+      tokenId: uuid(),
+    });
 
     if (user.roles) {
       for (const role of user.roles) {

@@ -8,19 +8,8 @@ import {
   AccessTokenResultInterface,
 } from '../interfaces';
 import { LoginRequestDto } from '../dtos';
-import {
-  INVALID_CREDENTIALS_MESSAGE,
-  ACCESS_GRANTED,
-} from '../constants/message';
-import {
-  Controller,
-  Post,
-  HttpStatus,
-  Body,
-  Req,
-  UseGuards,
-  Get,
-} from '@nestjs/common';
+import { INVALID_CREDENTIALS_MESSAGE, ACCESS_GRANTED } from '../constants/message';
+import { Controller, Post, HttpStatus, Body, Req, UseGuards, Get } from '@nestjs/common';
 import { ApiResponse, ApiTags } from '@nestjs/swagger';
 import { User } from '../decorator';
 import { Roles, RolesEnum } from '../../../lib';
@@ -45,9 +34,7 @@ export class AuthController {
     @Body() dto: LoginRequestDto,
     @Req() request: FastifyRequestWithIpInterface,
   ): Promise<TokenResultInterface> {
-    const parsedRequest: RequestFingerPrintInterface = RequestParser.parse(
-      request,
-    );
+    const parsedRequest: RequestFingerPrintInterface = RequestParser.parse(request);
 
     return this.authService.handleLoginRequest(dto, parsedRequest);
   }
@@ -59,13 +46,8 @@ export class AuthController {
     @User() refreshTokenPayload: RefreshTokenPayloadInterface,
     @Req() request: FastifyRequestWithIpInterface,
   ): Promise<AccessTokenResultInterface> {
-    const parsedRequest: RequestFingerPrintInterface = RequestParser.parse(
-      request,
-    );
+    const parsedRequest: RequestFingerPrintInterface = RequestParser.parse(request);
 
-    return this.authService.handleTokenRefreshRequest(
-      refreshTokenPayload,
-      parsedRequest,
-    );
+    return this.authService.handleTokenRefreshRequest(refreshTokenPayload, parsedRequest);
   }
 }

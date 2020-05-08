@@ -9,15 +9,10 @@ export class PermissionModel implements PermissionInterface {
   @Expose()
   public acls: AclModel[] = [];
 
-  public static fromPermission(
-    permission: PermissionInterface,
-  ): PermissionModel {
-    const permissionModel: PermissionModel = plainToClass<PermissionModel, {}>(
-      PermissionModel,
-      {
-        acls: [],
-      },
-    );
+  public static fromPermission(permission: PermissionInterface): PermissionModel {
+    const permissionModel: PermissionModel = plainToClass<PermissionModel, {}>(PermissionModel, {
+      acls: [],
+    });
 
     permissionModel.vehicleId = permission.vehicleId;
 

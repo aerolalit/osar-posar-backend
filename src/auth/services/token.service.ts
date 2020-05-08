@@ -33,10 +33,7 @@ export class TokenService {
     user: UserModel,
     parsedRequest: RequestFingerPrintInterface,
   ): Promise<TokenResultInterface> {
-    return this.issueTokenFromModel(
-      UserTokenModel.fromUser(user),
-      parsedRequest,
-    );
+    return this.issueTokenFromModel(UserTokenModel.fromUser(user), parsedRequest);
   }
 
   public async refreshToken(
@@ -55,9 +52,7 @@ export class TokenService {
 
     return this.tokenGenerationService.issueToken({
       accessToken: {
-        expiresIn:
-          this.configService.get<number>('JWT_EXPIRES_IN') ||
-          DEFAULT_JWT_EXPIRES_IN,
+        expiresIn: this.configService.get<number>('JWT_EXPIRES_IN') || DEFAULT_JWT_EXPIRES_IN,
         userModel: {
           ...userToken,
           hash: parsedRequest.userAgentHash,
@@ -77,9 +72,7 @@ export class TokenService {
 
     return this.tokenGenerationService.issueToken({
       accessToken: {
-        expiresIn:
-          this.configService.get<number>('JWT_EXPIRES_IN') ||
-          DEFAULT_JWT_EXPIRES_IN,
+        expiresIn: this.configService.get<number>('JWT_EXPIRES_IN') || DEFAULT_JWT_EXPIRES_IN,
         userModel: {
           ...userToken,
           hash: parsedRequest.userAgentHash,

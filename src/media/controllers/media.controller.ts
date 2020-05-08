@@ -78,12 +78,7 @@ export class MediaController extends AbstractController {
       request,
     );
 
-    await this.mediaService.addMedia(
-      container,
-      containerId,
-      file.originalname,
-      file.buffer,
-    );
+    await this.mediaService.addMedia(container, containerId, file.originalname, file.buffer);
   }
 
   @Post(':container/:containerId/:key')

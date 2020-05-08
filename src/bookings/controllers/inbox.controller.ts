@@ -1,8 +1,4 @@
-import {
-  JwtAuthGuard,
-  AccessTokenPayload,
-  UserTokenInterface,
-} from './../../auth';
+import { JwtAuthGuard, AccessTokenPayload, UserTokenInterface } from './../../auth';
 import { InboxService } from './../services';
 import { RolesEnum } from './../../../lib/auth/enums/roles.enum';
 import { AbstractController, Roles } from './../../../lib';
@@ -21,17 +17,13 @@ export class InboxController extends AbstractController {
 
   @Get('inbox-as-user')
   @Roles(RolesEnum.user)
-  public async getUserInbox(
-    @User() userToken: UserTokenInterface,
-  ): Promise<BookingModel[]> {
+  public async getUserInbox(@User() userToken: UserTokenInterface): Promise<BookingModel[]> {
     return this.inboxService.getCustomerInbox(userToken.id);
   }
 
   @Get('inbox')
   @Roles(RolesEnum.driver, RolesEnum.owner)
-  public getInbox(
-    @User() userToken: AccessTokenPayload,
-  ): Promise<BookingModel[]> {
+  public getInbox(@User() userToken: AccessTokenPayload): Promise<BookingModel[]> {
     return this.inboxService.getInbox(userToken.getAllVehicleIds());
   }
 }

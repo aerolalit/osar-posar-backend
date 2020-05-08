@@ -12,9 +12,7 @@ import { MongooseModule } from '@nestjs/mongoose';
   controllers: [BookingController, InboxController],
   imports: [
     CalendarModule,
-    MongooseModule.forFeature([
-      { schema: BookingSchema, name: BookingSchemaName },
-    ]),
+    MongooseModule.forFeature([{ schema: BookingSchema, name: BookingSchemaName }]),
   ],
   providers: [BookingService, BookingBookVoter, InboxService],
 })

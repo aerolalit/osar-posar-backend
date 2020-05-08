@@ -23,10 +23,7 @@ export class MobileNoVerificationTokenService extends TempTokenBaseService {
   ) {
     super(tempTokenModel);
   }
-  public async verifyToken(
-    userId: string,
-    dto: VerifyTempTokenDto,
-  ): Promise<void> {
+  public async verifyToken(userId: string, dto: VerifyTempTokenDto): Promise<void> {
     const validToken: TempTokenModel = await this.getTokenIfValid(userId, dto);
 
     if (validToken) {
@@ -44,9 +41,7 @@ export class MobileNoVerificationTokenService extends TempTokenBaseService {
     const timeStamp: Date = new Date();
 
     await this.tempTokenModel.create({
-      expiryDate: timeStamp.setHours(
-        timeStamp.getHours() + MOBILE_NO_EXPIRATION_HOURS,
-      ),
+      expiryDate: timeStamp.setHours(timeStamp.getHours() + MOBILE_NO_EXPIRATION_HOURS),
       salt,
       token: PasswordEncoder.encodePassword(plainToken, salt),
       type: TempTokenTypeEnum.MobileNoVerificationToken,

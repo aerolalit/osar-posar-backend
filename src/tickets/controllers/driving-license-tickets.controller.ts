@@ -10,9 +10,7 @@ import { TicketInterface } from '../interfaces';
 @UseGuards(JwtAuthGuard)
 @Roles(RolesEnum.admin) // TODO only for admins
 export class DrivingLicenseTicketsController extends AbstractController {
-  constructor(
-    private readonly ticketService: DrivingLicenseVerificationTicketService,
-  ) {
+  constructor(private readonly ticketService: DrivingLicenseVerificationTicketService) {
     super();
   }
 

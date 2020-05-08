@@ -21,14 +21,9 @@ export class DrivingLicenseService {
     private readonly eventDispatcher: EventDispatcher,
   ) {}
 
-  public async create(
-    userId: string,
-    dto: CreateDrivingLicenseDto,
-  ): Promise<DrivingLicenseModel> {
+  public async create(userId: string, dto: CreateDrivingLicenseDto): Promise<DrivingLicenseModel> {
     if (await this.drivingLicenseModel.findOne({ user: userId })) {
-      throw new NotAcceptableException(
-        'only one driving license registration allowed for now!',
-      );
+      throw new NotAcceptableException('only one driving license registration allowed for now!');
     }
 
     return this.drivingLicenseModel.create({
@@ -37,9 +32,7 @@ export class DrivingLicenseService {
     });
   }
 
-  public async findAllOfUser(
-    userId: string,
-  ): Promise<DrivingLicenseInterface[]> {
+  public async findAllOfUser(userId: string): Promise<DrivingLicenseInterface[]> {
     return this.drivingLicenseModel.find({ user: userId });
   }
 
@@ -58,9 +51,7 @@ export class DrivingLicenseService {
     );
   }
 
-  public async delete(
-    drivingLicense: DrivingLicenseModel,
-  ): Promise<DrivingLicenseInterface> {
+  public async delete(drivingLicense: DrivingLicenseModel): Promise<DrivingLicenseInterface> {
     await this.eventDispatcher.dispatch(LICENSE_DELETED_EVENT, drivingLicense);
 
     return this.drivingLicenseModel.findByIdAndDelete(drivingLicense.id);
@@ -72,10 +63,7 @@ export class DrivingLicenseService {
     drivingLicense.verificationRequested = true;
     drivingLicense.save();
 
-    await this.eventDispatcher.dispatch(
-      LICENSE_VERIFICATION_REQUESTED_EVENT,
-      drivingLicense,
-    );
+    await this.eventDispatcher.dispatch(LICENSE_VERIFICATION_REQUESTED_EVENT, drivingLicense);
 
     return drivingLicense;
   }

@@ -1,10 +1,7 @@
 import { JwtAuthService } from './services/jwt-auth.service';
 import { environment } from './../environments';
 import { JwtStrategy, RefreshStrategy } from './stratagies';
-import {
-  RefreshTokenSchemaName,
-  RefreshTokenSchema,
-} from './schemas/refresh-token.schema';
+import { RefreshTokenSchemaName, RefreshTokenSchema } from './schemas/refresh-token.schema';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Module, forwardRef } from '@nestjs/common';
 import { UserModule } from '../users/user.module';

@@ -6,17 +6,11 @@ import { EventListener } from '../../../lib';
 
 @Injectable()
 export class UserRegistrationListner {
-  constructor(
-    private readonly mobileNoTokenService: MobileNoVerificationTokenService,
-  ) {}
+  constructor(private readonly mobileNoTokenService: MobileNoVerificationTokenService) {}
 
   @EventListener(USER_REGISTRATION_EVENT)
-  public async onUserRegistration(
-    data: UserRegistrationEventInterface,
-  ): Promise<void> {
-    const plainToken: string = await this.mobileNoTokenService.generateToken(
-      data.user,
-    );
+  public async onUserRegistration(data: UserRegistrationEventInterface): Promise<void> {
+    const plainToken: string = await this.mobileNoTokenService.generateToken(data.user);
     console.log('Mobile Verification Token: ', plainToken);
   }
 }

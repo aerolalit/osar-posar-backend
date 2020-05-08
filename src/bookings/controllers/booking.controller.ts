@@ -37,9 +37,7 @@ export class BookingController extends AbstractController {
 
   @Get('bookings')
   @Roles(RolesEnum.user, RolesEnum.owner)
-  public async getAllRequests(
-    @User() userToken: UserTokenInterface,
-  ): Promise<BookingModel[]> {
+  public async getAllRequests(@User() userToken: UserTokenInterface): Promise<BookingModel[]> {
     const vehicleIds: Set<string> = new Set<string>();
 
     userToken.roles.forEach((role: UserRoleInterface): void => {
@@ -58,28 +56,17 @@ export class BookingController extends AbstractController {
     @Body() dto: BookingRequestDto,
     @User() userToken: UserTokenInterface,
   ): Promise<any> {
-    if (
-      await this.calendarService.isVehicleAvailable(
-        vehicle,
-        dto.startTime,
-        dto.endTime,
-      )
-    ) {
+    if (await this.calendarService.isVehicleAvailable(vehicle, dto.startTime, dto.endTime)) {
       return this.bookingService.createRequest(dto, vehicle.id, userToken.id);
     } else {
-      throw new NotAcceptableException(
-        'Vehicle not available in the given time slot',
-      );
+      throw new NotAcceptableException('Vehicle not available in the given time slot');
     }
   }
 
   @Roles(RolesEnum.driver, RolesEnum.owner)
   @Post('vehicle/:vehicleId/decline-request/:bookingRequestId')
   public async declineRequest(
-    @ParamModel(
-      { _id: 'bookingRequestId', vehicle: ':vehicleId' },
-      BookingSchemaName,
-    )
+    @ParamModel({ _id: 'bookingRequestId', vehicle: ':vehicleId' }, BookingSchemaName)
     booking: BookingModel,
   ): Promise<BookingModel> {
     return this.bookingService.declineRequest(booking);
@@ -88,10 +75,7 @@ export class BookingController extends AbstractController {
   @Post('vehicle/:vehicleId/accept-request/:bookingRequestId')
   @Roles(RolesEnum.driver, RolesEnum.owner)
   public async acceptRequest(
-    @ParamModel(
-      { _id: 'bookingRequestId', vehicle: ':vehicleId' },
-      BookingSchemaName,
-    )
+    @ParamModel({ _id: 'bookingRequestId', vehicle: ':vehicleId' }, BookingSchemaName)
     booking: BookingModel,
   ): Promise<BookingModel> {
     return this.bookingService.acceptRequest(booking);
@@ -100,10 +84,7 @@ export class BookingController extends AbstractController {
   @Post('vehicle/:vehicleId/book/:bookingRequestId')
   @Roles(RolesEnum.user)
   public async book(
-    @ParamModel(
-      { _id: 'bookingRequestId', vehicle: ':vehicleId' },
-      BookingSchemaName,
-    )
+    @ParamModel({ _id: 'bookingRequestId', vehicle: ':vehicleId' }, BookingSchemaName)
     booking: BookingModel,
     @Req() request: FastifyRequest,
   ): Promise<any> {

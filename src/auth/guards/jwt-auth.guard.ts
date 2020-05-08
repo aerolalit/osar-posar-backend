@@ -33,16 +33,9 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
     const rolesReflection: string[] = this.getRequiredRolesReflection(context);
     const aclReflection: AclConfigInterface[] = this.getAclReflection(context);
 
-    const vehicleId: string = request.params
-      ? request.params.vehicleId
-      : undefined;
+    const vehicleId: string = request.params ? request.params.vehicleId : undefined;
 
-    return JwtAuthService.validateRights(
-      request.user,
-      vehicleId,
-      rolesReflection,
-      aclReflection,
-    );
+    return JwtAuthService.validateRights(request.user, vehicleId, rolesReflection, aclReflection);
   }
 
   protected getRequest(context: ExecutionContext): any {
@@ -50,10 +43,7 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
   }
 
   private getRequiredRolesReflection(context: ExecutionContext): string[] {
-    const roles: string[] = this.reflector.get<string[]>(
-      'roles',
-      context.getHandler(),
-    );
+    const roles: string[] = this.reflector.get<string[]>('roles', context.getHandler());
 
     if (!roles) {
       return this.reflector.get<string[]>('roles', context.getClass());
@@ -69,10 +59,7 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
     );
 
     if (!acl) {
-      return this.reflector.get<AclConfigInterface[]>(
-        'acl',
-        context.getClass(),
-      );
+      return this.reflector.get<AclConfigInterface[]>('acl', context.getClass());
     }
 
     return acl;

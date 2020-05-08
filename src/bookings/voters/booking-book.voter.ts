@@ -10,9 +10,7 @@ export class BookingBookVoter extends AbstractVoter {
   public static readonly BOOK: string = 'booking-book';
 
   protected async supports(attribute: string, booking: any): Promise<boolean> {
-    return (
-      attribute === BookingBookVoter.BOOK && BookingBookVoter.isBooking(booking)
-    );
+    return attribute === BookingBookVoter.BOOK && BookingBookVoter.isBooking(booking);
   }
 
   protected async voteOnAttribute(

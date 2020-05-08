@@ -10,9 +10,7 @@ export class VehicleCreateVoter extends AbstractVoter {
   public static readonly CREATE: string = 'vehicle-create';
 
   protected async supports(attribute: string, user: any): Promise<boolean> {
-    return (
-      attribute === VehicleCreateVoter.CREATE && VehicleCreateVoter.isUser(user)
-    );
+    return attribute === VehicleCreateVoter.CREATE && VehicleCreateVoter.isUser(user);
   }
 
   protected async voteOnAttribute(

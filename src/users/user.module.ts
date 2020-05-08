@@ -13,12 +13,7 @@ import {
   RegistrationService,
   UserService,
 } from './services';
-import {
-  KycSchema,
-  KycSchemaName,
-  UserSchema,
-  UserSchemaName,
-} from './schemas';
+import { KycSchema, KycSchemaName, UserSchema, UserSchemaName } from './schemas';
 import { Module, forwardRef } from '@nestjs/common';
 
 import { AuthModule } from './../auth/auth.module';

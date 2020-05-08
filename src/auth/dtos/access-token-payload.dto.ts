@@ -1,16 +1,6 @@
 import { AclConfigInterface, RolesEnum } from '../../../lib';
-import {
-  AclInterface,
-  PermissionInterface,
-  UserTokenInterface,
-} from '../interfaces';
-import {
-  IsArray,
-  IsNotEmpty,
-  IsPhoneNumber,
-  IsString,
-  IsUUID,
-} from 'class-validator';
+import { AclInterface, PermissionInterface, UserTokenInterface } from '../interfaces';
+import { IsArray, IsNotEmpty, IsPhoneNumber, IsString, IsUUID } from 'class-validator';
 
 import { UserRoleInterface } from './../../users/interfaces';
 
@@ -46,9 +36,7 @@ export class AccessTokenPayload implements UserTokenInterface {
   }
 
   public getRole(role: RolesEnum): UserRoleInterface | null {
-    return this.roles.find(
-      (_role: UserRoleInterface): boolean => _role.type === role,
-    );
+    return this.roles.find((_role: UserRoleInterface): boolean => _role.type === role);
   }
 
   public isAdmin(): boolean {
@@ -94,10 +82,7 @@ export class AccessTokenPayload implements UserTokenInterface {
     }
   }
 
-  private checkAcls(
-    acls: AclInterface[],
-    aclConfigs: AclConfigInterface[],
-  ): boolean {
+  private checkAcls(acls: AclInterface[], aclConfigs: AclConfigInterface[]): boolean {
     if (!acls.length) {
       // check if full permissions are available
       return true;
@@ -108,9 +93,7 @@ export class AccessTokenPayload implements UserTokenInterface {
       for (const aclConf of aclConfigs) {
         if (
           acls.some(permAcl => {
-            return (
-              aclConf.service === permAcl.service && permAcl[aclConf.action]
-            );
+            return aclConf.service === permAcl.service && permAcl[aclConf.action];
           })
         ) {
           return true;

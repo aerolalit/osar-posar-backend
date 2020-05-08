@@ -10,10 +10,7 @@ export class VehicleUpdateVoter extends AbstractVoter {
   public static readonly UPDATE: string = 'vehicle-update';
 
   protected async supports(attribute: string, vehicle: any): Promise<boolean> {
-    return (
-      attribute === VehicleUpdateVoter.UPDATE &&
-      VehicleUpdateVoter.isVehicle(vehicle)
-    );
+    return attribute === VehicleUpdateVoter.UPDATE && VehicleUpdateVoter.isVehicle(vehicle);
   }
 
   protected async voteOnAttribute(

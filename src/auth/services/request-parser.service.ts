@@ -1,14 +1,9 @@
 import { Hash } from './../tools';
-import {
-  RequestFingerPrintInterface,
-  FastifyRequestWithIpInterface,
-} from '../interfaces';
+import { RequestFingerPrintInterface, FastifyRequestWithIpInterface } from '../interfaces';
 import * as userAgentParser from 'useragent';
 
 export class RequestParser {
-  public static parse(
-    request: FastifyRequestWithIpInterface,
-  ): RequestFingerPrintInterface {
+  public static parse(request: FastifyRequestWithIpInterface): RequestFingerPrintInterface {
     if (!request) {
       return this.getEmptyFingerprint();
     }
@@ -21,15 +16,10 @@ export class RequestParser {
     if (userAgent) {
       userAgentHash = Hash.generate(userAgent);
 
-      const parsedUserAgent: userAgentParser.Agent = userAgentParser.parse(
-        userAgent,
-      );
+      const parsedUserAgent: userAgentParser.Agent = userAgentParser.parse(userAgent);
 
       browser = parsedUserAgent ? parsedUserAgent.family : undefined;
-      os =
-        parsedUserAgent && parsedUserAgent.os
-          ? parsedUserAgent.os.family
-          : undefined;
+      os = parsedUserAgent && parsedUserAgent.os ? parsedUserAgent.os.family : undefined;
 
       const ipAddress: string = request.ip; // TODO
 

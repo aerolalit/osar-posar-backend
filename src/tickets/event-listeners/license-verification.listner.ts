@@ -12,14 +12,10 @@ import { EventListener } from '../../../lib';
 
 @Injectable()
 export class LicenseVerificationEventListener {
-  constructor(
-    private readonly ticketService: DrivingLicenseVerificationTicketService,
-  ) {}
+  constructor(private readonly ticketService: DrivingLicenseVerificationTicketService) {}
 
   @EventListener(LICENSE_VERIFICATION_REQUESTED_EVENT)
-  public async onLicenseVerificationRequested(
-    drivingLicense: DrivingLicenseModel,
-  ): Promise<void> {
+  public async onLicenseVerificationRequested(drivingLicense: DrivingLicenseModel): Promise<void> {
     await this.ticketService.createTicket(drivingLicense);
   }
 
@@ -31,23 +27,17 @@ export class LicenseVerificationEventListener {
   }
 
   @EventListener(LICENSE_DELETED_EVENT)
-  public async onLicenseDeletedEvent(
-    drivingLicense: DrivingLicenseModel,
-  ): Promise<void> {
+  public async onLicenseDeletedEvent(drivingLicense: DrivingLicenseModel): Promise<void> {
     await this.ticketService.deleteTicket(drivingLicense);
   }
 
   @EventListener(LICENSE_VERIFICATION_ACCEPTED)
-  public async onLicenseAcceptedEvent(
-    drivingLicense: DrivingLicenseModel,
-  ): Promise<void> {
+  public async onLicenseAcceptedEvent(drivingLicense: DrivingLicenseModel): Promise<void> {
     await this.ticketService.deleteTicket(drivingLicense);
   }
 
   @EventListener(LICENSE_VERIFICATION_REJECTED)
-  public async onLicenseRejectedEvent(
-    drivingLicense: DrivingLicenseModel,
-  ): Promise<void> {
+  public async onLicenseRejectedEvent(drivingLicense: DrivingLicenseModel): Promise<void> {
     await this.ticketService.deleteTicket(drivingLicense);
   }
 }

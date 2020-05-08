@@ -10,16 +10,11 @@ import * as $ from 'mongo-dot-notation';
 
 @Injectable()
 export class KycFamilyInfoService extends AbstractKycService {
-  constructor(
-    @InjectModel(KycSchemaName) protected readonly kycModel: Model<KycModel>,
-  ) {
+  constructor(@InjectModel(KycSchemaName) protected readonly kycModel: Model<KycModel>) {
     super(kycModel);
   }
 
-  public async createInfo(
-    userId: string,
-    dto: FamilyInfoCreateDto,
-  ): Promise<FamilyInfoInterface> {
+  public async createInfo(userId: string, dto: FamilyInfoCreateDto): Promise<FamilyInfoInterface> {
     let kyc: KycModel = await this.getKycOfUser(userId);
     kyc = await this.kycModel.findOneAndUpdate(
       { _id: kyc.id },
@@ -30,21 +25,16 @@ export class KycFamilyInfoService extends AbstractKycService {
     return kyc.familyInfo;
   }
 
-  public async updateInfo(
-    userId: string,
-    dto: FamilyInfoUpdateDto,
-  ): Promise<FamilyInfoInterface> {
+  public async updateInfo(userId: string, dto: FamilyInfoUpdateDto): Promise<FamilyInfoInterface> {
     let kyc: KycModel = await this.findOneByUserId(userId);
 
     if (!kyc || !kyc.familyInfo) {
       throw new NotFoundException('Family information does not exist for user');
     }
 
-    kyc = await this.kycModel.findOneAndUpdate(
-      { _id: kyc.id },
-      $.flatten({ familyInfo: dto }),
-      { new: true },
-    );
+    kyc = await this.kycModel.findOneAndUpdate({ _id: kyc.id }, $.flatten({ familyInfo: dto }), {
+      new: true,
+    });
 
     return kyc.familyInfo;
   }

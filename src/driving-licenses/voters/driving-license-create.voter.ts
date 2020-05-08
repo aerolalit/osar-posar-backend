@@ -14,10 +14,7 @@ export class DrivingLicenseCreateVoter extends AbstractVoter {
   }
 
   protected async supports(attribute: string, user: any): Promise<boolean> {
-    return (
-      attribute === DrivingLicenseCreateVoter.CREATE &&
-      DrivingLicenseCreateVoter.isUser(user)
-    );
+    return attribute === DrivingLicenseCreateVoter.CREATE && DrivingLicenseCreateVoter.isUser(user);
   }
 
   protected async voteOnAttribute(

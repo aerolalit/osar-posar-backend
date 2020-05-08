@@ -13,10 +13,7 @@ export class VehicleEventListener {
   constructor(private readonly userService: UserService) {}
 
   @EventListener(VEHICLE_REGISTRATION_EVENT)
-  public async onVehicleRegistration(
-    vehicle: VehicleModel,
-    userId: string,
-  ): Promise<void> {
+  public async onVehicleRegistration(vehicle: VehicleModel, userId: string): Promise<void> {
     await this.userService.assignOwnerRoleToUser(vehicle, userId);
   }
 
@@ -26,9 +23,7 @@ export class VehicleEventListener {
   }
 
   @EventListener(VEHICLE_DRIVER_UPDATED)
-  public async onVehicleDriverUpdatedEvent(
-    vehicle: VehicleModel,
-  ): Promise<void> {
+  public async onVehicleDriverUpdatedEvent(vehicle: VehicleModel): Promise<void> {
     await this.userService.removeDriverPermissionVehicle(vehicle.id);
     const driverId: string =
       typeof vehicle.driver === 'string' ? vehicle.driver : vehicle.driver.id;

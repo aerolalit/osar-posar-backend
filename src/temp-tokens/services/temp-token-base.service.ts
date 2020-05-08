@@ -14,10 +14,7 @@ export abstract class TempTokenBaseService {
     protected readonly tempTokenModel: Model<TempTokenModel>,
   ) {}
 
-  protected abstract verifyToken(
-    userId: string,
-    dto: VerifyTempTokenDto,
-  ): Promise<void>;
+  protected abstract verifyToken(userId: string, dto: VerifyTempTokenDto): Promise<void>;
   protected abstract generateToken(user: UserModel): Promise<string>;
 
   protected async deleteById(id: string): Promise<void> {
@@ -35,13 +32,7 @@ export abstract class TempTokenBaseService {
     });
 
     for (const tempToken of tempTokens) {
-      if (
-        PasswordEncoder.isPasswordValid(
-          dto.token,
-          tempToken.salt,
-          tempToken.token,
-        )
-      ) {
+      if (PasswordEncoder.isPasswordValid(dto.token, tempToken.salt, tempToken.token)) {
         return tempToken;
       }
     }

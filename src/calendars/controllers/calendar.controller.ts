@@ -15,9 +15,7 @@ export class CalendarController extends AbstractController {
 
   @Get('vehicle/:id')
   @Roles(RolesEnum.driver, RolesEnum.owner) // TODO test endpoint
-  public async getVehicleCalendar(
-    @Param('id') vehicleId: string,
-  ): Promise<CalendarInterface[]> {
+  public async getVehicleCalendar(@Param('id') vehicleId: string): Promise<CalendarInterface[]> {
     return this.calendarService.getVehiclesCalendarEntries(vehicleId);
   }
 }
