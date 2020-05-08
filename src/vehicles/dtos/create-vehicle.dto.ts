@@ -1,3 +1,4 @@
+import { VehiclePricingDto } from './vehicle-pricing.dto';
 import { VehicleTypeEnum, GeoPointValidatorFunction, GeoPointInterface } from './../../../common';
 import { VehicleMaxWeightDto } from './vehicle-max-weight.dto';
 import { VehicleCapacityDto } from './vehicle-capacity.dto';
@@ -8,7 +9,6 @@ import {
   IsEnum,
   Allow,
   IsNotEmptyObject,
-  IsNotEmpty,
 } from 'class-validator';
 import {
   ApiModelPropertyOptional,

@@ -10,7 +10,7 @@ import {
 @ValidatorConstraint({ async: true })
 export class IsPricingConstraint implements ValidatorConstraintInterface {
   public validate(values: any[], args: ValidationArguments): boolean {
-    const [unitEnum]: any = args.constraints;
+    const [unitEnum]: any[] = args.constraints;
 
     for (const value of values) {
       if (typeof value[0] !== 'number' || value[0] < 0) {
@@ -22,7 +22,8 @@ export class IsPricingConstraint implements ValidatorConstraintInterface {
         );
       }
 
-      if (!(value[2] in unitEnum)) {
+      const isValidUnit: boolean = Object.keys(unitEnum).some(k => unitEnum[k] === value[2]);
+      if (!isValidUnit) {
         throw new BadRequestException(`pricing.${args.property}: Invalid unit for pricing`);
       }
     }

@@ -4,10 +4,15 @@ import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import * as $ from 'mongo-dot-notation';
-import { CreateVehicleDto, UpdateVehicleDto, RecentLocationDto } from './../dtos';
+import {
+  CreateVehicleDto,
+  UpdateVehicleDto,
+  RecentLocationDto,
+  VehiclePricingDto,
+} from './../dtos';
 import { VehicleModel } from './../models';
 import { VehicleSchemaName } from './../schemas';
-import { VehicleInterface, VehicelDistanceInterface } from '../interfaces';
+import { VehicleInterface, VehicelDistanceInterface, VehiclePricingInterface } from '../interfaces';
 import {
   VEHICLE_REGISTRATION_EVENT,
   VEHICLE_DELETED_EVENT,
@@ -42,6 +47,14 @@ export class VehicleService {
     await this.eventDispatcher.dispatch(VEHICLE_REGISTRATION_EVENT, vehicle, userId);
 
     return vehicle;
+  }
+
+  public async updatePricing(
+    vehicle: VehicleModel,
+    dto: VehiclePricingDto,
+  ): Promise<VehiclePricingInterface> {
+    return (await this.vehicleModel.findByIdAndUpdate(vehicle._id, { pricing: dto }, { new: true }))
+      .pricing;
   }
 
   public async update(vehicleId: string, dto: UpdateVehicleDto): Promise<VehicleModel> {
