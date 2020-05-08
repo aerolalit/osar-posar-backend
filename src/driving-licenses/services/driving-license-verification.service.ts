@@ -1,8 +1,5 @@
 import { DrivingLicenseInterface } from './../interfaces';
-import {
-  LICENSE_VERIFICATION_ACCEPTED,
-  LICENSE_VERIFICATION_REJECTED,
-} from './../constants';
+import { LICENSE_VERIFICATION_ACCEPTED, LICENSE_VERIFICATION_REJECTED } from './../constants';
 import { EventDispatcher } from './../../../lib';
 import { VerifyDrivingLicenseDto } from './../dtos';
 import { DrivingLicenseModel } from './../models';
@@ -20,9 +17,7 @@ export class DrivingLicenseVerificationService {
     private readonly eventDispatcher: EventDispatcher,
   ) {}
 
-  public async verify(
-    dto: VerifyDrivingLicenseDto,
-  ): Promise<DrivingLicenseInterface> {
+  public async verify(dto: VerifyDrivingLicenseDto): Promise<DrivingLicenseInterface> {
     const drivingLicense: DrivingLicenseModel = await this.drivingLicenseModel.findById(
       dto.drivingLicenseId,
     );
@@ -34,18 +29,12 @@ export class DrivingLicenseVerificationService {
       drivingLicense.isVerified = true;
       drivingLicense.verificationRequested = null;
 
-      await this.eventDispatcher.dispatch(
-        LICENSE_VERIFICATION_ACCEPTED,
-        drivingLicense,
-      );
+      await this.eventDispatcher.dispatch(LICENSE_VERIFICATION_ACCEPTED, drivingLicense);
     } else {
       drivingLicense.isVerified = false;
       drivingLicense.verificationRequested = null;
 
-      await this.eventDispatcher.dispatch(
-        LICENSE_VERIFICATION_REJECTED,
-        drivingLicense,
-      );
+      await this.eventDispatcher.dispatch(LICENSE_VERIFICATION_REJECTED, drivingLicense);
     }
 
     drivingLicense.save();

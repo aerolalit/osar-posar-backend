@@ -27,9 +27,7 @@ export class KycFamilyInfoController {
   constructor(protected readonly kycService: KycFamilyInfoService) {}
 
   @Get(FAMILY_INFO)
-  public async getFamilyInfo(
-    @User() user: UserTokenInterface,
-  ): Promise<FamilyInfoInterface> {
+  public async getFamilyInfo(@User() user: UserTokenInterface): Promise<FamilyInfoInterface> {
     return this.kycService.getInfo(user.id);
   }
 

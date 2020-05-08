@@ -15,8 +15,7 @@ export class DrivingLicenseReadAllVoter extends AbstractVoter {
 
   protected async supports(attribute: string, user: any): Promise<boolean> {
     return (
-      attribute === DrivingLicenseReadAllVoter.READALL &&
-      DrivingLicenseReadAllVoter.isUser(user)
+      attribute === DrivingLicenseReadAllVoter.READALL && DrivingLicenseReadAllVoter.isUser(user)
     );
   }
 

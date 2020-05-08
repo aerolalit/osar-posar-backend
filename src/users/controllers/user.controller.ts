@@ -49,9 +49,7 @@ export class UserController {
     @Body() dto: RegisterUserDto,
     @Req() request: FastifyRequestWithIpInterface,
   ): Promise<TokenResultInterface> {
-    const parsedRequest: RequestFingerPrintInterface = RequestParser.parse(
-      request,
-    );
+    const parsedRequest: RequestFingerPrintInterface = RequestParser.parse(request);
 
     return this.registrationService.register(dto, parsedRequest);
   }
@@ -59,9 +57,7 @@ export class UserController {
   @Get()
   @Roles(RolesEnum.user)
   @UseGuards(JwtAuthGuard)
-  public async getOwnerInfo(
-    @User() userToken: UserTokenInterface,
-  ): Promise<UserInterface> {
+  public async getOwnerInfo(@User() userToken: UserTokenInterface): Promise<UserInterface> {
     return this.userService.findOneById(userToken.id);
   }
 
@@ -80,10 +76,7 @@ export class UserController {
     @ParamModel(':id', UserSchemaName) user: UserModel,
     @UploadedFile() file: FileInterface,
   ): Promise<any> {
-    return this.s3Service.upload(
-      `${AWSContainerNameEnum.ProfilePicture}/${user.id}`,
-      file.buffer,
-    );
+    return this.s3Service.upload(`${AWSContainerNameEnum.ProfilePicture}/${user.id}`, file.buffer);
   }
 
   @Get(':id/profile-picture')

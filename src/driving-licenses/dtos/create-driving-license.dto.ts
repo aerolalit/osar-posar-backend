@@ -1,13 +1,6 @@
 import { Type } from 'class-transformer';
 import { DrivingLicenseCategoryEnum } from './../enums/';
-import {
-  IsString,
-  IsEnum,
-  IsDate,
-  MinDate,
-  IsOptional,
-  MaxDate,
-} from 'class-validator';
+import { IsString, IsEnum, IsDate, MinDate, IsOptional, MaxDate } from 'class-validator';
 import {
   ApiModelProperty,
   ApiModelPropertyOptional,
@@ -21,13 +14,7 @@ export class CreateDrivingLicenseDto {
   @ApiModelProperty()
   @IsDate()
   @Type(() => Date)
-  @MinDate(
-    new Date(
-      new Date().getFullYear(),
-      new Date().getMonth(),
-      new Date().getDate(),
-    ),
-  )
+  @MinDate(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()))
   public expiryDate: Date;
 
   @ApiModelPropertyOptional()
@@ -37,13 +24,7 @@ export class CreateDrivingLicenseDto {
 
   @ApiModelProperty()
   @IsDate()
-  @MaxDate(
-    new Date(
-      new Date().getFullYear(),
-      new Date().getMonth(),
-      new Date().getDate(),
-    ),
-  )
+  @MaxDate(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()))
   @Type(() => Date)
   public issuedOn: Date;
 

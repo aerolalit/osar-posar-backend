@@ -1,8 +1,4 @@
-import {
-  VehicleTypeEnum,
-  GeoPointValidatorFunction,
-  GeoPointInterface,
-} from './../../../common';
+import { VehicleTypeEnum, GeoPointValidatorFunction, GeoPointInterface } from './../../../common';
 import { VehicleMaxWeightDto } from './vehicle-max-weight.dto';
 import { VehicleCapacityDto } from './vehicle-capacity.dto';
 import {

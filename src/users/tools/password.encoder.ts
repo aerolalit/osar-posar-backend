@@ -15,13 +15,7 @@ export class PasswordEncoder {
       .toString('base64');
   }
 
-  public static isPasswordValid(
-    password: string,
-    salt: string,
-    hash: string,
-  ): boolean {
-    return (
-      password && salt && hash && hash === this.encodePassword(password, salt)
-    );
+  public static isPasswordValid(password: string, salt: string, hash: string): boolean {
+    return password && salt && hash && hash === this.encodePassword(password, salt);
   }
 }

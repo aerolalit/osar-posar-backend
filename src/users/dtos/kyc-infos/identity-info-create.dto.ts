@@ -4,14 +4,7 @@ import {
   ApiModelProperty,
   ApiModelPropertyOptional,
 } from '@nestjs/swagger/dist/decorators/api-model-property.decorator';
-import {
-  IsString,
-  IsEnum,
-  IsDate,
-  IsOptional,
-  MinDate,
-  MaxDate,
-} from 'class-validator';
+import { IsString, IsEnum, IsDate, IsOptional, MinDate, MaxDate } from 'class-validator';
 import { Type } from 'class-transformer';
 
 export class IdentityInfoCreateDto implements IdentityInfoInterface {
@@ -26,13 +19,7 @@ export class IdentityInfoCreateDto implements IdentityInfoInterface {
   @ApiModelProperty()
   @IsDate()
   @Type(() => Date)
-  @MinDate(
-    new Date(
-      new Date().getFullYear(),
-      new Date().getMonth(),
-      new Date().getDate(),
-    ),
-  )
+  @MinDate(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()))
   public expiryDate: Date;
 
   @ApiModelPropertyOptional()
@@ -42,13 +29,7 @@ export class IdentityInfoCreateDto implements IdentityInfoInterface {
 
   @ApiModelProperty()
   @IsDate()
-  @MaxDate(
-    new Date(
-      new Date().getFullYear(),
-      new Date().getMonth(),
-      new Date().getDate(),
-    ),
-  )
+  @MaxDate(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()))
   @Type(() => Date)
   public issuedOn: Date;
 }

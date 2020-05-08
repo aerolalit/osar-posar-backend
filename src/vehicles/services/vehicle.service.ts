@@ -4,11 +4,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import * as $ from 'mongo-dot-notation';
-import {
-  CreateVehicleDto,
-  UpdateVehicleDto,
-  RecentLocationDto,
-} from './../dtos';
+import { CreateVehicleDto, UpdateVehicleDto, RecentLocationDto } from './../dtos';
 import { VehicleModel } from './../models';
 import { VehicleSchemaName } from './../schemas';
 import { VehicleInterface, VehicelDistanceInterface } from '../interfaces';
@@ -37,28 +33,18 @@ export class VehicleService {
     return this.vehicleModel.findById(vehicleId);
   }
 
-  public async create(
-    userId: string,
-    dto: CreateVehicleDto,
-  ): Promise<VehicleModel> {
+  public async create(userId: string, dto: CreateVehicleDto): Promise<VehicleModel> {
     const vehicle: VehicleModel = await this.vehicleModel.create({
       ...dto,
       owner: userId,
     });
 
-    await this.eventDispatcher.dispatch(
-      VEHICLE_REGISTRATION_EVENT,
-      vehicle,
-      userId,
-    );
+    await this.eventDispatcher.dispatch(VEHICLE_REGISTRATION_EVENT, vehicle, userId);
 
     return vehicle;
   }
 
-  public async update(
-    vehicleId: string,
-    dto: UpdateVehicleDto,
-  ): Promise<VehicleModel> {
+  public async update(vehicleId: string, dto: UpdateVehicleDto): Promise<VehicleModel> {
     return this.vehicleModel.findByIdAndUpdate(vehicleId, $.flatten(dto), {
       new: true,
     });
@@ -71,16 +57,9 @@ export class VehicleService {
     return this.vehicleModel.findByIdAndUpdate(vehicleId, dto, { new: true });
   }
 
-  public async updateDriver(
-    vehicle: VehicleModel,
-    driver: string,
-  ): Promise<VehicleModel> {
+  public async updateDriver(vehicle: VehicleModel, driver: string): Promise<VehicleModel> {
     // TODO add invitation and invitation acceptance if the driver is not owner
-    vehicle = await this.vehicleModel.findByIdAndUpdate(
-      vehicle.id,
-      { driver },
-      { new: true },
-    );
+    vehicle = await this.vehicleModel.findByIdAndUpdate(vehicle.id, { driver }, { new: true });
     await this.eventDispatcher.dispatch(VEHICLE_DRIVER_UPDATED, vehicle);
 
     return vehicle;

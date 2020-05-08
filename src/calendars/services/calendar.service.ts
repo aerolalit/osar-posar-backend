@@ -4,17 +4,10 @@ import { CalendarQuery } from './../queries';
 import { BookingModel } from './../../bookings/models';
 import { AvailabilityTypeEnum } from '../enums';
 import { VehicleModel } from '../../vehicles/models';
-import {
-  DEFAULT_CALENDAR_PERIOD,
-  DEFAULT_INITIAL_CALENDAR_OPEN,
-} from '../constants';
+import { DEFAULT_CALENDAR_PERIOD, DEFAULT_INITIAL_CALENDAR_OPEN } from '../constants';
 import { CalendarInterface } from '../interfaces';
 import { CalendarSchemaName } from '../schemas';
-import {
-  Injectable,
-  NotAcceptableException,
-  InternalServerErrorException,
-} from '@nestjs/common';
+import { Injectable, NotAcceptableException, InternalServerErrorException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { CalendarModel } from '../models';
@@ -46,21 +39,19 @@ export class CalendarService {
     startTime: Date,
     endTime: Date,
   ): Promise<boolean> {
-    const calendarEntries: CalendarModel[] = await this.calendarModel.aggregate(
-      [
-        {
-          $match: CalendarQuery.getVehicleCalendarsOverTimeSlot(
-            {
-              endTime,
-              startTime,
-              vehicleType: vehicle.vehicleType,
-            },
-            [vehicle.id],
-          ),
-        },
-        ...CalendarQuery.filterBlockedOrBookedVehicles(),
-      ],
-    );
+    const calendarEntries: CalendarModel[] = await this.calendarModel.aggregate([
+      {
+        $match: CalendarQuery.getVehicleCalendarsOverTimeSlot(
+          {
+            endTime,
+            startTime,
+            vehicleType: vehicle.vehicleType,
+          },
+          [vehicle.id],
+        ),
+      },
+      ...CalendarQuery.filterBlockedOrBookedVehicles(),
+    ]);
 
     return !!calendarEntries.length;
   }
@@ -86,16 +77,10 @@ export class CalendarService {
   }
 
   public async bookCalendar(bookingRequest: BookingModel): Promise<void> {
-    const vehicle: VehicleModel = await this.vehicleService.findById(
-      bookingRequest.vehicle,
-    );
+    const vehicle: VehicleModel = await this.vehicleService.findById(bookingRequest.vehicle);
 
     if (
-      !(await this.isVehicleAvailable(
-        vehicle,
-        bookingRequest.startTime,
-        bookingRequest.endTime,
-      ))
+      !(await this.isVehicleAvailable(vehicle, bookingRequest.startTime, bookingRequest.endTime))
     ) {
       throw new NotAcceptableException('This vehicle is not available');
     }
@@ -127,8 +112,7 @@ export class CalendarService {
       throw new InternalServerErrorException('Something went unexpected');
     }
     const cf: CalendarModel = calendars[0]; // calendars first entry
-    const cl: CalendarModel =
-      calendars.length === 1 ? calendars[0] : calendars[1]; // calendars last entry
+    const cl: CalendarModel = calendars.length === 1 ? calendars[0] : calendars[1]; // calendars last entry
     const br: BookingModel = bookingRequest; // rename
 
     const pickUpTravelTime: number = await this.mapsService.getDuration({
@@ -137,9 +121,7 @@ export class CalendarService {
       startTime: br.startTime, // is 'departure_time' only required for detecting traffic condition
     });
     const travelBackEndPoint: GeoPointInterface =
-      cl.availability === AvailabilityTypeEnum.TravellingBack
-        ? cl.endPoint
-        : cl.startPoint; // if the vehicle is travelling back it should return to cl.endpoint after service
+      cl.availability === AvailabilityTypeEnum.TravellingBack ? cl.endPoint : cl.startPoint; // if the vehicle is travelling back it should return to cl.endpoint after service
 
     const travelBackTime: number = await this.mapsService.getDuration({
       endPoint: travelBackEndPoint,
@@ -149,12 +131,8 @@ export class CalendarService {
 
     const entries: any = [];
 
-    const garageLeavingTime: Date = new Date(
-      br.startTime.getTime() - pickUpTravelTime * 1000,
-    );
-    const garageArriveBackTime: Date = new Date(
-      br.endTime.getTime() + travelBackTime * 1000,
-    );
+    const garageLeavingTime: Date = new Date(br.startTime.getTime() - pickUpTravelTime * 1000);
+    const garageArriveBackTime: Date = new Date(br.endTime.getTime() + travelBackTime * 1000);
 
     if (garageLeavingTime.getTime() < cf.startTime.getTime()) {
       entries.push({
@@ -220,17 +198,11 @@ export class CalendarService {
     await this.calendarModel.findByIdAndDelete(cl._id);
   }
 
-  private getDateBefore(
-    months: number = DEFAULT_CALENDAR_PERIOD,
-    now: Date = new Date(),
-  ): Date {
+  private getDateBefore(months: number = DEFAULT_CALENDAR_PERIOD, now: Date = new Date()): Date {
     return new Date(now.getFullYear(), now.getMonth() - months, now.getDay());
   }
 
-  private getDateAfter(
-    months: number = DEFAULT_CALENDAR_PERIOD,
-    now: Date = new Date(),
-  ): Date {
+  private getDateAfter(months: number = DEFAULT_CALENDAR_PERIOD, now: Date = new Date()): Date {
     return new Date(now.getFullYear(), now.getMonth() + months, now.getDay());
   }
 }

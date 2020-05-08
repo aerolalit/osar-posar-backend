@@ -12,14 +12,10 @@ export class InboxService {
   ) {}
 
   public async getCustomerInbox(customerId: string): Promise<BookingModel[]> {
-    return this.bookingModel
-      .find({ customer: customerId })
-      .sort({ startTime: 1 });
+    return this.bookingModel.find({ customer: customerId }).sort({ startTime: 1 });
   }
 
   public async getInbox(vehicleIds: string[]): Promise<BookingModel[]> {
-    return this.bookingModel
-      .find({ vehicle: { $in: vehicleIds } })
-      .sort({ startTime: 1 });
+    return this.bookingModel.find({ vehicle: { $in: vehicleIds } }).sort({ startTime: 1 });
   }
 }

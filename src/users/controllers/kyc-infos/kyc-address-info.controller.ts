@@ -27,9 +27,7 @@ export class KycAddressInfoController {
   constructor(protected readonly kycService: KycAddressInfoService) {}
 
   @Get(ADRESS_INFO)
-  public async getAddressInfo(
-    @User() user: UserTokenInterface,
-  ): Promise<AddressInfoInterface> {
+  public async getAddressInfo(@User() user: UserTokenInterface): Promise<AddressInfoInterface> {
     return this.kycService.getInfo(user.id);
   }
 

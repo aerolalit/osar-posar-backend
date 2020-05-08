@@ -13,12 +13,8 @@ import {
 export class TokenGenerationService {
   constructor(private readonly jwtService: JwtService) {}
 
-  public async issueToken(
-    params: AccessTokenParamsInterface,
-  ): Promise<AccessTokenResultInterface>;
-  public async issueToken(
-    params: TokensParamsInterface,
-  ): Promise<TokenResultInterface>;
+  public async issueToken(params: AccessTokenParamsInterface): Promise<AccessTokenResultInterface>;
+  public async issueToken(params: TokensParamsInterface): Promise<TokenResultInterface>;
   public async issueToken(params: any): Promise<any> {
     const resultToken: TokenResultInterface = {
       accessToken: this.encodeAccessToken(
@@ -37,23 +33,14 @@ export class TokenGenerationService {
     return resultToken;
   }
 
-  private encodeAccessToken(
-    userToken: UserTokenInterface,
-    expiresIn: number,
-  ): string {
+  private encodeAccessToken(userToken: UserTokenInterface, expiresIn: number): string {
     const user: any = classToPlain<UserTokenInterface>(userToken);
 
-    return this.jwtService.sign(
-      { user },
-      { expiresIn: this.encodeTime(expiresIn) },
-    );
+    return this.jwtService.sign({ user }, { expiresIn: this.encodeTime(expiresIn) });
   }
 
   private encodeRefreshToken(payload: any, expiresIn: number): string {
-    return this.jwtService.sign(
-      { payload },
-      { expiresIn: this.encodeTime(expiresIn) },
-    );
+    return this.jwtService.sign({ payload }, { expiresIn: this.encodeTime(expiresIn) });
   }
 
   private encodeTime(seconds: number): string {

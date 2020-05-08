@@ -16,18 +16,11 @@ RefreshTokenSchema.methods.isValid = function(userAgent?: string): boolean {
   return this.userAgent === userAgent && !this.revoked;
 };
 
-RefreshTokenSchema.methods.invalidateRelated = async function(): Promise<
-  Query<any>
-> {
-  return this.model(RefreshTokenSchemaName).updateMany(
-    { user: this.user },
-    { revoked: true },
-  );
+RefreshTokenSchema.methods.invalidateRelated = async function(): Promise<Query<any>> {
+  return this.model(RefreshTokenSchemaName).updateMany({ user: this.user }, { revoked: true });
 };
 
-RefreshTokenSchema.methods.invalidateToken = async function(): Promise<
-  Query<any>
-> {
+RefreshTokenSchema.methods.invalidateToken = async function(): Promise<Query<any>> {
   this.revoked = true;
 
   return this.save();

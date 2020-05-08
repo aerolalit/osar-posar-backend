@@ -15,10 +15,7 @@ import { DistanceMatrixResponseData } from '@googlemaps/google-maps-services-js/
 @Controller('maps')
 @ApiTags('maps')
 export class MapsController {
-  constructor(
-    private readonly mapsClient: Client,
-    private readonly mapsService: MapsService,
-  ) {}
+  constructor(private readonly mapsClient: Client, private readonly mapsService: MapsService) {}
 
   @Post()
   public async test(@Body() dto: VehicleSearchDto) {

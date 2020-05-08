@@ -3,15 +3,7 @@ import { JwtAuthGuard } from './../../auth/guards/jwt-auth.guard';
 import { VerifyTempTokenDto } from './../dtos/temp-token.dto';
 import { MobileNoVerificationTokenService } from './../services/mobile-no-verification-token.service';
 import { ApiTags } from '@nestjs/swagger';
-import {
-  Controller,
-  Post,
-  HttpCode,
-  Body,
-  HttpStatus,
-  UseGuards,
-  Req,
-} from '@nestjs/common';
+import { Controller, Post, HttpCode, Body, HttpStatus, UseGuards, Req } from '@nestjs/common';
 import { User } from '../../auth/decorator';
 import { UserTokenInterface } from '../../auth';
 import { Roles } from '../../../lib';
@@ -20,9 +12,7 @@ import { Roles } from '../../../lib';
 @Controller('verify')
 @UseGuards(JwtAuthGuard)
 export class TokenVerificationController {
-  constructor(
-    private readonly mobileTokenService: MobileNoVerificationTokenService,
-  ) {}
+  constructor(private readonly mobileTokenService: MobileNoVerificationTokenService) {}
 
   @Post()
   @HttpCode(HttpStatus.CREATED)

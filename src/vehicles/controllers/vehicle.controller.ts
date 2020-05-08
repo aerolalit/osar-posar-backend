@@ -1,32 +1,14 @@
-import {
-  Controller,
-  UseGuards,
-  Get,
-  Post,
-  Body,
-  Patch,
-  Delete,
-  Req,
-} from '@nestjs/common';
+import { Controller, UseGuards, Get, Post, Body, Patch, Delete, Req } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { VehicleModel } from './../models';
 import { VehicleSchemaName } from './../schemas';
 import { UserSchemaName } from './../../users/schemas';
 import { UserModel } from './../../users/models';
 import { FastifyRequest } from 'fastify';
-import {
-  AbstractController,
-  ParamModel,
-  Roles,
-  RolesEnum,
-} from './../../../lib';
+import { AbstractController, ParamModel, Roles, RolesEnum } from './../../../lib';
 import { JwtAuthGuard } from './../../auth/guards';
 import { VehicleService } from './../services';
-import {
-  CreateVehicleDto,
-  UpdateVehicleDto,
-  RecentLocationDto,
-} from './../dtos';
+import { CreateVehicleDto, UpdateVehicleDto, RecentLocationDto } from './../dtos';
 import { VehicleInterface } from '../interfaces';
 import { VehicleCreateVoter, VehicleUpdateVoter } from '../voters';
 
@@ -61,11 +43,7 @@ export class VehicleController extends AbstractController {
     @Body() dto: CreateVehicleDto,
     @Req() request: FastifyRequest,
   ): Promise<VehicleInterface> {
-    await this.denyAccessUnlessGranted(
-      VehicleCreateVoter.CREATE,
-      user,
-      request,
-    );
+    await this.denyAccessUnlessGranted(VehicleCreateVoter.CREATE, user, request);
 
     return this.vehicleService.create(user.id, dto);
   }
@@ -77,11 +55,7 @@ export class VehicleController extends AbstractController {
     @Body() dto: UpdateVehicleDto,
     @Req() request: FastifyRequest,
   ): Promise<VehicleInterface> {
-    await this.denyAccessUnlessGranted(
-      VehicleUpdateVoter.UPDATE,
-      vehicle,
-      request,
-    );
+    await this.denyAccessUnlessGranted(VehicleUpdateVoter.UPDATE, vehicle, request);
 
     return this.vehicleService.update(vehicle.id, dto);
   }

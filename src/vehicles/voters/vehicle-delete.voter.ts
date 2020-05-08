@@ -9,9 +9,7 @@ export class VehicleDeleteVoter extends AbstractVoter {
   public static readonly DELETE: string = 'vehicle-delete';
 
   protected async supports(attribute: string, userId: any): Promise<boolean> {
-    return (
-      attribute === VehicleDeleteVoter.DELETE && typeof userId === 'string'
-    );
+    return attribute === VehicleDeleteVoter.DELETE && typeof userId === 'string';
   }
 
   protected async voteOnAttribute(

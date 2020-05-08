@@ -21,9 +21,7 @@ export class DrivingLicenseVerificationTicketService {
     ]);
   }
 
-  public async createTicket(
-    drivingLicense: DrivingLicenseModel,
-  ): Promise<TicketModel> {
+  public async createTicket(drivingLicense: DrivingLicenseModel): Promise<TicketModel> {
     const ticket: TicketModel = await this.ticketModel.findOne({
       refDocId: drivingLicense.id,
       ticketType: TicketTypeEnum.LicenseVerification,
@@ -39,9 +37,7 @@ export class DrivingLicenseVerificationTicketService {
     });
   }
 
-  public async deleteTicket(
-    drivingLicense: DrivingLicenseModel,
-  ): Promise<void> {
+  public async deleteTicket(drivingLicense: DrivingLicenseModel): Promise<void> {
     await this.ticketModel.deleteOne({
       refDocId: drivingLicense._id,
       ticketType: TicketTypeEnum.LicenseVerification,

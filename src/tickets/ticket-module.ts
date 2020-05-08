@@ -15,9 +15,6 @@ import { Module } from '@nestjs/common';
       },
     ]),
   ],
-  providers: [
-    LicenseVerificationEventListener,
-    DrivingLicenseVerificationTicketService,
-  ],
+  providers: [LicenseVerificationEventListener, DrivingLicenseVerificationTicketService],
 })
 export class TicketModule {}

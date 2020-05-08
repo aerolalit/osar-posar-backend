@@ -24,8 +24,7 @@ export class JwtAuthService {
     }
 
     return !!(
-      rolesReflection &&
-      JwtAuthService.checkRoles(user, rolesReflection, aclReflection, vehicleId)
+      rolesReflection && JwtAuthService.checkRoles(user, rolesReflection, aclReflection, vehicleId)
     );
   }
 
@@ -40,9 +39,7 @@ export class JwtAuthService {
         return true;
       }
 
-      if (
-        user.accessAllowed(RolesEnum[roleReflection], vehicleId, aclReflection)
-      ) {
+      if (user.accessAllowed(RolesEnum[roleReflection], vehicleId, aclReflection)) {
         return true;
       }
     }
@@ -51,9 +48,6 @@ export class JwtAuthService {
   }
 
   private static isAnonymousAllowed(rolesReflection: string[]) {
-    return (
-      Array.isArray(rolesReflection) &&
-      rolesReflection.includes(RolesEnum.anonymous)
-    );
+    return Array.isArray(rolesReflection) && rolesReflection.includes(RolesEnum.anonymous);
   }
 }

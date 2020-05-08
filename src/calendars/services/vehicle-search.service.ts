@@ -21,10 +21,7 @@ export class VehicleSearchService {
   public async findAvailableVehicles(
     dto: VehicleSearchDto,
   ): Promise<VehicleSearchResultInterface[]> {
-    if (
-      dto.startTime.getTime() <
-      this.addHours(new Date(), INSTANT_SEARCH_HOURS).getTime()
-    ) {
+    if (dto.startTime.getTime() < this.addHours(new Date(), INSTANT_SEARCH_HOURS).getTime()) {
       return this.findInstantlyAvailableNearbyVehicles(dto);
     }
 
@@ -62,17 +59,12 @@ export class VehicleSearchService {
         distanceMap.set(_vehicle._id, _vehicle.distance),
     );
 
-    const results: VehicleSearchResultInterface[] = await this.calendarModel.aggregate(
-      [
-        {
-          $match: CalendarQuery.getVehicleCalendarsOverTimeSlot(
-            dto,
-            vehicleIds,
-          ),
-        },
-        ...CalendarQuery.filterBlockedOrBookedVehicles(),
-      ],
-    );
+    const results: VehicleSearchResultInterface[] = await this.calendarModel.aggregate([
+      {
+        $match: CalendarQuery.getVehicleCalendarsOverTimeSlot(dto, vehicleIds),
+      },
+      ...CalendarQuery.filterBlockedOrBookedVehicles(),
+    ]);
 
     for (const result of results) {
       result.distance = distanceMap.get(result.vehicle);

@@ -45,11 +45,7 @@ export class DrivingLicenseController extends AbstractController {
     @ParamModel(':userId', UserSchemaName) user: UserModel,
     @Req() request: FastifyRequest,
   ): Promise<DrivingLicenseInterface[]> {
-    await this.denyAccessUnlessGranted(
-      DrivingLicenseReadAllVoter.READALL,
-      user,
-      request,
-    );
+    await this.denyAccessUnlessGranted(DrivingLicenseReadAllVoter.READALL, user, request);
 
     return this.drivingLicenseService.findAllOfUser(user.id);
   }
@@ -61,11 +57,7 @@ export class DrivingLicenseController extends AbstractController {
     drivingLicense: DrivingLicenseModel,
     @Req() request: FastifyRequest,
   ): Promise<DrivingLicenseModel> {
-    await this.denyAccessUnlessGranted(
-      DrivingLicenseReadVoter.READ,
-      drivingLicense,
-      request,
-    );
+    await this.denyAccessUnlessGranted(DrivingLicenseReadVoter.READ, drivingLicense, request);
 
     return drivingLicense;
   }
@@ -76,11 +68,7 @@ export class DrivingLicenseController extends AbstractController {
     @Body() dto: CreateDrivingLicenseDto,
     @Req() request: FastifyRequest,
   ): Promise<DrivingLicenseModel> {
-    await this.denyAccessUnlessGranted(
-      DrivingLicenseCreateVoter.CREATE,
-      user,
-      request,
-    );
+    await this.denyAccessUnlessGranted(DrivingLicenseCreateVoter.CREATE, user, request);
 
     return this.drivingLicenseService.create(user.id, dto);
   }
@@ -91,11 +79,7 @@ export class DrivingLicenseController extends AbstractController {
     drivingLicense: DrivingLicenseModel,
     @Req() request: FastifyRequest,
   ): Promise<DrivingLicenseInterface> {
-    await this.denyAccessUnlessGranted(
-      DrivingLicenseUpdateVoter.UPDATE,
-      drivingLicense,
-      request,
-    );
+    await this.denyAccessUnlessGranted(DrivingLicenseUpdateVoter.UPDATE, drivingLicense, request);
 
     if (drivingLicense.isVerified) {
       throw new BadRequestException(
@@ -116,11 +100,7 @@ export class DrivingLicenseController extends AbstractController {
     drivingLicense: DrivingLicenseModel,
     @Req() request: FastifyRequest,
   ): Promise<DrivingLicenseInterface> {
-    await this.denyAccessUnlessGranted(
-      DrivingLicenseUpdateVoter.UPDATE,
-      drivingLicense,
-      request,
-    );
+    await this.denyAccessUnlessGranted(DrivingLicenseUpdateVoter.UPDATE, drivingLicense, request);
 
     if (drivingLicense.isVerified) {
       throw new BadRequestException(
@@ -142,11 +122,7 @@ export class DrivingLicenseController extends AbstractController {
     @Body() dto: UpdateDrivingLicenseDto,
     @Req() request: FastifyRequest,
   ): Promise<DrivingLicenseInterface> {
-    await this.denyAccessUnlessGranted(
-      DrivingLicenseUpdateVoter.UPDATE,
-      drivingLicense,
-      request,
-    );
+    await this.denyAccessUnlessGranted(DrivingLicenseUpdateVoter.UPDATE, drivingLicense, request);
 
     return this.drivingLicenseService.update(drivingLicense.id, dto);
   }
@@ -157,11 +133,7 @@ export class DrivingLicenseController extends AbstractController {
     drivingLicense: DrivingLicenseModel,
     @Req() request: FastifyRequest,
   ): Promise<DrivingLicenseInterface> {
-    await this.denyAccessUnlessGranted(
-      DrivingLicenseDeleteVoter.DELETE,
-      drivingLicense,
-      request,
-    );
+    await this.denyAccessUnlessGranted(DrivingLicenseDeleteVoter.DELETE, drivingLicense, request);
 
     return this.drivingLicenseService.delete(drivingLicense);
   }

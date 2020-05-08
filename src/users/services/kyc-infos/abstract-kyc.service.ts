@@ -6,9 +6,7 @@ import { Injectable } from '@nestjs/common';
 
 @Injectable()
 export abstract class AbstractKycService {
-  constructor(
-    @InjectModel(KycSchemaName) protected readonly kycModel: Model<KycModel>,
-  ) {}
+  constructor(@InjectModel(KycSchemaName) protected readonly kycModel: Model<KycModel>) {}
 
   public abstract async createInfo(userId: string, dto: any): Promise<any>;
   public abstract async updateInfo(userId: string, dto: any): Promise<any>;

@@ -13,10 +13,7 @@ export class DrivingLicenseUpdateVoter extends AbstractVoter {
     super();
   }
 
-  protected async supports(
-    attribute: string,
-    drivingLicense: any,
-  ): Promise<boolean> {
+  protected async supports(attribute: string, drivingLicense: any): Promise<boolean> {
     return (
       attribute === DrivingLicenseUpdateVoter.UPDATE &&
       DrivingLicenseUpdateVoter.isDrivingLicense(drivingLicense)
@@ -34,9 +31,7 @@ export class DrivingLicenseUpdateVoter extends AbstractVoter {
     }
   }
 
-  private static isDrivingLicense(
-    subject: any,
-  ): subject is DrivingLicenseInterface {
+  private static isDrivingLicense(subject: any): subject is DrivingLicenseInterface {
     return subject.user !== undefined;
   }
 }

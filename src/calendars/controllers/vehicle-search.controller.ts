@@ -28,9 +28,7 @@ export class VehicleSearchController extends AbstractController {
   ): Promise<VehicleSearchResultInterface[]> {
     dto.startTime = new Date(dto.startTime);
     if (!dto.endTime) {
-      const distDur: DistanceDurationInterface = await this.mapsService.getDistanceDuration(
-        dto,
-      );
+      const distDur: DistanceDurationInterface = await this.mapsService.getDistanceDuration(dto);
       dto.endTime = new Date(dto.startTime.getTime() + distDur.duration * 1000);
     }
 

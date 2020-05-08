@@ -1,11 +1,7 @@
 import { S3Service } from './s3-upload.service';
 import { AWSContainerNameEnum } from './../enums/';
 import { MediaSchemaName } from './../schemas/media.schema';
-import {
-  Injectable,
-  NotFoundException,
-  InternalServerErrorException,
-} from '@nestjs/common';
+import { Injectable, NotFoundException, InternalServerErrorException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { MediaModel } from '../models';
@@ -19,10 +15,7 @@ export class MediaService {
     private readonly s3Service: S3Service,
   ) {}
 
-  public async getKeys(
-    container: AWSContainerNameEnum,
-    containerId: string,
-  ): Promise<string[]> {
+  public async getKeys(container: AWSContainerNameEnum, containerId: string): Promise<string[]> {
     const media: MediaModel = await this.mediaModel.findOne({
       container,
       containerId,
@@ -56,10 +49,7 @@ export class MediaService {
       media.save();
     }
 
-    return this.s3Service.upload(
-      container + '/' + containerId + '/' + key,
-      fileBuffer,
-    );
+    return this.s3Service.upload(container + '/' + containerId + '/' + key, fileBuffer);
   }
 
   public async deleteMedia(
@@ -94,9 +84,7 @@ export class MediaService {
   ): Promise<any> {
     let data: GetObjectOutput;
     try {
-      data = await this.s3Service.download(
-        container + '/' + containerId + '/' + key,
-      );
+      data = await this.s3Service.download(container + '/' + containerId + '/' + key);
       response.set({
         'Content-disposition': 'attachment; filename=sme.png',
         'Content-length': data.ContentLength,

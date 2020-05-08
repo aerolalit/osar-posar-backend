@@ -28,14 +28,7 @@ export class AuthService {
       dto.mobileNoOrEmail,
     );
 
-    if (
-      !user ||
-      !PasswordEncoder.isPasswordValid(
-        dto.plainPassword,
-        user.salt,
-        user.password,
-      )
-    ) {
+    if (!user || !PasswordEncoder.isPasswordValid(dto.plainPassword, user.salt, user.password)) {
       throw new UnauthorizedException(INVALID_CREDENTIALS_MESSAGE);
     }
 
@@ -46,9 +39,7 @@ export class AuthService {
     refreshTokenPayload: RefreshTokenPayloadInterface,
     parsedRequest: RequestFingerPrintInterface,
   ): Promise<AccessTokenResultInterface> {
-    const user: UserModel = await this.userService.findOneById(
-      refreshTokenPayload.userId,
-    );
+    const user: UserModel = await this.userService.findOneById(refreshTokenPayload.userId);
     const tokenEntity: RefreshTokenModel = await this.tokenService.findOneById(
       refreshTokenPayload.tokenId,
     );
