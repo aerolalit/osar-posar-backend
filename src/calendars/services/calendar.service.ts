@@ -76,6 +76,39 @@ export class CalendarService {
     });
   }
 
+  public async unBookCalendar(booking: BookingModel): Promise<void> {
+    const vehicle: VehicleModel = await this.vehicleService.findById(booking.vehicle);
+    const calendars: CalendarModel[] = await this.calendarModel.aggregate([
+      {
+        $match: {
+          endTime: { $gte: booking.startTime },
+        },
+      },
+      {
+        $sort: { startTime: 1 },
+      },
+      {
+        $limit: 2,
+      },
+    ]);
+
+    await this.calendarModel.create({
+      endTime:
+        calendars[1].availability === AvailabilityTypeEnum.TravellingBack
+          ? calendars[1].endTime
+          : null,
+      startPoint: vehicle.parkingLoc,
+      startTime: calendars[0].startTime,
+      vehicle: booking.vehicle,
+      vehicleType: vehicle.vehicleType,
+    });
+
+    await this.calendarModel.findByIdAndDelete(calendars[0].id);
+    if (calendars[1].availability === AvailabilityTypeEnum.TravellingBack) {
+      await this.calendarModel.findByIdAndDelete(calendars[1].id);
+    }
+  }
+
   public async bookCalendar(bookingRequest: BookingModel): Promise<void> {
     const vehicle: VehicleModel = await this.vehicleService.findById(bookingRequest.vehicle);
 

@@ -74,6 +74,16 @@ export class BookingService {
     return bookingRequest;
   }
 
+  public async cancelBooking(booking: BookingModel): Promise<BookingModel> {
+    if (booking.status !== BookingStatusEnum.Booked) {
+      throw new NotAcceptableException("This booking hasn't been made yet");
+    }
+    booking.status = BookingStatusEnum.Cancelled;
+    booking.save();
+
+    return booking;
+  }
+
   public async inValidateBookingRequests(
     vehicleId: string,
     startTime: Date,

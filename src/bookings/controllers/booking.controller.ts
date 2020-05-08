@@ -92,4 +92,12 @@ export class BookingController extends AbstractController {
 
     return this.bookingService.book(booking);
   }
+
+  @Post('vehicle/:vehicleId/cancel/:bookingRequestId')
+  public async cancelBooking(
+    @ParamModel({ _id: 'bookingRequestId', vehicle: ':vehicleId' }, BookingSchemaName)
+    booking: BookingModel,
+  ): Promise<any> {
+    return this.bookingService.cancelBooking(booking);
+  }
 }
