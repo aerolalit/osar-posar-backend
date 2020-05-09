@@ -1,3 +1,4 @@
+import { PriceByDistanceUnitEnum } from './../enums';
 import { VehicleSearchDto } from './../../calendars/dtos';
 import { EventDispatcher } from './../../../lib';
 import { Injectable } from '@nestjs/common';
@@ -82,6 +83,40 @@ export class VehicleService {
     this.eventDispatcher.dispatch(VEHICLE_DELETED_EVENT, vehicle);
 
     return this.vehicleModel.findByIdAndDelete(vehicle.id);
+  }
+  /**
+   *
+   * @param vehicle
+   * @param distance  in meters
+   */
+  public async getFare(vehicle: VehicleModel, distance: number): Promise<number> {
+    const totDistInKm: number = distance / 1000;
+    let fare: number = 0;
+    const pricing: Array<[number, number, string]> = vehicle.pricing.distance;
+    for (let i: number = 0; i < pricing.length; i++) {
+      if (i !== 0 && totDistInKm > pricing[i - 1][0]) {
+        if (pricing[i - 1][2] === PriceByDistanceUnitEnum.Flat) {
+          fare += pricing[i - 1][1];
+        } else if (pricing[i - 1][2] === PriceByDistanceUnitEnum.PerKm) {
+          const dist: number = Math.min(
+            pricing[i][0] - pricing[i - 1][0],
+            totDistInKm - pricing[i - 1][0],
+          );
+          fare += dist * pricing[i - 1][1];
+        }
+      }
+    }
+    const plast: [number, number, string] = pricing[pricing.length - 1];
+    if (totDistInKm > plast[0]) {
+      if (plast[2] === PriceByDistanceUnitEnum.Flat) {
+        fare += plast[1];
+      } else if (plast[2] === PriceByDistanceUnitEnum.PerKm) {
+        const dist: number = totDistInKm - plast[0];
+        fare += dist * plast[1];
+      }
+    }
+
+    return fare;
   }
 
   public async searchRecentlyUpdatedNearbyVehicles(
