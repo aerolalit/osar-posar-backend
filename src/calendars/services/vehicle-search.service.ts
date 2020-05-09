@@ -27,7 +27,7 @@ export class VehicleSearchService {
     dto: VehicleSearchDto,
     travelDistance: number,
   ): Promise<VehicleSearchResultInterface[]> {
-    let results: any[];
+    let results: VehicleSearchResultInterface[];
     if (dto.startTime.getTime() < this.addHours(new Date(), INSTANT_SEARCH_HOURS).getTime()) {
       results = await this.findInstantlyAvailableNearbyVehicles(dto);
     } else {
@@ -49,7 +49,10 @@ export class VehicleSearchService {
     }
 
     for (let i: number = 0; i < results.length - 1; i++) {
-      results[i].fare = await this.vehicleService.getFare(results[i].vehicle, travelDistance);
+      results[i].estimatedFare = await this.vehicleService.getFare(
+        results[i].vehicle,
+        travelDistance,
+      );
     }
 
     return results;
