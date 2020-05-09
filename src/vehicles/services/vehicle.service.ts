@@ -89,10 +89,18 @@ export class VehicleService {
    * @param vehicle
    * @param distance  in meters
    */
-  public async getFare(vehicle: VehicleModel, distance: number): Promise<number> {
+  public async getFare(vehicleId: string, distance: number): Promise<number> {
     const totDistInKm: number = distance / 1000;
     let fare: number = 0;
-    const pricing: Array<[number, number, string]> = vehicle.pricing.distance;
+    let vehicle: VehicleModel;
+    let pricing: Array<[number, number, string]>;
+    try {
+      vehicle = await this.vehicleModel.findById(vehicleId);
+      pricing = vehicle.pricing.distance;
+    } catch (err) {
+      return fare;
+    }
+
     for (let i: number = 0; i < pricing.length; i++) {
       if (i !== 0 && totDistInKm > pricing[i - 1][0]) {
         if (pricing[i - 1][2] === PriceByDistanceUnitEnum.Flat) {
