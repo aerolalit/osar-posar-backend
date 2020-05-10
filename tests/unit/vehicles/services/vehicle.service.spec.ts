@@ -18,6 +18,9 @@ describe('Vehicle Service', () => {
   let eventDispatcher: EventDispatcher;
 
   before(() => {
+    vehicleModel = {
+      findById: (): any => {},
+    } as any;
     testService = new VehicleService(vehicleModel, eventDispatcher);
   });
 
@@ -33,28 +36,33 @@ describe('Vehicle Service', () => {
   describe('getFare()', async () => {
     it('should calculate fare for flat rate', async () => {
       const vehicle: VehicleModel = {
+        _id: '9ff87351-9b94-419a-857a-2417929bb6f7',
         pricing: {
           distance: [[0, 400, PriceByDistanceUnitEnum.Flat]],
         },
       } as VehicleModel;
+      sandbox.stub(vehicleModel, 'findById').resolves(vehicle);
 
-      const calculatedFare: number = await testService.getFare(vehicle, 5.5);
+      const calculatedFare: number = await testService.getFare(vehicle._id, 5.5);
       expect(calculatedFare).to.equal(400);
     });
 
     it('should calculate fare for per/km with single rate', async () => {
       const vehicle: VehicleModel = {
+        _id: '9ff87351-9b94-419a-857a-2417929bb6f7',
         pricing: {
           distance: [[0, 100, PriceByDistanceUnitEnum.PerKm]],
         },
       } as VehicleModel;
+      sandbox.stub(vehicleModel, 'findById').resolves(vehicle);
 
-      const calculatedFare: number = await testService.getFare(vehicle, 5500);
+      const calculatedFare: number = await testService.getFare(vehicle._id, 5500);
       expect(calculatedFare).to.equal(550);
     });
 
     it('should calculate fare for per/km with multiple rates', async () => {
       const vehicle: VehicleModel = {
+        _id: '9ff87351-9b94-419a-857a-2417929bb6f7',
         pricing: {
           distance: [
             [0, 100, PriceByDistanceUnitEnum.PerKm],
@@ -63,13 +71,15 @@ describe('Vehicle Service', () => {
           ],
         },
       } as VehicleModel;
+      sandbox.stub(vehicleModel, 'findById').resolves(vehicle);
 
-      const calculatedFare: number = await testService.getFare(vehicle, 11000);
+      const calculatedFare: number = await testService.getFare(vehicle._id, 11000);
       expect(calculatedFare).to.equal(3 * 100 + 7 * 80 + 1 * 50);
     });
 
     it('should calculate fare for per/km with mixed rates', async () => {
       const vehicle: VehicleModel = {
+        _id: '9ff87351-9b94-419a-857a-2417929bb6f7',
         pricing: {
           distance: [
             [0, 500, PriceByDistanceUnitEnum.Flat],
@@ -79,8 +89,9 @@ describe('Vehicle Service', () => {
           ],
         },
       } as VehicleModel;
+      sandbox.stub(vehicleModel, 'findById').resolves(vehicle);
 
-      const calculatedFare: number = await testService.getFare(vehicle, 11000);
+      const calculatedFare: number = await testService.getFare(vehicle._id, 11000);
       expect(calculatedFare).to.equal(500 + 7 * 80 + 1 * 50);
     });
   });
