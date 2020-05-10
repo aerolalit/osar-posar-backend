@@ -18,28 +18,44 @@ export class VehicleSearchService {
     private readonly vehicleService: VehicleService,
   ) {}
 
+  /**
+   *
+   * @param dto
+   * @param distace  in meters
+   */
   public async findAvailableVehicles(
     dto: VehicleSearchDto,
+    travelDistance: number,
   ): Promise<VehicleSearchResultInterface[]> {
+    let results: VehicleSearchResultInterface[];
     if (dto.startTime.getTime() < this.addHours(new Date(), INSTANT_SEARCH_HOURS).getTime()) {
-      return this.findInstantlyAvailableNearbyVehicles(dto);
+      results = await this.findInstantlyAvailableNearbyVehicles(dto);
+    } else {
+      results = await this.calendarModel.aggregate([
+        {
+          $geoNear: {
+            distanceField: 'distance',
+            key: 'startPoint',
+            near: dto.startPoint,
+            query: CalendarQuery.getVehicleCalendarsOverTimeSlot(dto),
+            spherical: true,
+          },
+        },
+        ...CalendarQuery.filterBlockedOrBookedVehicles(),
+        {
+          $sort: { distance: 1 },
+        },
+      ]);
     }
 
-    return this.calendarModel.aggregate([
-      {
-        $geoNear: {
-          distanceField: 'distance',
-          key: 'startPoint',
-          near: dto.startPoint,
-          query: CalendarQuery.getVehicleCalendarsOverTimeSlot(dto),
-          spherical: true,
-        },
-      },
-      ...CalendarQuery.filterBlockedOrBookedVehicles(),
-      {
-        $sort: { distance: 1 },
-      },
-    ]);
+    for (let i: number = 0; i < results.length - 1; i++) {
+      results[i].estimatedFare = await this.vehicleService.getFare(
+        results[i].vehicle,
+        travelDistance,
+      );
+    }
+
+    return results;
   }
 
   private async findInstantlyAvailableNearbyVehicles(

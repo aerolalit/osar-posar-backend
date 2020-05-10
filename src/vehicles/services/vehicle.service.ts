@@ -1,13 +1,19 @@
+import { PriceByDistanceUnitEnum } from './../enums';
 import { VehicleSearchDto } from './../../calendars/dtos';
 import { EventDispatcher } from './../../../lib';
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import * as $ from 'mongo-dot-notation';
-import { CreateVehicleDto, UpdateVehicleDto, RecentLocationDto } from './../dtos';
+import {
+  CreateVehicleDto,
+  UpdateVehicleDto,
+  RecentLocationDto,
+  VehiclePricingDto,
+} from './../dtos';
 import { VehicleModel } from './../models';
 import { VehicleSchemaName } from './../schemas';
-import { VehicleInterface, VehicelDistanceInterface } from '../interfaces';
+import { VehicleInterface, VehicelDistanceInterface, VehiclePricingInterface } from '../interfaces';
 import {
   VEHICLE_REGISTRATION_EVENT,
   VEHICLE_DELETED_EVENT,
@@ -44,6 +50,14 @@ export class VehicleService {
     return vehicle;
   }
 
+  public async updatePricing(
+    vehicle: VehicleModel,
+    dto: VehiclePricingDto,
+  ): Promise<VehiclePricingInterface> {
+    return (await this.vehicleModel.findByIdAndUpdate(vehicle._id, { pricing: dto }, { new: true }))
+      .pricing;
+  }
+
   public async update(vehicleId: string, dto: UpdateVehicleDto): Promise<VehicleModel> {
     return this.vehicleModel.findByIdAndUpdate(vehicleId, $.flatten(dto), {
       new: true,
@@ -69,6 +83,50 @@ export class VehicleService {
     this.eventDispatcher.dispatch(VEHICLE_DELETED_EVENT, vehicle);
 
     return this.vehicleModel.findByIdAndDelete(vehicle.id);
+  }
+  /**
+   *
+   * @param vehicle
+   * @param distance  in meters
+   *
+   * @returns number in cents
+   */
+  public async getFare(vehicleId: string, distance: number): Promise<number> {
+    const totDistInKm: number = distance / 1000;
+    let fare: number = 0;
+    let vehicle: VehicleModel;
+    let pricing: Array<[number, number, string]>;
+    try {
+      vehicle = await this.vehicleModel.findById(vehicleId);
+      pricing = vehicle.pricing.distance;
+    } catch (err) {
+      return fare;
+    }
+
+    for (let i: number = 0; i < pricing.length; i++) {
+      if (i !== 0 && totDistInKm > pricing[i - 1][0]) {
+        if (pricing[i - 1][2] === PriceByDistanceUnitEnum.Flat) {
+          fare += pricing[i - 1][1];
+        } else if (pricing[i - 1][2] === PriceByDistanceUnitEnum.PerKm) {
+          const dist: number = Math.min(
+            pricing[i][0] - pricing[i - 1][0],
+            totDistInKm - pricing[i - 1][0],
+          );
+          fare += dist * pricing[i - 1][1];
+        }
+      }
+    }
+    const plast: [number, number, string] = pricing[pricing.length - 1];
+    if (totDistInKm > plast[0]) {
+      if (plast[2] === PriceByDistanceUnitEnum.Flat) {
+        fare += plast[1];
+      } else if (plast[2] === PriceByDistanceUnitEnum.PerKm) {
+        const dist: number = totDistInKm - plast[0];
+        fare += dist * plast[1];
+      }
+    }
+
+    return fare;
   }
 
   public async searchRecentlyUpdatedNearbyVehicles(

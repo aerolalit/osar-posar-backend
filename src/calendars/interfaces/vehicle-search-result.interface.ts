@@ -3,4 +3,5 @@ export interface VehicleSearchResultInterface {
   driver?: string;
   owner: string;
   distance?: number;
+  estimatedFare: number;
 }

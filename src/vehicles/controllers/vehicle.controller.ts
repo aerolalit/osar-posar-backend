@@ -8,8 +8,13 @@ import { FastifyRequest } from 'fastify';
 import { AbstractController, ParamModel, Roles, RolesEnum } from './../../../lib';
 import { JwtAuthGuard } from './../../auth/guards';
 import { VehicleService } from './../services';
-import { CreateVehicleDto, UpdateVehicleDto, RecentLocationDto } from './../dtos';
-import { VehicleInterface } from '../interfaces';
+import {
+  CreateVehicleDto,
+  VehiclePricingDto,
+  UpdateVehicleDto,
+  RecentLocationDto,
+} from './../dtos';
+import { VehicleInterface, VehiclePricingInterface } from '../interfaces';
 import { VehicleCreateVoter, VehicleUpdateVoter } from '../voters';
 
 @ApiTags('vehicles')
@@ -46,6 +51,23 @@ export class VehicleController extends AbstractController {
     await this.denyAccessUnlessGranted(VehicleCreateVoter.CREATE, user, request);
 
     return this.vehicleService.create(user.id, dto);
+  }
+
+  @Patch(':vehicleId/pricing')
+  @Roles(RolesEnum.driver, RolesEnum.owner)
+  public async updatePrice(
+    @ParamModel(':vehicleId', VehicleSchemaName) vehicle: VehicleModel,
+    @Body() dto: VehiclePricingDto,
+  ): Promise<VehiclePricingInterface> {
+    return this.vehicleService.updatePricing(vehicle, dto);
+  }
+
+  @Get(':vehicleId/pricing')
+  @Roles(RolesEnum.driver, RolesEnum.owner)
+  public async getPrice(
+    @ParamModel(':vehicleId', VehicleSchemaName) vehicle: VehicleModel,
+  ): Promise<VehiclePricingInterface> {
+    return vehicle.pricing;
   }
 
   @Patch(':vehicleId')

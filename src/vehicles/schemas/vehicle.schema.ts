@@ -1,5 +1,5 @@
+import { VehilePricingSchema } from './vehicle-pricing.schema';
 import { GeoPointSchema } from './../../../common/schemas/geo-point.schema';
-import { GeoSchema } from '../../../common/schemas/geo-shema.schema';
 import { VehicleTypeEnum } from './../../../common/enums/vehicle-type.enum';
 import { Schema } from 'mongoose';
 import { v4 as uuid } from 'uuid';
@@ -21,6 +21,7 @@ export const VehicleSchema: Schema = new Schema(
     owner: { type: String, required: true, ref: UserSchemaName },
     parkingLoc: { type: GeoPointSchema },
     plateNumber: { type: String, required: true },
+    pricing: VehilePricingSchema,
     recentLoc: { type: GeoPointSchema },
     vehicleType: {
       enum: Object.values(VehicleTypeEnum),
@@ -32,3 +33,14 @@ export const VehicleSchema: Schema = new Schema(
     timestamps: true,
   },
 ).index({ parkingLoc: '2dsphere' });
+
+VehicleSchema.methods.toJSON = function(): any {
+  const obj: any = this.toObject();
+  if (obj.pricing) {
+    delete obj.pricing;
+  }
+  delete obj.createdAt;
+  delete obj.updatedAt;
+
+  return obj;
+};

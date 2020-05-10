@@ -1,7 +1,5 @@
-import { GeoPointInterface } from './../../../common/interfaces/geo-point.interface';
-import { GeoPointValidatorFunction } from './../../../common/validators/geo-point.validator';
+import { GeoPointInterface, GeoPointValidatorFunction, VehicleTypeEnum } from './../../../common';
 import { Transform, Type } from 'class-transformer';
-import { VehicleTypeEnum } from './../../../common/enums/vehicle-type.enum';
 import { IsDate, IsEnum, Allow, IsNotEmptyObject, IsOptional, MinDate } from 'class-validator';
 import {
   ApiModelProperty,

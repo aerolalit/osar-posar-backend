@@ -1,3 +1,4 @@
+import { MapsService, DistanceDurationInterface } from './../../maps';
 import { FastifyRequest } from 'fastify';
 import {
   Controller,
@@ -31,6 +32,7 @@ export class BookingController extends AbstractController {
   constructor(
     private readonly bookingService: BookingService,
     private readonly calendarService: CalendarService,
+    private readonly mapsService: MapsService,
   ) {
     super();
   }
@@ -56,6 +58,11 @@ export class BookingController extends AbstractController {
     @Body() dto: BookingRequestDto,
     @User() userToken: UserTokenInterface,
   ): Promise<any> {
+    const distDur: DistanceDurationInterface = await this.mapsService.getDistanceDuration(dto);
+    dto.journeyDistance = distDur.distance;
+    dto.journeyTime = distDur.duration;
+    dto.calcAndSetEndTime();
+
     if (await this.calendarService.isVehicleAvailable(vehicle, dto.startTime, dto.endTime)) {
       return this.bookingService.createRequest(dto, vehicle.id, userToken.id);
     } else {

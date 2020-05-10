@@ -1,3 +1,4 @@
+import { VehiclePricingInterface } from './vehicle-pricing.interface';
 import { UserInterface } from './../../users/interfaces';
 import {
   LengthUnitEnum,
@@ -16,6 +17,7 @@ export interface VehicleInterface {
   owner: string | UserInterface;
   parkingLoc: GeoPointInterface;
   plateNumber: string;
+  pricing: VehiclePricingInterface;
   recentLoc: GeoPointInterface;
   vehicleType: VehicleTypeEnum;
 }
