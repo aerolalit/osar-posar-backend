@@ -1,3 +1,4 @@
+import { TransactionModule } from './transactions';
 import { EventDispatcherModule, JwtAuthModule } from './../lib';
 
 import { AuthModule } from './auth/auth.module';
@@ -30,6 +31,7 @@ import { environment } from './environments/environment';
     UserModule,
     VehicleModule,
     EventDispatcherModule,
+    TransactionModule,
     TempTokenModule,
     TicketModule,
     MongooseModule.forRoot(environment.mongodb, {
