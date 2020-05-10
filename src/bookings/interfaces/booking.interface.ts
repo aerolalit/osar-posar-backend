@@ -1,15 +1,13 @@
 import { BookingStatusEnum } from './../../bookings/enums';
-import { VehicleInterface } from '../../vehicles/interfaces';
 import { GeoPointInterface } from '../../../common';
-import { UserInterface } from '../../users';
 
 export interface BookingInterface {
   customer: string;
   endPoint: GeoPointInterface;
   endTime: Date;
-  journeyTime: number; // in minutes
+  journeyTime: number; // in seconds
   loadTime: number;
-  price: number; // in cents
+  fare: number; // in cents
   startPoint: GeoPointInterface;
   startTime: Date;
   status: BookingStatusEnum;

@@ -1,5 +1,9 @@
-import { TimeWindowInterface } from './time-window.interface';
-import { VehicleTypeEnum, GeoCoordinateTypeEnum, GeoPointInterface } from '../../../common';
+import {
+  VehicleTypeEnum,
+  TimeWindowInterface,
+  GeoCoordinateTypeEnum,
+  GeoPointInterface,
+} from '../../../common';
 import { VehicleInterface } from '../../vehicles/interfaces';
 import { AvailabilityTypeEnum } from '../enums';
 

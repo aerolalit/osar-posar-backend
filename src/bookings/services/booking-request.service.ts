@@ -1,3 +1,4 @@
+import { VehicleService } from './../../vehicles';
 import { CalendarService } from './../../calendars';
 import { BookingStatusEnum } from '../enums';
 import { BookingRequestDto } from '../dtos';
@@ -13,6 +14,7 @@ export class BookingService {
     @InjectModel(BookingSchemaName)
     private readonly bookingModel: Model<BookingModel>,
     private readonly calendarService: CalendarService,
+    private readonly vehicleService: VehicleService,
   ) {}
 
   public async createRequest(
@@ -20,9 +22,12 @@ export class BookingService {
     vehicleId: string,
     customerId: string,
   ): Promise<BookingModel> {
+    const fare: number = await this.vehicleService.getFare(vehicleId, dto.journeyDistance);
+
     return this.bookingModel.create({
       ...dto,
       customer: customerId,
+      fare,
       status: BookingStatusEnum.Pending,
       vehicle: vehicleId,
     });

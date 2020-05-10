@@ -88,6 +88,8 @@ export class VehicleService {
    *
    * @param vehicle
    * @param distance  in meters
+   *
+   * @returns number in cents
    */
   public async getFare(vehicleId: string, distance: number): Promise<number> {
     const totDistInKm: number = distance / 1000;

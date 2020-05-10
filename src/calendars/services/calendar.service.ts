@@ -158,7 +158,8 @@ export class CalendarService {
       startTime: br.startTime, // is 'departure_time' only required for detecting traffic condition
     });
     const travelBackEndPoint: GeoPointInterface =
-      cl.availability === AvailabilityTypeEnum.TravellingBack ? cl.endPoint : cl.startPoint; // if the vehicle is travelling back it should return to cl.endpoint after service
+      cl.availability === AvailabilityTypeEnum.TravellingBack ? cl.endPoint : cl.startPoint;
+    // if the vehicle is travelling back it should return to cl.endpoint after service
 
     const travelBackTime: number = await this.mapsService.getDuration({
       endPoint: travelBackEndPoint,

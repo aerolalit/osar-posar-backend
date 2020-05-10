@@ -13,9 +13,9 @@ export const BookingSchema: Schema = new Schema(
     customer: { type: String, required: true, ref: UserSchemaName },
     endPoint: { type: GeoPointSchema, required: true },
     endTime: { type: Date },
+    fare: { type: Number, required: true }, // in cents
     journeyTime: { type: Number, required: true },
     loadTime: { type: Number, required: true },
-    price: { type: Number },
     startPoint: { type: GeoPointSchema, required: true },
     startTime: { type: Date, required: true },
     status: {

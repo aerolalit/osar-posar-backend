@@ -1,4 +1,5 @@
-import { GeoPointInterface, GeoPointValidatorFunction } from '../../../common';
+import { InternalServerErrorException } from '@nestjs/common';
+import { GeoPointInterface, GeoPointValidatorFunction, JourneyInterface } from '../../../common';
 import {
   ApiModelProperty,
   ApiModelPropertyOptional,
@@ -14,17 +15,13 @@ import {
 } from 'class-validator';
 import { Type, Transform } from 'class-transformer';
 
-export class BookingRequestDto {
-  @ApiModelProperty()
+export class BookingRequestDto implements JourneyInterface {
+  @ApiModelProperty({ description: 'The time at which vehicle should arrive' })
   @IsDate()
   @Type(() => Date)
   @MinDate(new Date())
   public startTime: Date;
 
-  @ApiModelProperty()
-  @IsOptional()
-  @IsDate()
-  @Type(() => Date)
   public endTime: Date;
 
   @ApiModelProperty()
@@ -33,20 +30,21 @@ export class BookingRequestDto {
   @Transform(GeoPointValidatorFunction)
   public startPoint: GeoPointInterface;
 
-  @ApiModelProperty()
+  @ApiModelProperty({ description: 'Load time in Seconds. Default value 30 mins.' })
+  @IsOptional()
   @IsNumber()
   @IsInt()
-  public loadTime: number;
+  public loadTime: number = 30 * 60;
 
-  @ApiModelProperty()
+  @ApiModelProperty({ description: 'Unload time in Seconds. Default value is 30mins.' })
+  @IsOptional()
   @IsNumber()
   @IsInt()
-  public unloadTime: number;
+  public unloadTime: number = 30 * 60;
 
-  @ApiModelProperty()
-  @IsNumber()
-  @IsInt()
   public journeyTime: number;
+
+  public journeyDistance: number;
 
   @ApiModelPropertyOptional()
   @Allow()
@@ -54,4 +52,13 @@ export class BookingRequestDto {
   @IsNotEmptyObject()
   @Transform(GeoPointValidatorFunction)
   public endPoint: GeoPointInterface;
+
+  public calcAndSetEndTime(): void {
+    if (!this.startTime || !this.unloadTime || !this.loadTime || !this.journeyTime) {
+      throw new InternalServerErrorException('Something Went wrong. Error code 1001');
+    }
+    this.endTime = new Date(
+      this.startTime.getMilliseconds() + (this.loadTime + this.journeyTime + this.unloadTime) * 60,
+    );
+  }
 }
