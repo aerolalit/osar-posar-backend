@@ -4,7 +4,9 @@ export enum BookingStatusEnum {
   Declined = 'DECLINED',
   Booked = 'BOOKED',
   Cancelled = 'CANCELLED',
+  LeftForPickUp = 'LEFT_FOR_PICK_UP',
+  PickedUp = 'PICKED_UP',
   Completed = 'COMPLETED',
-  InService = 'IN_SERVICE',
   NotPossible = 'NOT_POSSIBLE',
+  Expried = 'Expired',
 }

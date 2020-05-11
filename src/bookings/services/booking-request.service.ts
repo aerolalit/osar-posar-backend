@@ -1,3 +1,5 @@
+import { VehicleModel } from './../../vehicles/models';
+import { TransactionService } from './../../transactions/services';
 import { VehicleService } from './../../vehicles';
 import { CalendarService } from './../../calendars';
 import { BookingStatusEnum } from '../enums';
@@ -15,6 +17,7 @@ export class BookingService {
     private readonly bookingModel: Model<BookingModel>,
     private readonly calendarService: CalendarService,
     private readonly vehicleService: VehicleService,
+    private readonly transactionService: TransactionService,
   ) {}
 
   public async createRequest(
@@ -65,10 +68,21 @@ export class BookingService {
     if (bookingRequest.status !== BookingStatusEnum.Accepted) {
       throw new NotAcceptableException('This booking request is not valid anymore');
     }
+    if (bookingRequest.startTime.getTime() < new Date().getTime() + 1) {
+      await this.bookingModel.findByIdAndUpdate(bookingRequest._id, {
+        status: BookingStatusEnum.Expried,
+      });
+      throw new NotAcceptableException('Booking Request is already expired');
+    }
 
     await this.calendarService.bookCalendar(bookingRequest);
-    bookingRequest.status = BookingStatusEnum.Booked;
-    bookingRequest.save();
+    await this.bookingModel.findByIdAndUpdate(bookingRequest._id, {
+      status: BookingStatusEnum.Booked,
+    });
+
+    const vehicle: VehicleModel = await this.vehicleService.findById(bookingRequest.vehicle);
+
+    await this.transactionService.createTransactionsOnVehicleBook(bookingRequest, vehicle.owner);
 
     await this.inValidateBookingRequests(
       bookingRequest.vehicle,
@@ -86,9 +100,64 @@ export class BookingService {
     ) {
       throw new NotAcceptableException("This booking can't be cancelled");
     }
-    booking.status = BookingStatusEnum.Cancelled;
-    booking.save();
+
+    booking = await this.bookingModel.findByIdAndUpdate(
+      booking._id,
+      { status: BookingStatusEnum.Cancelled },
+      { new: true },
+    );
     await this.calendarService.unBookCalendar(booking);
+
+    return booking;
+  }
+
+  public async leaveToPickUp(booking: BookingModel): Promise<BookingModel> {
+    if (booking.status !== BookingStatusEnum.Booked) {
+      throw new NotAcceptableException('The vehicle is either not yet booked or already completed');
+    }
+    // TO Do send notification to customer that the driver has begin driving
+
+    booking = await this.bookingModel.findByIdAndUpdate(
+      booking._id,
+      {
+        status: BookingStatusEnum.LeftForPickUp,
+      },
+      { new: true },
+    );
+
+    return booking;
+  }
+
+  public async pickUp(booking: BookingModel): Promise<BookingModel> {
+    if (![BookingStatusEnum.LeftForPickUp, BookingStatusEnum.Booked].includes(booking.status)) {
+      throw new NotAcceptableException('The vehicle is either not yet booked or already completed');
+    }
+
+    booking = await this.bookingModel.findByIdAndUpdate(
+      booking._id,
+      {
+        status: BookingStatusEnum.PickedUp,
+      },
+      { new: true },
+    );
+
+    return booking;
+  }
+
+  public async completeBooking(booking: BookingModel): Promise<BookingModel> {
+    if (booking.status !== BookingStatusEnum.PickedUp) {
+      throw new NotAcceptableException('The customer is not picked up yet');
+    }
+    // TODO send notification to customer
+
+    booking = await this.bookingModel.findByIdAndUpdate(
+      booking._id,
+      {
+        status: BookingStatusEnum.Completed,
+      },
+      { new: true },
+    );
+    await this.transactionService.executeTransactionOnBookingCompletion(booking);
 
     return booking;
   }

@@ -25,8 +25,6 @@ export class VehicleEventListener {
   @EventListener(VEHICLE_DRIVER_UPDATED)
   public async onVehicleDriverUpdatedEvent(vehicle: VehicleModel): Promise<void> {
     await this.userService.removeDriverPermissionVehicle(vehicle.id);
-    const driverId: string =
-      typeof vehicle.driver === 'string' ? vehicle.driver : vehicle.driver.id;
-    await this.userService.assignDriverPermission(vehicle.id, driverId);
+    await this.userService.assignDriverPermission(vehicle.id, vehicle.driver);
   }
 }

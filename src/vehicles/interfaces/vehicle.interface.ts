@@ -10,11 +10,11 @@ import {
 export interface VehicleInterface {
   brand?: string;
   capacity?: VehicleCapacityInterface;
-  driver: string | UserInterface;
+  driver: string;
   maxWeight?: VehicleMaxWeightInterface;
   modelNo?: string;
   name: string;
-  owner: string | UserInterface;
+  owner: string;
   parkingLoc: GeoPointInterface;
   plateNumber: string;
   pricing: VehiclePricingInterface;
