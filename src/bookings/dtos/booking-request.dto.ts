@@ -58,7 +58,7 @@ export class BookingRequestDto implements JourneyInterface {
       throw new InternalServerErrorException('Something Went wrong. Error code 1001');
     }
     this.endTime = new Date(
-      this.startTime.getMilliseconds() + (this.loadTime + this.journeyTime + this.unloadTime) * 60,
+      this.startTime.getTime() + (this.loadTime + this.journeyTime + this.unloadTime) * 1000,
     );
   }
 }
