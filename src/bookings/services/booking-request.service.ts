@@ -1,3 +1,5 @@
+import { VehicleModel } from './../../vehicles/models';
+import { TransactionService } from './../../transactions/services';
 import { VehicleService } from './../../vehicles';
 import { CalendarService } from './../../calendars';
 import { BookingStatusEnum } from '../enums';
@@ -15,6 +17,7 @@ export class BookingService {
     private readonly bookingModel: Model<BookingModel>,
     private readonly calendarService: CalendarService,
     private readonly vehicleService: VehicleService,
+    private readonly transactionService: TransactionService,
   ) {}
 
   public async createRequest(
@@ -69,6 +72,10 @@ export class BookingService {
     await this.calendarService.bookCalendar(bookingRequest);
     bookingRequest.status = BookingStatusEnum.Booked;
     bookingRequest.save();
+
+    const vehicle: VehicleModel = await this.vehicleService.findById(bookingRequest.vehicle);
+
+    await this.transactionService.createTransactionsOnVehicleBook(bookingRequest, vehicle.owner);
 
     await this.inValidateBookingRequests(
       bookingRequest.vehicle,

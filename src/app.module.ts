@@ -1,4 +1,4 @@
-import { TransactionModule } from './transactions';
+import { TransactionModule } from './transactions/transaction.module';
 import { EventDispatcherModule, JwtAuthModule } from './../lib';
 
 import { AuthModule } from './auth/auth.module';

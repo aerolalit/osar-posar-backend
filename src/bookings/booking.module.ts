@@ -1,18 +1,19 @@
-import { VehicleModule } from './../vehicles/vehicle.module';
-import { MapsModule } from './../maps/maps.module';
+import { TransactionModule } from './../transactions/transaction.module';
+import { VehicleModule } from './../vehicles';
+import { MapsModule } from './../maps';
 import { BookingSchema, BookingSchemaName } from './schemas';
 import { BookingService, InboxService } from './services';
 import { BookingBookVoter, BookingCancelVoter } from './voters';
-import { BookingController } from './controllers';
+import { BookingController, InboxController } from './controllers';
 import { CalendarModule } from '../calendars';
-import { InboxController } from './controllers/inbox.controller';
-import { Module } from '@nestjs/common';
+import { Module, forwardRef } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 
 @Module({
   controllers: [BookingController, InboxController],
   imports: [
     CalendarModule,
+    TransactionModule,
     MapsModule,
     VehicleModule,
     MongooseModule.forFeature([{ schema: BookingSchema, name: BookingSchemaName }]),

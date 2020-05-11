@@ -1,4 +1,4 @@
 export enum TransactionStatusEnum {
   Booked = 'BOOKED',
-  Completed = 'COMPLETED',
+  Executed = 'EXECUTED',
 }

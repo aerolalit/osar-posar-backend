@@ -2,12 +2,10 @@ import { TransactionStatusEnum, TransactionPartyEnum, PaymentMethodEnum } from '
 
 export interface TransactionInterface {
   booking: string;
-  grossAmount: number;
-  netAmount: number;
+  fare: number;
   party: TransactionPartyEnum;
   paymentMethod: PaymentMethodEnum;
   serviceCharge: number;
   status: TransactionStatusEnum;
   user: string;
-  voucherAmount: number;
 }
