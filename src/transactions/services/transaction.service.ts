@@ -13,6 +13,14 @@ export class TransactionService {
     @InjectModel(TransactionSchemaName) private readonly transactionModel: Model<TransactionModel>,
   ) {}
 
+  public async getCustomerTransactions(customerId: string): Promise<TransactionModel[]> {
+    return this.transactionModel.find({ user: customerId, party: TransactionPartyEnum.Customer });
+  }
+
+  public async getOwnerTransactions(ownerId: string): Promise<TransactionModel[]> {
+    return this.transactionModel.find({ user: ownerId, party: TransactionPartyEnum.Owner });
+  }
+
   public async createTransactionsOnVehicleBook(
     booking: BookingModel,
     ownerId: string,
