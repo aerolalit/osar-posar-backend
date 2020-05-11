@@ -113,7 +113,7 @@ export class BookingService {
 
   public async leaveToPickUp(booking: BookingModel): Promise<BookingModel> {
     if (booking.status !== BookingStatusEnum.Booked) {
-      throw new NotAcceptableException('The booking is not yet completed');
+      throw new NotAcceptableException('The vehicle is either not yet booked or already completed');
     }
     // TO Do send notification to customer that the driver has begin driving
 
@@ -130,7 +130,7 @@ export class BookingService {
 
   public async pickUp(booking: BookingModel): Promise<BookingModel> {
     if (![BookingStatusEnum.LeftForPickUp, BookingStatusEnum.Booked].includes(booking.status)) {
-      throw new NotAcceptableException('The vehicle is not booked');
+      throw new NotAcceptableException('The vehicle is either not yet booked or already completed');
     }
 
     booking = await this.bookingModel.findByIdAndUpdate(
