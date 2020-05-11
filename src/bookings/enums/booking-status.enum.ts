@@ -7,4 +7,5 @@ export enum BookingStatusEnum {
   Completed = 'COMPLETED',
   InService = 'IN_SERVICE',
   NotPossible = 'NOT_POSSIBLE',
+  Expried = 'Expired',
 }

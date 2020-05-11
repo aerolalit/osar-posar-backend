@@ -68,6 +68,11 @@ export class BookingService {
     if (bookingRequest.status !== BookingStatusEnum.Accepted) {
       throw new NotAcceptableException('This booking request is not valid anymore');
     }
+    if (bookingRequest.startTime.getTime() < new Date().getTime() + 1) {
+      bookingRequest.status = BookingStatusEnum.Expried;
+      bookingRequest.save();
+      throw new NotAcceptableException('Booking Request is already expired');
+    }
 
     await this.calendarService.bookCalendar(bookingRequest);
     bookingRequest.status = BookingStatusEnum.Booked;
