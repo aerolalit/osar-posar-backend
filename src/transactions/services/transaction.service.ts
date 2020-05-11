@@ -21,6 +21,20 @@ export class TransactionService {
     await this.bookCustomerTransaction(booking, booking.customer);
   }
 
+  public async executeTransactionOnBookingCompletion(booking: BookingModel): Promise<void> {
+    const transactions: TransactionModel[] = await this.transactionModel.find({
+      booking: booking._id,
+    });
+
+    transactions.forEach(
+      async (_transaction: TransactionModel): Promise<void> => {
+        await this.transactionModel.findByIdAndUpdate(_transaction._id, {
+          status: TransactionStatusEnum.Executed,
+        });
+      },
+    );
+  }
+
   private async bookOwnerTransaction(booking: BookingModel, ownerId: string): Promise<void> {
     await this.transactionModel.create({
       booking: booking._id,

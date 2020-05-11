@@ -8,6 +8,7 @@ import {
   UseGuards,
   Get,
   Req,
+  Patch,
 } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { RolesEnum, ParamModel, Roles, AbstractController } from '../../../lib';
@@ -71,7 +72,7 @@ export class BookingController extends AbstractController {
   }
 
   @Roles(RolesEnum.driver, RolesEnum.owner)
-  @Post('vehicle/:vehicleId/decline-request/:bookingRequestId')
+  @Patch('vehicle/:vehicleId/decline-request/:bookingRequestId')
   public async declineRequest(
     @ParamModel({ _id: 'bookingRequestId', vehicle: ':vehicleId' }, BookingSchemaName)
     booking: BookingModel,
@@ -79,7 +80,7 @@ export class BookingController extends AbstractController {
     return this.bookingService.declineRequest(booking);
   }
 
-  @Post('vehicle/:vehicleId/accept-request/:bookingRequestId')
+  @Patch('vehicle/:vehicleId/accept-request/:bookingRequestId')
   @Roles(RolesEnum.driver, RolesEnum.owner)
   public async acceptRequest(
     @ParamModel({ _id: 'bookingRequestId', vehicle: ':vehicleId' }, BookingSchemaName)
@@ -88,7 +89,7 @@ export class BookingController extends AbstractController {
     return this.bookingService.acceptRequest(booking);
   }
 
-  @Post('vehicle/:vehicleId/book/:bookingRequestId')
+  @Patch('vehicle/:vehicleId/book/:bookingRequestId')
   @Roles(RolesEnum.user)
   public async book(
     @ParamModel({ _id: 'bookingRequestId', vehicle: ':vehicleId' }, BookingSchemaName)
@@ -100,15 +101,42 @@ export class BookingController extends AbstractController {
     return this.bookingService.book(booking);
   }
 
-  @Post('vehicle/:vehicleId/cancel/:bookingRequestId')
+  @Patch('vehicle/:vehicleId/cancel/:bookingRequestId')
   @Roles(RolesEnum.user)
   public async cancelBooking(
     @ParamModel({ _id: 'bookingRequestId', vehicle: ':vehicleId' }, BookingSchemaName)
     booking: BookingModel,
     @Req() request: FastifyRequest,
-  ): Promise<any> {
+  ): Promise<BookingModel> {
     await this.denyAccessUnlessGranted(BookingCancelVoter.CANCEL, booking, request);
 
     return this.bookingService.cancelBooking(booking);
+  }
+
+  @Patch('vehicle/:vehicleId/begin/:bookingRequestId')
+  @Roles(RolesEnum.driver)
+  public async beginDriving(
+    @ParamModel({ _id: 'bookingRequestId', vehicle: ':vehicleId' }, BookingSchemaName)
+    booking: BookingModel,
+  ): Promise<BookingModel> {
+    return this.bookingService.leaveToPickUp(booking);
+  }
+
+  @Patch('vehicle/:vehicleId/pick-up/:bookingRequestId')
+  @Roles(RolesEnum.driver)
+  public async pickUp(
+    @ParamModel({ _id: 'bookingRequestId', vehicle: ':vehicleId' }, BookingSchemaName)
+    booking: BookingModel,
+  ): Promise<BookingModel> {
+    return this.bookingService.pickUp(booking);
+  }
+
+  @Patch('vehicle/:vehicleId/complete/:bookingRequestId')
+  @Roles(RolesEnum.driver)
+  public async completeBooking(
+    @ParamModel({ _id: 'bookingRequestId', vehicle: ':vehicleId' }, BookingSchemaName)
+    booking: BookingModel,
+  ): Promise<BookingModel> {
+    return this.bookingService.completeBooking(booking);
   }
 }
