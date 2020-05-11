@@ -37,7 +37,7 @@ export class TransactionService {
     await this.transactionModel.create({
       booking: booking._id,
       fare: booking.fare,
-      party: TransactionPartyEnum.Owner,
+      party: TransactionPartyEnum.Customer,
       paymentMethod: PaymentMethodEnum.Cash,
       serviceCharge: 0,
       status: TransactionStatusEnum.Booked,

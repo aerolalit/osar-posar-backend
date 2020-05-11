@@ -6,7 +6,7 @@ import { BookingService, InboxService } from './services';
 import { BookingBookVoter, BookingCancelVoter } from './voters';
 import { BookingController, InboxController } from './controllers';
 import { CalendarModule } from '../calendars';
-import { Module, forwardRef } from '@nestjs/common';
+import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 
 @Module({
