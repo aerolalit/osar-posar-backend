@@ -60,6 +60,20 @@ export class AccessTokenPayload implements UserTokenInterface {
     return vehicleIds;
   }
 
+  public isDriverOf(vehicleId: string): boolean {
+    for (const _role of this.roles) {
+      if (_role.type === RolesEnum.driver) {
+        for (const _permission of _role.permissions) {
+          if (_permission.vehicleId === vehicleId) {
+            return true;
+          }
+        }
+      }
+    }
+
+    return false;
+  }
+
   public accessAllowed(
     roleName: RolesEnum,
     vehicleId: string,

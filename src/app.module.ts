@@ -1,3 +1,4 @@
+import { RatingModule } from './ratings/rating.module';
 import { TransactionModule } from './transactions/transaction.module';
 import { EventDispatcherModule, JwtAuthModule } from './../lib';
 
@@ -31,6 +32,7 @@ import { environment } from './environments/environment';
     UserModule,
     VehicleModule,
     EventDispatcherModule,
+    RatingModule,
     TransactionModule,
     TempTokenModule,
     TicketModule,
