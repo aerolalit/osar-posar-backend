@@ -1,3 +1,5 @@
+import { UsersRatingCreateVoter, DriversRatingCreateVoter } from './../voters';
+import { FastifyRequest } from 'fastify';
 import { RatingToDriverDto, RatingToUserDto } from './../dtos';
 import { BookingSchemaName } from './../../bookings/schemas';
 import { BookingModel } from './../../bookings/models';
@@ -7,7 +9,7 @@ import { UserModel } from './../../users/models';
 import { UserSchemaName } from './../../users/schemas';
 import { RatingService } from './../services';
 import { AbstractController, ParamModel } from './../../../lib';
-import { Controller, Get, Post, Body } from '@nestjs/common';
+import { Controller, Get, Post, Body, Req } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { RatingModel } from '../models';
 
@@ -40,18 +42,24 @@ export class RatingController extends AbstractController {
   }
 
   @Post('booking/:bookingId/to-driver')
-  public createDriverRating(
+  public async createDriverRating(
     @ParamModel(':bookingId', BookingSchemaName) booking: BookingModel,
     @Body() dto: RatingToDriverDto,
+    @Req() request: FastifyRequest,
   ): Promise<RatingModel> {
+    await this.denyAccessUnlessGranted(DriversRatingCreateVoter.CREATE, booking, request);
+
     return this.ratingService.createDriversRating(booking, dto);
   }
 
   @Post('booking/:bookingId/to-customer')
-  public createCustomerRating(
+  public async createCustomerRating(
     @ParamModel(':bookingId', BookingSchemaName) booking: BookingModel,
     @Body() dto: RatingToUserDto,
+    @Req() request: FastifyRequest,
   ): Promise<RatingModel> {
+    await this.denyAccessUnlessGranted(UsersRatingCreateVoter.CREATE, booking, request);
+
     return this.ratingService.createUserRating(booking, dto);
   }
 }

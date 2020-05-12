@@ -1,3 +1,4 @@
+import { UsersRatingCreateVoter, DriversRatingCreateVoter } from './voters';
 import { RatingController } from './controllers';
 import { VehicleModule } from './../vehicles/vehicle.module';
 import { RatingService } from './services';
@@ -16,6 +17,6 @@ import { Module } from '@nestjs/common';
     ]),
     VehicleModule,
   ],
-  providers: [RatingService],
+  providers: [RatingService, DriversRatingCreateVoter, UsersRatingCreateVoter],
 })
 export class RatingModule {}
