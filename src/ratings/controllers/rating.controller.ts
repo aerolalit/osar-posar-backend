@@ -9,9 +9,10 @@ import { UserModel } from './../../users/models';
 import { UserSchemaName } from './../../users/schemas';
 import { RatingService } from './../services';
 import { AbstractController, ParamModel } from './../../../lib';
-import { Controller, Get, Post, Body, Req } from '@nestjs/common';
+import { Controller, Get, Post, Body, Req, NotAcceptableException } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { RatingModel } from '../models';
+import { BookingStatusEnum } from '../../bookings';
 
 @Controller('rating')
 @ApiTags('Ratings')
@@ -49,6 +50,10 @@ export class RatingController extends AbstractController {
   ): Promise<RatingModel> {
     await this.denyAccessUnlessGranted(DriversRatingCreateVoter.CREATE, booking, request);
 
+    if (booking.status !== BookingStatusEnum.Completed) {
+      throw new NotAcceptableException('Booking is not completed');
+    }
+
     return this.ratingService.createDriversRating(booking, dto);
   }
 
@@ -59,6 +64,10 @@ export class RatingController extends AbstractController {
     @Req() request: FastifyRequest,
   ): Promise<RatingModel> {
     await this.denyAccessUnlessGranted(UsersRatingCreateVoter.CREATE, booking, request);
+
+    if (booking.status !== BookingStatusEnum.Completed) {
+      throw new NotAcceptableException('Booking is not completed');
+    }
 
     return this.ratingService.createUserRating(booking, dto);
   }
