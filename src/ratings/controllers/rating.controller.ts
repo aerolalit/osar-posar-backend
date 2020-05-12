@@ -1,3 +1,4 @@
+import { JwtAuthGuard } from './../../auth/guards';
 import { UsersRatingCreateVoter, DriversRatingCreateVoter } from './../voters';
 import { FastifyRequest } from 'fastify';
 import { RatingToDriverDto, RatingToUserDto } from './../dtos';
@@ -8,20 +9,30 @@ import { VehicleSchemaName } from './../../vehicles/schemas';
 import { UserModel } from './../../users/models';
 import { UserSchemaName } from './../../users/schemas';
 import { RatingService } from './../services';
-import { AbstractController, ParamModel } from './../../../lib';
-import { Controller, Get, Post, Body, Req, NotAcceptableException } from '@nestjs/common';
+import { AbstractController, ParamModel, Roles, RolesEnum } from './../../../lib';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Req,
+  NotAcceptableException,
+  UseGuards,
+} from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { RatingModel } from '../models';
 import { BookingStatusEnum } from '../../bookings';
 
 @Controller('rating')
 @ApiTags('Ratings')
+@UseGuards(JwtAuthGuard)
 export class RatingController extends AbstractController {
   constructor(private readonly ratingService: RatingService) {
     super();
   }
 
   @Get('user/:userId')
+  @Roles(RolesEnum.user)
   public async getUserRating(
     @ParamModel(':userId', UserSchemaName) user: UserModel,
   ): Promise<RatingModel[]> {
@@ -29,6 +40,7 @@ export class RatingController extends AbstractController {
   }
 
   @Get('driver/:driverId')
+  @Roles(RolesEnum.user)
   public async getDriver(
     @ParamModel(':driverId', UserSchemaName) driver: UserModel,
   ): Promise<RatingModel[]> {
@@ -36,6 +48,7 @@ export class RatingController extends AbstractController {
   }
 
   @Get('vehicle/:vehicleId')
+  @Roles(RolesEnum.user)
   public async getVehicleRating(
     @ParamModel(':vehicleId', VehicleSchemaName) vehicle: VehicleModel,
   ): Promise<RatingModel[]> {
@@ -43,6 +56,7 @@ export class RatingController extends AbstractController {
   }
 
   @Post('booking/:bookingId/to-driver')
+  @Roles(RolesEnum.user)
   public async createDriverRating(
     @ParamModel(':bookingId', BookingSchemaName) booking: BookingModel,
     @Body() dto: RatingToDriverDto,
@@ -58,6 +72,7 @@ export class RatingController extends AbstractController {
   }
 
   @Post('booking/:bookingId/to-customer')
+  @Roles(RolesEnum.user)
   public async createCustomerRating(
     @ParamModel(':bookingId', BookingSchemaName) booking: BookingModel,
     @Body() dto: RatingToUserDto,
