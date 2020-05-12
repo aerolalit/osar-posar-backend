@@ -3,11 +3,12 @@ import { VehicleModel } from './../../vehicles/models';
 import { VehicleService } from './../../vehicles/services';
 import { BookingModel } from './../../bookings/models';
 import { RatingSchemaName } from './../schemas';
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotAcceptableException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { RatingModel } from '../models';
 import { RatingReceiverRoleEnum } from '../enums';
+import { BookingStatusEnum } from '../../bookings';
 
 @Injectable()
 export class RatingService {
@@ -44,12 +45,15 @@ export class RatingService {
     booking: BookingModel,
     dto: RatingToDriverDto,
   ): Promise<RatingModel> {
+    await this.denyIfBookingNotRatable(booking, RatingReceiverRoleEnum.Driver);
+
     const vehicle: VehicleModel = await this.vehicleService.findById(booking.vehicle);
 
-    const visibility: boolean = !!(await this.ratingModel.find({
+    const visibility: boolean = !!(await this.ratingModel.findOne({
       booking: booking._id,
       receiverRole: RatingReceiverRoleEnum.User,
     }));
+    console.log(visibility);
 
     if (visibility) {
       await this.ratingModel.findOneAndUpdate(
@@ -71,6 +75,7 @@ export class RatingService {
       receiver: vehicle.driver,
       receiverRole: RatingReceiverRoleEnum.Driver,
       review: dto.review,
+      reviewer: booking.customer,
       stars: dto.stars,
       vehicle: booking.vehicle,
       visible: visibility,
@@ -78,9 +83,11 @@ export class RatingService {
   }
 
   public async createUserRating(booking: BookingModel, dto: RatingToUserDto): Promise<RatingModel> {
+    await this.denyIfBookingNotRatable(booking, RatingReceiverRoleEnum.User);
+
     const vehicle: VehicleModel = await this.vehicleService.findById(booking.vehicle);
 
-    const visibility: boolean = !!(await this.ratingModel.find({
+    const visibility: boolean = !!(await this.ratingModel.findOne({
       booking: booking._id,
       receiverRole: RatingReceiverRoleEnum.Driver,
     }));
@@ -109,6 +116,23 @@ export class RatingService {
       vehicle: booking.vehicle,
       visible: visibility,
     });
+  }
+
+  private async denyIfBookingNotRatable(
+    booking: BookingModel,
+    role: RatingReceiverRoleEnum,
+  ): Promise<void> {
+    if (booking.status !== BookingStatusEnum.Completed) {
+      throw new NotAcceptableException('Booking is not completed');
+    }
+
+    const reviewExists: boolean = !!(await this.ratingModel.findOne({
+      booking: booking._id,
+      receiverRole: role,
+    }));
+    if (reviewExists) {
+      throw new NotAcceptableException('This booking is already reviewed');
+    }
   }
 
   private calculateOverallStars(stars: RatingStarsDto): number {

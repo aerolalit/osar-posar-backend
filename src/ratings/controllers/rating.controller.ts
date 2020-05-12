@@ -10,18 +10,9 @@ import { UserModel } from './../../users/models';
 import { UserSchemaName } from './../../users/schemas';
 import { RatingService } from './../services';
 import { AbstractController, ParamModel, Roles, RolesEnum } from './../../../lib';
-import {
-  Controller,
-  Get,
-  Post,
-  Body,
-  Req,
-  NotAcceptableException,
-  UseGuards,
-} from '@nestjs/common';
+import { Controller, Get, Post, Body, Req, UseGuards } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { RatingModel } from '../models';
-import { BookingStatusEnum } from '../../bookings';
 
 @Controller('rating')
 @ApiTags('Ratings')
@@ -64,14 +55,10 @@ export class RatingController extends AbstractController {
   ): Promise<RatingModel> {
     await this.denyAccessUnlessGranted(DriversRatingCreateVoter.CREATE, booking, request);
 
-    if (booking.status !== BookingStatusEnum.Completed) {
-      throw new NotAcceptableException('Booking is not completed');
-    }
-
     return this.ratingService.createDriversRating(booking, dto);
   }
 
-  @Post('booking/:bookingId/to-customer')
+  @Post('booking/:bookingId/to-user')
   @Roles(RolesEnum.user)
   public async createCustomerRating(
     @ParamModel(':bookingId', BookingSchemaName) booking: BookingModel,
@@ -79,10 +66,6 @@ export class RatingController extends AbstractController {
     @Req() request: FastifyRequest,
   ): Promise<RatingModel> {
     await this.denyAccessUnlessGranted(UsersRatingCreateVoter.CREATE, booking, request);
-
-    if (booking.status !== BookingStatusEnum.Completed) {
-      throw new NotAcceptableException('Booking is not completed');
-    }
 
     return this.ratingService.createUserRating(booking, dto);
   }

@@ -1,8 +1,11 @@
-import { RatingStarsValueEnum } from './../enums';
 import { RatingDto } from './rating.dto';
-import { IsEnum } from 'class-validator';
+import { IsNumber, Min, Max } from 'class-validator';
+import { ApiModelProperty } from '@nestjs/swagger/dist/decorators/api-model-property.decorator';
 
 export class RatingToUserDto extends RatingDto {
-  @IsEnum(RatingStarsValueEnum)
-  public overallStar: RatingStarsValueEnum;
+  @ApiModelProperty()
+  @IsNumber()
+  @Min(1)
+  @Max(5)
+  public overallStar: number;
 }
