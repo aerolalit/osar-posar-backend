@@ -11,11 +11,10 @@ import {
   Controller,
   UseGuards,
 } from '@nestjs/common';
-import { UserTokenInterface } from '../../../auth';
 import { User } from '../../../auth/decorator';
 import { IdentityInfoInterface } from '../../interfaces';
 import { ApiTags } from '@nestjs/swagger';
-import { Roles, RolesEnum } from '../../../../lib';
+import { Roles, RolesEnum, UserTokenInterface } from '../../../../lib';
 
 const IDENTITY_INFO: string = 'identity-info';
 

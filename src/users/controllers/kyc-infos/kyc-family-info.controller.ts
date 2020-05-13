@@ -11,11 +11,11 @@ import {
   Controller,
   UseGuards,
 } from '@nestjs/common';
-import { UserTokenInterface } from '../../../auth';
+import {} from '../../../auth';
 import { User } from '../../../auth/decorator';
 import { FamilyInfoInterface } from '../../interfaces';
 import { ApiTags } from '@nestjs/swagger';
-import { Roles, RolesEnum } from '../../../../lib';
+import { Roles, RolesEnum, UserTokenInterface } from '../../../../lib';
 
 const FAMILY_INFO: string = 'family-info';
 

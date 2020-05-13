@@ -1,6 +1,6 @@
+import { AclInterface } from './../../../lib';
 import { Exclude, Expose, plainToClass } from 'class-transformer';
 import { IsBoolean, IsNotEmpty, IsString } from 'class-validator';
-import { AclInterface } from '../interfaces';
 
 @Exclude()
 export class AclModel implements AclInterface {

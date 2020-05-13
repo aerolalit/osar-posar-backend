@@ -1,7 +1,6 @@
 import { JwtAuthGuard } from './../../auth/guards/jwt-auth.guard';
-import { UserTokenInterface } from './../../auth';
 import { TransactionService } from './../services';
-import { AbstractController, Roles, RolesEnum } from './../../../lib';
+import { AbstractController, Roles, RolesEnum, UserTokenInterface } from './../../../lib';
 import { ApiTags } from '@nestjs/swagger';
 import { Controller, Get, UseGuards } from '@nestjs/common';
 import { TransactionModel } from '../models';

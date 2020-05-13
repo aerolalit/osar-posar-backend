@@ -1,5 +1,4 @@
-import { PermissionInterface } from './../../auth/interfaces';
-import { UserRoleInterface } from './../interfaces';
+import { UserRoleInterface, PermissionInterface } from './../../../lib';
 import { VehicleModel } from './../../vehicles/models';
 import { Model } from 'mongoose';
 import { RegisterUserDto } from '../dtos';

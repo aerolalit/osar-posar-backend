@@ -11,16 +11,21 @@ import {
   Patch,
 } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
-import { RolesEnum, ParamModel, Roles, AbstractController } from '../../../lib';
-import { PermissionInterface } from './../../auth';
-import { UserRoleInterface } from './../../users';
+import {
+  RolesEnum,
+  ParamModel,
+  Roles,
+  AbstractController,
+  UserTokenInterface,
+  PermissionInterface,
+  UserRoleInterface,
+} from '../../../lib';
 import { BookingBookVoter, BookingCancelVoter } from './../voters';
 import { BookingSchemaName } from './../schemas';
 import { BookingModel } from './../models';
 import { JwtAuthGuard } from '../../auth/guards';
 import { VehicleModel } from '../../vehicles/models';
 import { CalendarService } from '../../calendars/services';
-import { UserTokenInterface } from '../../auth/interfaces';
 import { BookingRequestDto } from '../dtos';
 import { BookingService } from '../services';
 import { User } from '../../auth/decorator';

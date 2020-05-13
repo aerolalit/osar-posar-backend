@@ -17,7 +17,7 @@ import {
   Res,
 } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
-import { ParamModel, Roles, RolesEnum } from '../../../lib';
+import { ParamModel, Roles, RolesEnum, UserTokenInterface } from '../../../lib';
 import { UserSchemaName } from './../schemas';
 import { JwtAuthGuard } from './../../auth/guards';
 import { RequestParser } from './../../auth/services';
@@ -25,7 +25,6 @@ import {
   FastifyRequestWithIpInterface,
   RequestFingerPrintInterface,
   TokenResultInterface,
-  UserTokenInterface,
 } from './../../auth/interfaces';
 import { RegistrationService, UserService } from '../services';
 import { RegisterUserDto } from '../dtos';

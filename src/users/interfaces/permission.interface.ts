@@ -1,4 +1,4 @@
-import { PermissionInterface } from './../../auth/interfaces/permission.interface';
+import { PermissionInterface } from '../../../lib';
 export interface Permission extends PermissionInterface {
   hasAcls(): boolean;
 }
