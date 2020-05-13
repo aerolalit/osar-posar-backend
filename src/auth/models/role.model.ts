@@ -1,7 +1,6 @@
-import { PermissionInterface } from './../interfaces';
 import { PermissionModel } from './permission.model';
-import { RolesEnum } from './../../../lib';
-import { UserRoleInterface } from './../../users/interfaces';
+import { RolesEnum, UserRoleInterface, PermissionInterface } from './../../../lib';
+import {} from './../../users/interfaces';
 import { Exclude, Expose, plainToClass } from 'class-transformer';
 
 @Exclude()

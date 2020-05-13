@@ -11,8 +11,7 @@ import { LoginRequestDto } from '../dtos';
 import { INVALID_CREDENTIALS_MESSAGE, ACCESS_GRANTED } from '../constants/message';
 import { Controller, Post, HttpStatus, Body, Req, UseGuards, Get } from '@nestjs/common';
 import { ApiResponse, ApiTags } from '@nestjs/swagger';
-import { User } from '../decorator';
-import { Roles, RolesEnum } from '../../../lib';
+import { Roles, RolesEnum, User } from '../../../lib';
 
 @Controller('auth')
 @ApiTags('auth')

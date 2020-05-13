@@ -1,4 +1,4 @@
-import { UserRoleInterface } from './user-role.interface';
+import { UserRoleInterface } from '../../../lib';
 export interface UserInterface {
   dob: Date;
   email?: string;

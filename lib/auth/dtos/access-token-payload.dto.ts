@@ -1,8 +1,12 @@
-import { AclConfigInterface, RolesEnum } from '../../../lib';
-import { AclInterface, PermissionInterface, UserTokenInterface } from '../interfaces';
+import {
+  AclConfigInterface,
+  AclInterface,
+  PermissionInterface,
+  UserTokenInterface,
+  UserRoleInterface,
+} from '../interfaces';
+import { RolesEnum } from '../enums';
 import { IsArray, IsNotEmpty, IsPhoneNumber, IsString, IsUUID } from 'class-validator';
-
-import { UserRoleInterface } from './../../users/interfaces';
 
 export class AccessTokenPayload implements UserTokenInterface {
   @IsString()

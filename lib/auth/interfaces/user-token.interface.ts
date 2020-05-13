@@ -1,4 +1,4 @@
-import { UserRoleInterface } from './../../users/interfaces/user-role.interface';
+import { UserRoleInterface } from './user-role.interface';
 export interface UserTokenInterface {
   readonly tokenId: string;
   readonly id: string;

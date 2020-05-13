@@ -3,11 +3,11 @@ import { JwtService } from '@nestjs/jwt';
 import { classToPlain } from 'class-transformer';
 import {
   AccessTokenParamsInterface,
-  UserTokenInterface,
   TokensParamsInterface,
   TokenResultInterface,
   AccessTokenResultInterface,
 } from './../interfaces';
+import { UserTokenInterface } from '../../../lib';
 
 @Injectable()
 export class TokenGenerationService {

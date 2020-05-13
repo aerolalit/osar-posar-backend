@@ -1,10 +1,15 @@
-import { JwtAuthGuard, AccessTokenPayload, UserTokenInterface } from './../../auth';
 import { InboxService } from './../services';
-import { RolesEnum } from './../../../lib/auth/enums/roles.enum';
-import { AbstractController, Roles } from './../../../lib';
+import {
+  AbstractController,
+  Roles,
+  UserTokenInterface,
+  AccessTokenPayload,
+  JwtAuthGuard,
+  User,
+  RolesEnum,
+} from './../../../lib';
 import { ApiTags } from '@nestjs/swagger';
 import { Controller, Get, UseGuards } from '@nestjs/common';
-import { User } from '../../auth/decorator';
 import { BookingModel } from '../models';
 
 @Controller()

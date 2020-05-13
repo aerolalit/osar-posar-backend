@@ -1,7 +1,6 @@
 import { UserInterface } from './../../users/interfaces/user.interface';
 import { UserModel } from './../../users/models/user.model';
-import { AccessTokenPayload } from './../../auth/dtos';
-import { Voter, AbstractVoter } from '../../../lib';
+import { Voter, AbstractVoter, AccessTokenPayload } from '../../../lib';
 import { Injectable } from '@nestjs/common';
 
 @Voter()

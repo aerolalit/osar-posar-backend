@@ -1,4 +1,3 @@
-import { JwtAuthGuard } from './../../auth/guards';
 import { UsersRatingCreateVoter, DriversRatingCreateVoter } from './../voters';
 import { FastifyRequest } from 'fastify';
 import { RatingToDriverDto, RatingToUserDto } from './../dtos';
@@ -9,7 +8,7 @@ import { VehicleSchemaName } from './../../vehicles/schemas';
 import { UserModel } from './../../users/models';
 import { UserSchemaName } from './../../users/schemas';
 import { RatingService } from './../services';
-import { AbstractController, ParamModel, Roles, RolesEnum } from './../../../lib';
+import { AbstractController, ParamModel, Roles, RolesEnum, JwtAuthGuard } from './../../../lib';
 import { Controller, Get, Post, Body, Req, UseGuards } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { RatingModel } from '../models';

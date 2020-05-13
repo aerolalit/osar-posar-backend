@@ -1,6 +1,6 @@
-import { JwtAuthService } from './../services/jwt-auth.service';
-import { AclConfigInterface } from './../interfaces/acl-config.interface';
-import { UserAgentVerifier } from './../tools/user-agent.verifier';
+import { JwtAuthService } from '../services';
+import { AclConfigInterface } from '../interfaces';
+import { UserAgentVerifier } from '../tools';
 import { Injectable, ExecutionContext, HttpStatus } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
 import { Reflector } from '@nestjs/core';

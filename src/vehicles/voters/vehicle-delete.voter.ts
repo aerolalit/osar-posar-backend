@@ -1,7 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { VehicleModel } from './../models';
-import { AccessTokenPayload } from './../../auth';
-import { Voter, AbstractVoter } from '../../../lib';
+import { Voter, AbstractVoter, AccessTokenPayload } from '../../../lib';
 
 @Voter()
 @Injectable()

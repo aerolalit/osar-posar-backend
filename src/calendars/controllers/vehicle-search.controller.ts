@@ -2,13 +2,11 @@ import { VehicleSearchResultInterface } from './../interfaces';
 import { DistanceDurationInterface } from './../../maps/interfaces';
 import { MapsService } from './../../maps/services';
 import { VehicleSearchDto } from './../dtos';
-import { RolesEnum } from '../../../lib/auth/enums';
-import { JwtAuthGuard } from './../../auth/guards';
 import { VehicleSearchService } from './../services';
 import { AbstractController } from './../../../lib';
 import { Controller, Post, UseGuards, Body } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
-import { Roles } from '../../../lib';
+import { Roles, JwtAuthGuard, RolesEnum } from '../../../lib';
 
 @ApiTags('Search Available vehicles')
 @Controller('search/vehicle')

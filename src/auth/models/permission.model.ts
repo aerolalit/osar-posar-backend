@@ -1,4 +1,4 @@
-import { PermissionInterface } from './../interfaces';
+import { PermissionInterface } from './../../../lib';
 import { Exclude, Expose, plainToClass } from 'class-transformer';
 import { AclModel } from './acl.model';
 

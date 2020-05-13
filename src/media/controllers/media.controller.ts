@@ -1,8 +1,5 @@
 import { FastifyRequest } from 'fastify';
-import { RolesEnum } from './../../../lib/auth/enums/roles.enum';
-import { JwtAuthGuard } from './../../auth/guards/jwt-auth.guard';
-import { MediaCreateVoter } from './../voters/media-create.voter';
-import { AbstractController } from './../../../lib/abstract.controller';
+import { MediaCreateVoter } from './../voters';
 import { FileInterface } from './../../../common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { AWSContainerNameEnum } from './../enums';
@@ -21,7 +18,7 @@ import {
   Req,
   Delete,
 } from '@nestjs/common';
-import { Roles } from '../../../lib';
+import { Roles, JwtAuthGuard, RolesEnum, AbstractController } from '../../../lib';
 
 @Controller('media')
 @ApiTags('Media')

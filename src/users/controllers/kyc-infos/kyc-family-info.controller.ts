@@ -1,4 +1,3 @@
-import { JwtAuthGuard } from '../../../auth/guards';
 import { FamilyInfoUpdateDto, FamilyInfoCreateDto } from '../../dtos';
 import { KycFamilyInfoService } from '../../services';
 import {
@@ -11,11 +10,9 @@ import {
   Controller,
   UseGuards,
 } from '@nestjs/common';
-import { UserTokenInterface } from '../../../auth';
-import { User } from '../../../auth/decorator';
 import { FamilyInfoInterface } from '../../interfaces';
 import { ApiTags } from '@nestjs/swagger';
-import { Roles, RolesEnum } from '../../../../lib';
+import { Roles, RolesEnum, UserTokenInterface, JwtAuthGuard, User } from '../../../../lib';
 
 const FAMILY_INFO: string = 'family-info';
 

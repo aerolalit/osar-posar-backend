@@ -1,4 +1,4 @@
-import { Hash } from './../tools';
+import { Hash } from './../../../lib';
 import { RequestFingerPrintInterface, FastifyRequestWithIpInterface } from '../interfaces';
 import * as userAgentParser from 'useragent';
 

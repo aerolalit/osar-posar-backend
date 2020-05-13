@@ -1,6 +1,6 @@
-import { JwtAuthService } from './services/jwt-auth.service';
+import { JwtAuthService, JwtStrategy } from '../../lib';
 import { environment } from './../environments';
-import { JwtStrategy, RefreshStrategy } from './stratagies';
+import { RefreshStrategy } from './stratagies';
 import { RefreshTokenSchemaName, RefreshTokenSchema } from './schemas/refresh-token.schema';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Module, forwardRef } from '@nestjs/common';
