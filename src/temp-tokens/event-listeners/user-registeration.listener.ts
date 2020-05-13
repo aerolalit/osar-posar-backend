@@ -19,6 +19,7 @@ export class UserRegistrationListner {
       data.user.mobileNumber,
       `Your osar-posar verification code: ${plainToken}`,
     );
+
     console.log('Mobile Verification Token: ', plainToken);
   }
 }

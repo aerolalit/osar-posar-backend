@@ -1,6 +1,7 @@
 import { ConfigService } from '@nestjs/config';
-import { Injectable, BadRequestException } from '@nestjs/common';
+import { Injectable, BadRequestException, InternalServerErrorException } from '@nestjs/common';
 import twilio from 'twilio';
+import { IncomingPhoneNumberInstance } from 'twilio/lib/rest/api/v2010/account/incomingPhoneNumber';
 
 @Injectable()
 export class TwilioApiService {
@@ -14,10 +15,16 @@ export class TwilioApiService {
   }
 
   public async send(mobileNumber: string, message: string): Promise<void> {
+    const purchasedPhoneNumbers: string[] = await this.getPurchasedNumbers();
+    if (!purchasedPhoneNumbers.length) {
+      throw new InternalServerErrorException(
+        'Something Went Wrong. Notify admin with Error Code: 1002',
+      );
+    }
     try {
       await this.twilioClient.messages.create({
         body: message,
-        from: '+12058594772',
+        from: purchasedPhoneNumbers[0],
         to: mobileNumber,
       });
     } catch (err) {
@@ -27,7 +34,13 @@ export class TwilioApiService {
     }
   }
 
-  public async isMobileNumberReachable(mobileNumber: string): Promise<any> {
-    return this.twilioClient.lookups.phoneNumbers(mobileNumber);
+  public async getPurchasedNumbers(): Promise<string[]> {
+    const phoneNumberInstances: IncomingPhoneNumberInstance[] = await this.twilioClient.incomingPhoneNumbers.list(
+      { limit: 5 },
+    );
+
+    return phoneNumberInstances.map(
+      (instance: IncomingPhoneNumberInstance): string => instance.phoneNumber,
+    );
   }
 }
