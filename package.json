@@ -52,6 +52,7 @@
     "rimraf": "^3.0.2",
     "rxjs": "^6.5.4",
     "swagger-ui-express": "^4.1.4",
+    "twilio": "^3.43.0",
     "useragent": "^2.3.0",
     "uuid": "^7.0.3"
   },

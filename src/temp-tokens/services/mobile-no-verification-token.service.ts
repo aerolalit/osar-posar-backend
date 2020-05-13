@@ -36,7 +36,7 @@ export class MobileNoVerificationTokenService extends TempTokenBaseService {
   }
 
   public async generateToken(user: UserModel): Promise<string> {
-    const plainToken: string = this.generateRandomInt().toString();
+    const plainToken: string = this.generateRandomNumberAsString();
     const salt: string = PasswordEncoder.salt();
     const timeStamp: Date = new Date();
 
@@ -51,7 +51,9 @@ export class MobileNoVerificationTokenService extends TempTokenBaseService {
     return plainToken;
   }
 
-  private generateRandomInt(): number {
-    return Math.floor(Math.random() * 10 ** MOBILE_NO_TOKEN_LENGTH);
+  private generateRandomNumberAsString(): string {
+    return Math.random()
+      .toString()
+      .substr(2, MOBILE_NO_TOKEN_LENGTH);
   }
 }

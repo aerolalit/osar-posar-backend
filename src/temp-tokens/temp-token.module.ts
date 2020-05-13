@@ -1,3 +1,4 @@
+import { TwilioModule } from './../twilio/twilio.module';
 import { UserModule } from './../users/user.module';
 import { TokenVerificationController } from './controllers/token-verification.controller';
 import { TempTokenSchema, TempTokenSchemaName } from './schemas';
@@ -9,6 +10,7 @@ import { MobileNoVerificationTokenService } from './services';
 @Module({
   controllers: [TokenVerificationController],
   imports: [
+    TwilioModule,
     UserModule,
     MongooseModule.forFeature([
       {
