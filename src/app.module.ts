@@ -1,7 +1,7 @@
+import { TwilioModule } from './twilio/twilio.module';
 import { RatingModule } from './ratings/rating.module';
 import { TransactionModule } from './transactions/transaction.module';
 import { EventDispatcherModule, JwtAuthModule } from './../lib';
-
 import { AuthModule } from './auth/auth.module';
 import { BookingRequestModule } from './bookings/booking.module';
 import { CalendarModule } from './calendars';
@@ -36,6 +36,7 @@ import { environment } from './environments/environment';
     TransactionModule,
     TempTokenModule,
     TicketModule,
+    TwilioModule,
     MongooseModule.forRoot(environment.mongodb, {
       useCreateIndex: true,
       useFindAndModify: false,

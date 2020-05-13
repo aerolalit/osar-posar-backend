@@ -1,3 +1,4 @@
+import { TwilioApiService } from './../../twilio/services';
 import { MobileNoVerificationTokenService } from './../services/mobile-no-verification-token.service';
 import { UserRegistrationEventInterface } from '../../users/interfaces';
 import { USER_REGISTRATION_EVENT } from '../../users/constants';
@@ -6,11 +7,18 @@ import { EventListener } from '../../../lib';
 
 @Injectable()
 export class UserRegistrationListner {
-  constructor(private readonly mobileNoTokenService: MobileNoVerificationTokenService) {}
+  constructor(
+    private readonly mobileNoTokenService: MobileNoVerificationTokenService,
+    private readonly twilioApiService: TwilioApiService,
+  ) {}
 
   @EventListener(USER_REGISTRATION_EVENT)
   public async onUserRegistration(data: UserRegistrationEventInterface): Promise<void> {
     const plainToken: string = await this.mobileNoTokenService.generateToken(data.user);
+    await this.twilioApiService.send(
+      data.user.mobileNumber,
+      `Your osar-posar verification code: ${plainToken}`,
+    );
     console.log('Mobile Verification Token: ', plainToken);
   }
 }
