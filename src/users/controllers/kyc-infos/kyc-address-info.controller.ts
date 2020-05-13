@@ -1,4 +1,3 @@
-import { JwtAuthGuard } from '../../../auth/guards';
 import { AddressInfoUpdateDto, AddressInfoCreateDto } from '../../dtos';
 import { KycAddressInfoService } from '../../services';
 import {
@@ -11,10 +10,9 @@ import {
   Controller,
   UseGuards,
 } from '@nestjs/common';
-import { User } from '../../../auth/decorator';
 import { AddressInfoInterface } from '../../interfaces';
 import { ApiTags } from '@nestjs/swagger';
-import { Roles, RolesEnum, UserTokenInterface } from '../../../../lib';
+import { Roles, RolesEnum, UserTokenInterface, User, JwtAuthGuard } from '../../../../lib';
 
 const ADRESS_INFO: string = 'address-info';
 

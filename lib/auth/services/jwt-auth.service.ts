@@ -1,6 +1,6 @@
-import { RolesEnum } from './../../../lib';
-import { AclConfigInterface } from './../interfaces';
-import { AccessTokenPayload } from './../dtos';
+import { RolesEnum } from '../enums';
+import { AclConfigInterface } from '../interfaces';
+import { AccessTokenPayload } from '../dtos';
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 
 @Injectable()

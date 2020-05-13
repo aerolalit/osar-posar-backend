@@ -1,4 +1,3 @@
-import { JwtAuthGuard } from '../../../auth/guards';
 import { PersonalInfoUpdateDto, PersonalInfoCreateDto } from '../../dtos';
 import { KycPersonalInfoService } from '../../services';
 import {
@@ -11,10 +10,9 @@ import {
   Controller,
   UseGuards,
 } from '@nestjs/common';
-import { User } from '../../../auth/decorator';
 import { PersonalInfoInterface } from '../../interfaces';
 import { ApiTags } from '@nestjs/swagger';
-import { Roles, RolesEnum, UserTokenInterface } from '../../../../lib';
+import { Roles, RolesEnum, UserTokenInterface, JwtAuthGuard, User } from '../../../../lib';
 
 const PERSONAL_INFO: string = 'personal-info';
 

@@ -1,4 +1,3 @@
-import { RolesEnum } from '../../../lib/auth/enums/roles.enum';
 import {
   Controller,
   UseGuards,
@@ -12,13 +11,12 @@ import {
 } from '@nestjs/common';
 import { FastifyRequest } from 'fastify';
 import { ApiTags } from '@nestjs/swagger';
-import { AbstractController, ParamModel, Roles } from './../../../lib';
+import { AbstractController, ParamModel, Roles, RolesEnum, JwtAuthGuard } from './../../../lib';
 import { UserModel } from './../../users/models';
 import { UserSchemaName } from './../../users/schemas';
 import { DrivingLicenseSchemaName } from './../schemas';
 import { CreateDrivingLicenseDto, UpdateDrivingLicenseDto } from './../dtos';
 import { DrivingLicenseService } from './../services';
-import { JwtAuthGuard } from './../../auth/guards';
 import { DrivingLicenseInterface } from '../interfaces';
 import { DrivingLicenseModel } from '../models';
 import {

@@ -1,10 +1,10 @@
-import { AccessTokenPayload } from './../dtos';
+import { AccessTokenPayload } from './dtos';
 import { plainToClass } from 'class-transformer';
 import { ExtractJwt, Strategy } from 'passport-jwt';
 import { PassportStrategy } from '@nestjs/passport';
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { UserTokenInterface } from '../../../lib';
+import { UserTokenInterface } from './interfaces';
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {

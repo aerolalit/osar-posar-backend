@@ -17,9 +17,8 @@ import {
   Res,
 } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
-import { ParamModel, Roles, RolesEnum, UserTokenInterface } from '../../../lib';
+import { ParamModel, Roles, RolesEnum, UserTokenInterface, JwtAuthGuard, User } from '../../../lib';
 import { UserSchemaName } from './../schemas';
-import { JwtAuthGuard } from './../../auth/guards';
 import { RequestParser } from './../../auth/services';
 import {
   FastifyRequestWithIpInterface,
@@ -28,7 +27,6 @@ import {
 } from './../../auth/interfaces';
 import { RegistrationService, UserService } from '../services';
 import { RegisterUserDto } from '../dtos';
-import { User } from '../../auth/decorator';
 import { UserInterface } from '../interfaces';
 import { AWSContainerNameEnum } from '../../media/enums';
 

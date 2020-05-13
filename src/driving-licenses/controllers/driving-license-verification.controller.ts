@@ -1,8 +1,7 @@
 import { DrivingLicenseInterface } from './../interfaces';
 import { VerifyDrivingLicenseDto } from './../dtos';
 import { DrivingLicenseVerificationService } from './../services';
-import { AbstractController, Roles, RolesEnum } from './../../../lib';
-import { JwtAuthGuard } from './../../auth/guards';
+import { AbstractController, Roles, RolesEnum, JwtAuthGuard } from './../../../lib';
 import { Controller, UseGuards, Post, Body } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import {} from '../../tickets/services';

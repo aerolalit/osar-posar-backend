@@ -1,7 +1,5 @@
-import { AWSContainerNameEnum } from './../enums/aws-container-name.enum';
-import { MediaInterface } from './../interfaces/media.interface';
-import { AccessTokenPayload } from './../../auth/dtos';
-import { Voter, AbstractVoter } from '../../../lib';
+import { AWSContainerNameEnum } from './../enums';
+import { Voter, AbstractVoter, AccessTokenPayload } from '../../../lib';
 import { Injectable } from '@nestjs/common';
 
 @Voter()

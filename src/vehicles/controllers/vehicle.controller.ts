@@ -5,8 +5,7 @@ import { VehicleSchemaName } from './../schemas';
 import { UserSchemaName } from './../../users/schemas';
 import { UserModel } from './../../users/models';
 import { FastifyRequest } from 'fastify';
-import { AbstractController, ParamModel, Roles, RolesEnum } from './../../../lib';
-import { JwtAuthGuard } from './../../auth/guards';
+import { AbstractController, ParamModel, Roles, RolesEnum, JwtAuthGuard } from './../../../lib';
 import { VehicleService } from './../services';
 import {
   CreateVehicleDto,

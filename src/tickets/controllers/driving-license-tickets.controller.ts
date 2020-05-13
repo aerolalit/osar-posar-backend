@@ -1,5 +1,4 @@
-import { JwtAuthGuard } from './../../auth/guards/jwt-auth.guard';
-import { AbstractController, Roles, RolesEnum } from './../../../lib';
+import { AbstractController, Roles, RolesEnum, JwtAuthGuard } from './../../../lib';
 import { Controller, Get, UseGuards } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { DrivingLicenseVerificationTicketService } from '../services';

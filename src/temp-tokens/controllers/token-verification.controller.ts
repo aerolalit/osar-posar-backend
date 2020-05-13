@@ -1,10 +1,8 @@
-import { Roles, UserTokenInterface, RolesEnum } from '../../../lib';
-import { JwtAuthGuard } from './../../auth/guards';
-import { VerifyTempTokenDto } from './../dtos/temp-token.dto';
+import { Roles, UserTokenInterface, RolesEnum, JwtAuthGuard, User } from '../../../lib';
+import { VerifyTempTokenDto } from './../dtos';
 import { MobileNoVerificationTokenService } from './../services';
 import { ApiTags } from '@nestjs/swagger';
 import { Controller, Post, HttpCode, Body, HttpStatus, UseGuards, Req } from '@nestjs/common';
-import { User } from '../../auth/decorator';
 
 @ApiTags('verify')
 @Controller('verify')

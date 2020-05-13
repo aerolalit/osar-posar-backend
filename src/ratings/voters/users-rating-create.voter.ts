@@ -1,7 +1,6 @@
 import { BookingModel } from './../../bookings/models';
 import { BookingInterface } from './../../bookings/interfaces';
-import { AccessTokenPayload } from './../../auth/dtos';
-import { Voter, AbstractVoter } from '../../../lib';
+import { Voter, AbstractVoter, AccessTokenPayload } from '../../../lib';
 import { Injectable } from '@nestjs/common';
 
 @Voter()

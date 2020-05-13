@@ -19,16 +19,16 @@ import {
   UserTokenInterface,
   PermissionInterface,
   UserRoleInterface,
+  JwtAuthGuard,
+  User,
 } from '../../../lib';
 import { BookingBookVoter, BookingCancelVoter } from './../voters';
 import { BookingSchemaName } from './../schemas';
 import { BookingModel } from './../models';
-import { JwtAuthGuard } from '../../auth/guards';
 import { VehicleModel } from '../../vehicles/models';
 import { CalendarService } from '../../calendars/services';
 import { BookingRequestDto } from '../dtos';
 import { BookingService } from '../services';
-import { User } from '../../auth/decorator';
 import { VehicleSchemaName } from '../../vehicles';
 
 @ApiTags('Booking / Requests')

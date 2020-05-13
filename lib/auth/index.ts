@@ -5,3 +5,7 @@ export * from './jwt.auth.module';
 export * from './decorators';
 export * from './voters';
 export * from './enums';
+export * from './guards';
+export * from './tools';
+export * from './jwt.strategy';
+export * from './dtos';

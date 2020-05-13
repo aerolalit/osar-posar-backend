@@ -1,7 +1,6 @@
-import { JwtAuthGuard } from '../../auth/guards';
 import { CalendarInterface } from '../interfaces';
 import { CalendarService } from '../services';
-import { AbstractController, Roles, RolesEnum } from '../../../lib';
+import { AbstractController, Roles, RolesEnum, JwtAuthGuard } from '../../../lib';
 import { Controller, Get, Param, UseGuards } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 
