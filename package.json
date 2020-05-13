@@ -12,7 +12,7 @@
     "start": "nest start",
     "start:dev": "nest start --watch",
     "start:debug": "nest start --debug --watch",
-    "start:prod": "node dist/main",
+    "start:prod": "node dist/src/main.js",
     "lint": "tslint -p tsconfig.json -c tslint.json -e ./lib/***",
     "lint:fix": "tslint -p tsconfig.json -c tslint.json --fix",
     "test:unit": "mocha -r ts-node/register --recursive ./tests/unit/**/**/*.spec.ts"

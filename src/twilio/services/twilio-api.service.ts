@@ -28,9 +28,7 @@ export class TwilioApiService {
         to: mobileNumber,
       });
     } catch (err) {
-      if (err.code) {
-        throw new BadRequestException(`${mobileNumber} is not a mobile Number.`);
-      }
+      throw new BadRequestException(err.message);
     }
   }
 
