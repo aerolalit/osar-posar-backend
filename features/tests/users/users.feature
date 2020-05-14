@@ -19,30 +19,6 @@ Feature: Users
       }
       """
 
-    And I authenticate as a user with the following data:
-      """
-      {
-        "id": "b5965f9d-5971-4b02-90eb-537a0a6e07c7",
-        "mobileNumber": "{{mobileNumber}}",
-        "roles": [
-          {
-            "type": "user",
-            "permissions": []
-          },
-          {
-            "type": "owner",
-            "permissions": [
-              {
-                "vehicleId": "21e67ee2-d516-42e6-9645-46765eadd0ac",
-                "acls": []
-              }
-            ]
-          }
-        ]
-      }
-      """
-
-
   Scenario: Register User
     When I send a POST request to "/api/user/register" with json:
       """
