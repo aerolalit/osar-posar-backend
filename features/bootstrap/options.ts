@@ -10,7 +10,7 @@ import {
   LoggerContext,
   StorageContext,
   WorldContext,
-} from '../cucumber-sdk';
+} from '../cucumber-kit';
 import * as dotenv from 'dotenv';
 import * as path from 'path';
 import * as qs from 'qs';

@@ -1,6 +1,6 @@
 import { GeoCoordinateTypeEnum, VehicleTypeEnum } from '../../common';
 import { VehicleModel, PriceByDistanceUnitEnum } from '../../src/vehicles';
-import { BaseFixture } from '../cucumber-sdk';
+import { BaseFixture } from '../cucumber-kit';
 import { Model } from 'mongoose';
 
 class VehicleFixture extends BaseFixture {

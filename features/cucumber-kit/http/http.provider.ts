@@ -5,7 +5,7 @@ import supertest from 'supertest';
 import * as path from 'path';
 import { AuthStorage } from '../auth';
 import { CucumberOptionsInterface } from '../cucumber-options.interface';
-import { ProviderInterface } from '../';
+import { ProviderInterface } from '..';
 // @ts-ignore
 import { HookScenarioResult } from 'cucumber';
 import { TestingModuleBuilder } from '@nestjs/testing';

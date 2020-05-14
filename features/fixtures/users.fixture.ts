@@ -1,5 +1,5 @@
 import { UserRoleInterface, RolesEnum } from './../../lib';
-import { BaseFixture } from '../cucumber-sdk';
+import { BaseFixture } from '../cucumber-kit';
 import { UserModel } from '../../src/users';
 import { Model } from 'mongoose';
 

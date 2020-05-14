@@ -2,7 +2,7 @@ import { assert, AssertionError } from 'chai';
 // @ts-ignore
 import { After, Before, Given, TableDefinition, Then, When, HookScenarioResult } from 'cucumber';
 import { SuperAgentRequest } from 'superagent';
-import { AbstractWorld } from '../';
+import { AbstractWorld } from '..';
 
 import { ContextInterface } from '../context.interface';
 import { HTTP_PROVIDER_NAME, HttpProvider } from '../http';

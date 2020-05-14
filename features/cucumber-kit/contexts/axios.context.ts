@@ -1,5 +1,5 @@
 import { AssertionError } from 'chai';
-import { SharedStorage } from './../storage/shared.storage';
+import { SharedStorage } from '../storage/shared.storage';
 import axios from 'axios';
 import { plainToClass } from 'class-transformer';
 // @ts-ignore

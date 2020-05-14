@@ -1,4 +1,4 @@
-import { AbstractWorld } from '../cucumber-sdk';
+import { AbstractWorld } from '../cucumber-kit';
 // @ts-ignore
 import { setWorldConstructor } from 'cucumber';
 import { options } from './options';

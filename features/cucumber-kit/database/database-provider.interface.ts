@@ -2,7 +2,7 @@ import { INestApplication, Logger } from '@nestjs/common';
 import { TestingModuleBuilder } from '@nestjs/testing';
 // @ts-ignore
 import { HookScenarioResult } from 'cucumber';
-import { ProviderInterface } from '../';
+import { ProviderInterface } from '..';
 
 export interface DatabaseProviderInterface extends ProviderInterface {
   configure(builder: TestingModuleBuilder, scenario: HookScenarioResult): Promise<void>;
