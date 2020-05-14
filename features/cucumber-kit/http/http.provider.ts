@@ -20,6 +20,7 @@ export class HttpProvider implements ProviderInterface {
   public response: Response;
   protected headers: Array<{ name: string; value: string }> = [];
   protected files: Array<{ fieldPath: string; filePath: string }> = [];
+  protected userAgent: string;
 
   public constructor(protected options: CucumberOptionsInterface) {}
 
@@ -38,6 +39,7 @@ export class HttpProvider implements ProviderInterface {
     this.response = null;
     this.headers = [];
     this.files = [];
+    this.userAgent = null;
   }
 
   public getName(): string {
@@ -53,6 +55,19 @@ export class HttpProvider implements ProviderInterface {
       name,
       value,
     });
+  }
+
+  public setUserAgent(value: string): void {
+    this.headers.push({
+      name: 'user-agent',
+      value,
+    });
+
+    this.userAgent = value;
+  }
+
+  public getUserAgent(): string {
+    return this.userAgent;
   }
 
   public getRequest(method: string, url: string): SuperAgentRequest {
