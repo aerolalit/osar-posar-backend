@@ -5,7 +5,11 @@ import {
 import { InjectModel } from '@nestjs/mongoose';
 import { Injectable, ForbiddenException } from '@nestjs/common';
 import { Model } from 'mongoose';
-import { TokensGenerationService, AccessTokenResultInterface, TokenResultInterface } from 'lib';
+import {
+  TokensGenerationService,
+  AccessTokenResultInterface,
+  TokenResultInterface,
+} from '../../../lib';
 import { RequestFingerPrintInterface } from '../interfaces';
 import { RefreshTokenModel, UserTokenModel } from '../models';
 import { UserModel } from '../../users/models';

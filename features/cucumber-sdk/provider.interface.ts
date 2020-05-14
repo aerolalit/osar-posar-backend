@@ -1,3 +1,4 @@
+// @ts-ignore
 import { HookScenarioResult } from 'cucumber';
 import { TestingModuleBuilder } from '@nestjs/testing';
 import { INestApplication, Logger } from '@nestjs/common';

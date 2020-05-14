@@ -15,7 +15,8 @@
     "start:prod": "node dist/src/main.js",
     "lint": "tslint -p tsconfig.json -c tslint.json -e ./lib/***",
     "lint:fix": "tslint -p tsconfig.json -c tslint.json --fix",
-    "test:unit": "mocha -r ts-node/register --recursive ./tests/unit/**/**/*.spec.ts"
+    "test:unit": "mocha -r ts-node/register --recursive ./tests/unit/**/**/*.spec.ts",
+    "test:integration": "./node_modules/.bin/cucumber-js"
   },
   "dependencies": {
     "@golevelup/nestjs-discovery": "^2.3.0",

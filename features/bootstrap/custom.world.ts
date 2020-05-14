@@ -1,7 +1,8 @@
 import { AbstractWorld } from '../cucumber-sdk';
+// @ts-ignore
 import { setWorldConstructor } from 'cucumber';
 import { options } from './options';
-import { AppModule } from 'src/app.module';
+import { AppModule } from '../../src/app.module';
 
 export class CustomWorld extends AbstractWorld {
   public constructor({
