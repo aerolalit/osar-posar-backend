@@ -1,5 +1,4 @@
 import { INestApplication, ValidationPipe } from '@nestjs/common';
-import * as fastifyMultipart from 'fastify-multipart';
 
 export class AppConfigurator {
   public async setup(application: INestApplication): Promise<void> {

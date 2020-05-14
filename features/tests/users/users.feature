@@ -1,6 +1,10 @@
 Feature: Users
   Background:
     Given I use DB fixture "users"
+    Given I remember as "mobileNumber" following value:
+      """
+      "+4915908125245"
+      """
     Given I mock an axios request with parameters:
       """
       {
@@ -19,7 +23,7 @@ Feature: Users
       """
       {
         "id": "b5965f9d-5971-4b02-90eb-537a0a6e07c7",
-        "email": "merchant@example.com",
+        "mobileNumber": "{{mobileNumber}}",
         "roles": [
           {
             "type": "user",
@@ -46,8 +50,8 @@ Feature: Users
         "firstName": "lalit",
         "lastName": "singh",
         "dob": "1990-01-01",
-        "mobileNumber": "+4915908125245",
-        "email": "aerolalit@gmail.com",
+        "mobileNumber": "{{mobileNumber}}",
+        "email": "user1@email.com",
         "password": "Zkjs-hfnd-4fSk"
       }
       """
@@ -60,3 +64,35 @@ Feature: Users
         "refreshToken": "*"
       }
       """
+    And axios mocks should be called
+    When look for model "user" by following JSON and remember as "user":
+      """
+      {
+        "firstName": "lalit",
+        "lastName": "singh",
+        "dob": "1990-01-01",
+        "mobileNumber": "{{mobileNumber}}",
+        "isEmailVerified": false,
+        "isMobileVerified": false
+      }
+      """
+    Then stored value "user" should contain JSON
+      """
+      {
+        "email": "user1@email.com"
+      }
+      """
+    When look for model "temp-token" by following JSON and remember as "verification_token_model":
+      """
+      {
+        "type": "MOBILE_NO_VERIFICATION_TOKEN"
+      }
+      """
+    Then stored value "verification_token_model" should contain JSON
+      """
+      {
+        "type": "MOBILE_NO_VERIFICATION_TOKEN"
+      }
+      """
+
+
