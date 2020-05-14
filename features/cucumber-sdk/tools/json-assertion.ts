@@ -13,10 +13,22 @@ export class JsonAssertion {
       assert.isTrue(false, `Failed asserting that null matches expected "${expected}"`);
     }
 
-    let actualJSON = JSON.parse(JSON.stringify(actual));
+    const actualJSON: any = JSON.parse(JSON.stringify(actual));
+
+    if (Array.isArray(expected)) {
+      for (const element of expected) {
+        assert.isTrue(
+          this.arrayContains(actualJSON, element),
+          `Failed asserting that "${JSON.stringify(actualJSON)}" contains "${element}"`,
+        );
+      }
+
+      return;
+    }
+
     if (typeof expected === 'object') {
       for (const key of Object.keys(expected)) {
-        const needle = expected[key];
+        const needle: any = expected[key];
         assert.hasAnyKeys(actualJSON, [key]);
         this.assertContains(actualJSON[key], needle);
       }
@@ -25,7 +37,7 @@ export class JsonAssertion {
     }
 
     if (typeof expected === 'string' && expected.indexOf('*') !== -1) {
-      const pattern = conventStringToRegexp(expected);
+      const pattern: RegExp = conventStringToRegexp(expected);
       assert.match(actual, pattern);
 
       return;
@@ -46,7 +58,17 @@ export class JsonAssertion {
     assert.isFalse(this.contains(actual, expected));
   }
 
-  public static contains(actual: any, expected: any) {
+  public static arrayContains(array: any[], element: any): boolean {
+    for (const arrayElement of array) {
+      if (this.contains(arrayElement, element)) {
+        return true;
+      }
+    }
+
+    return false;
+  }
+
+  public static contains(actual: any, expected: any): boolean {
     try {
       JsonAssertion.assertContains(actual, expected);
 

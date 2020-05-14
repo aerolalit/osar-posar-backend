@@ -20,46 +20,7 @@ export class StorageContext implements ContextInterface {
       SharedStorage.set(key, JSON.parse(value));
     });
 
-    Given(
-      /^I get file "([^"]*)" content and remember as "([^"]*)"$/,
-      (filePath: string, key: string) => {
-        const content: string = fs.readFileSync(filePath).toString();
-
-        SharedStorage.set(key, content);
-      },
-    );
-    Given(
-      /^I get file "([^"]*)" content and remember XML minified as "([^"]*)"$/,
-      (filePath: string, key: string) => {
-        const content: string = fs.readFileSync(filePath).toString();
-
-        SharedStorage.set(key, pd.xmlmin(content));
-      },
-    );
-    Given(
-      /^I get file "([^"]*)" content and remember JSON minified as "([^"]*)"$/,
-      (filePath: string, key: string) => {
-        const content: string = fs.readFileSync(filePath).toString();
-
-        SharedStorage.set(key, pd.jsonmin(content));
-      },
-    );
-    Given(
-      /^I get file "([^"]*)" content and remember JSON encoded as "([^"]*)"$/,
-      (filePath: string, key: string) => {
-        const content: string = fs.readFileSync(filePath).toString();
-
-        SharedStorage.set(key, JSON.stringify(content));
-      },
-    );
-    Given(
-      /^I get file "([^"]*)" content and remember XML minified and JSON encoded as "([^"]*)"$/,
-      (filePath: string, key: string) => {
-        const content: string = fs.readFileSync(filePath).toString();
-
-        SharedStorage.set(key, JSON.stringify(pd.xmlmin(content)));
-      },
-    );
+    Given(/^I get file "([^"]*)" content and remember as "([^"]*)"$/, () => {});
 
     Then(/^print storage key "([^"]*)"$/, async function(key: string) {
       this.attach(
@@ -84,7 +45,6 @@ export class StorageContext implements ContextInterface {
     Then('stored value {string} should contain JSON', (key, json) => {
       const value = SharedStorage.get(key);
       json = SharedStorage.replacePlaceholders(json);
-
       JsonAssertion.assertContains(value, JSON.parse(json));
     });
   }

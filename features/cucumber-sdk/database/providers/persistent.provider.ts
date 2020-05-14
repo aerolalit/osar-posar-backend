@@ -17,14 +17,9 @@ export class PersistentProvider extends AbstractProvider {
     scenario: HookScenarioResult,
   ): Promise<void> {
     const originalConnectionUrl: string = this.options.mongodb;
-    const originalDatabaseName: string = this.extractDatabaseName(
-      originalConnectionUrl,
-    );
+    const originalDatabaseName: string = this.extractDatabaseName(originalConnectionUrl);
     const sourceLocation: SourceLocation = scenario.sourceLocation;
-    const hash = uuid5(
-      `${sourceLocation.uri}:${sourceLocation.line}`,
-      uuid5.DNS,
-    );
+    const hash: string = uuid5(`${sourceLocation.uri}:${sourceLocation.line}`, uuid5.DNS);
     const testDatabaseName: string = originalDatabaseName + '-' + hash;
 
     this.connectionUrl = originalConnectionUrl.replace(
@@ -34,16 +29,15 @@ export class PersistentProvider extends AbstractProvider {
     this.originalDatabaseName = originalDatabaseName;
     this.testDatabaseName = testDatabaseName;
 
-    builder
-      .overrideProvider(MONGOOSE_CONNECTION_NAME)
-      .useValue(DEFAULT_DB_CONNECTION);
+    builder.overrideProvider(MONGOOSE_CONNECTION_NAME).useValue(DEFAULT_DB_CONNECTION);
 
     builder.overrideProvider(DEFAULT_DB_CONNECTION).useFactory({
       factory: async (): Promise<any> =>
         createConnection(this.connectionUrl, {
           useCreateIndex: true,
-          useNewUrlParser: true,
           useFindAndModify: false,
+          useNewUrlParser: true,
+          useUnifiedTopology: true,
         }),
     });
 
@@ -64,7 +58,7 @@ export class PersistentProvider extends AbstractProvider {
     await connection.close();
   }
 
-  private extractDatabaseName(connectionUrl: string) {
+  private extractDatabaseName(connectionUrl: string): string {
     const originalConnectionUrlParsed: URL = new URL(connectionUrl);
 
     return trim(originalConnectionUrlParsed.pathname, '/');

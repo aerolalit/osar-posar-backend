@@ -18,19 +18,14 @@ export abstract class AbstractProvider implements DatabaseProviderInterface {
   protected connection: Connection;
   protected connectionUrl: string;
 
-  public constructor(
-    protected options: CucumberOptionsInterface,
-  ) {}
+  public constructor(protected options: CucumberOptionsInterface) {}
 
   public abstract async configure(
     builder: TestingModuleBuilder,
     scenario: HookScenarioResult,
   ): Promise<void>;
 
-  public async setup(
-    application: INestApplication,
-    logger: Logger,
-  ): Promise<void> {
+  public async setup(application: INestApplication, logger: Logger): Promise<void> {
     this.application = application;
     this.logger = logger;
     this.connection = application.get(DEFAULT_DB_CONNECTION);

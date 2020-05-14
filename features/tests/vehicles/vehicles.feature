@@ -88,12 +88,13 @@ Feature: Vehicles
         ]
       }
       """
-    When look for model "vehicle" by following JSON and remember as "vehicle_object":
+    When I look for model "vehicle" by JSON and remember it as "vehicle_object"
       """
       {
         "owner": "{{userId}}"
       }
       """
+    And print storage key "vehicle_object"
     Then stored value "vehicle_object" should contain JSON
       """
       {

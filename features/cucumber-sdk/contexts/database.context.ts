@@ -10,8 +10,8 @@ import { SharedStorage } from '../storage';
 import { JsonAssertion } from '../tools';
 
 export class DatabaseContext implements ContextInterface {
-  public resolve(): void {
-    Before(async function(scenario: any) {
+  public resolve() {
+    Before(async function(scenario) {
       await this.init(scenario);
     });
 
@@ -19,141 +19,87 @@ export class DatabaseContext implements ContextInterface {
       await this.close();
     });
 
-    Given(/^print database connection url$/, function(
-      this: AbstractWorld,
-    ) {
+    Given(/^print database connection url$/, function(this: AbstractWorld) {
       this.attach(
-        `Using database "${this.getProvider<AbstractProvider>(DATABASE_PROVIDER_NAME).getConnectionUrl()}"`,
+        `Using database "${this.getProvider<AbstractProvider>(
+          DATABASE_PROVIDER_NAME,
+        ).getConnectionUrl()}"`,
       );
     });
 
-    Given(/^(?:I )?use DB fixture "([^"]*)"$/, async function(this: AbstractWorld, fixture: string) {
+    Given(/^I use DB fixture "([^"]*)"$/, async function(this: AbstractWorld, fixture: string) {
       await this.getProvider<AbstractProvider>(DATABASE_PROVIDER_NAME).applyFixture(fixture);
     });
 
-    When(
-      /^(?:I )?look for model "([^"]*)" with id "([^"]*)" and remember as "([^"]*)"$/,
-      async function(
-        this: AbstractWorld,
-        modelName: string,
-        id: string,
-        key: string,
-      ) {
-        modelName = SharedStorage.replacePlaceholders(modelName);
-        id = SharedStorage.replacePlaceholders(id);
+    When(/^I look for model "([^"]*)" with id "([^"]*)" and remember as "([^"]*)"$/, async function(
+      this: AbstractWorld,
+      modelName: string,
+      id: string,
+      key: string,
+    ) {
+      modelName = SharedStorage.replacePlaceholders(modelName);
+      id = SharedStorage.replacePlaceholders(id);
 
-        const model: Model<Document> = getModel(this, modelName);
-        const document: {} = await model.findById(id).lean();
+      const model = getModel(this, modelName);
+      const document = await model.findById(id).lean();
 
-        SharedStorage.set(key, document);
-      },
-    );
+      SharedStorage.set(key, document);
+    });
 
-    When(
-      /^(?:I )?look for model "([^"]*)" by following JSON and remember as "([^"]*)":$/,
-      async function(
-        this: AbstractWorld,
-        modelName: string,
-        key: string,
-        jsonString: string,
-      ) {
-        modelName = SharedStorage.replacePlaceholders(modelName);
-        jsonString = SharedStorage.replacePlaceholders(jsonString);
+    When('I look for model {string} by JSON and remember it as {string}', async function(
+      this: AbstractWorld,
+      name,
+      key,
+      json,
+    ) {
+      const model = getModel(this, name);
+      const value = await model
+        .findOne(JSON.parse(SharedStorage.replacePlaceholders(json)))
+        .lean()
+        .exec();
 
-        const model: Model<Document> = getModel(this, modelName);
-        const document: {} = await model.findOne(JSON.parse(jsonString)).lean();
+      SharedStorage.set(key, value);
+    });
 
-        SharedStorage.set(key, document);
-      },
-    );
+    Then(/^model "([^"]*)" with id "([^"]*)" should contain json:$/, async function(
+      this: AbstractWorld,
+      modelName: string,
+      id: string,
+      jsonString: string,
+    ) {
+      modelName = SharedStorage.replacePlaceholders(modelName);
+      id = SharedStorage.replacePlaceholders(id);
+      jsonString = SharedStorage.replacePlaceholders(jsonString);
 
-    Then(
-      /^model "([^"]*)" with id "([^"]*)" should contain json:$/,
-      async function(
-        this: AbstractWorld,
-        modelName: string,
-        id: string,
-        jsonString: string,
-      ) {
-        modelName = SharedStorage.replacePlaceholders(modelName);
-        id = SharedStorage.replacePlaceholders(id);
-        jsonString = SharedStorage.replacePlaceholders(jsonString);
+      const model: Model<Document> = getModel(this, modelName);
+      const document = await model.findById(id).lean();
 
-        const model: Model<Document> = getModel(this, modelName);
-        const document: {} = await model.findById(id).lean();
+      const expected: {} = JSON.parse(jsonString);
+      if (JSON.stringify(document).length < JSON.stringify(expected).length) {
+        throw new AssertionError('Document does not contain such json.');
+      }
+      JsonAssertion.assertContains(document, expected);
+    });
 
-        const expected: {} = JSON.parse(jsonString);
-        if (JSON.stringify(document).length < JSON.stringify(expected).length) {
-          throw new AssertionError('Document does not contain such json.');
-        }
-        JsonAssertion.assertContains(document, expected);
-      },
-    );
+    Then('model {string} with JSON should not exist:', async function(
+      this: AbstractWorld,
+      name: string,
+      json: string,
+    ) {
+      name = SharedStorage.replacePlaceholders(name);
+      json = SharedStorage.replacePlaceholders(json);
 
-    Then(
-      /^model "([^"]*)" with id "([^"]*)" should not exist$/,
-      async function(
-        this: AbstractWorld,
-        modelName: string,
-        id: string,
-      ) {
-        modelName = SharedStorage.replacePlaceholders(modelName);
-        id = SharedStorage.replacePlaceholders(id);
+      const model = getModel(this, name);
+      const doc = await model
+        .findOne(JSON.parse(json))
+        .lean()
+        .exec();
+      if (doc) {
+        throw Error(`Document "${name}" with JSON: "${json}" exists.`);
+      }
+    });
 
-        const model: Model<Document> = getModel(this, modelName);
-        const document: {} = await model.findById(id).lean();
-
-        if (document) {
-          throw Error(`Document "${name}" with Id "${id}" should not exist.`);
-        }
-      },
-    );
-
-    // TODO: This should be improved somehow, perhaps divided into two steps with JSON bodies
-    // Then(
-    //   /^model "([^"]*)" found by following JSON "([^`]*)" should contain json:$/,
-    //   async function(
-    //     this: AbstractWorld,
-    //     modelName: string,
-    //     jsonQuery: string,
-    //     jsonString: string,
-    //   ) {
-    //     modelName = SharedStorage.replacePlaceholders(modelName);
-    //     jsonQuery = SharedStorage.replacePlaceholders(jsonQuery);
-    //     jsonString = SharedStorage.replacePlaceholders(jsonString);
-    //
-    //     const model: Model<Document> = getModel(this, modelName);
-    //     const document: {} = await model.findOne(jsonQuery).lean();
-    //
-    //     const expected: {} = JSON.parse(jsonString);
-    //     if (JSON.stringify(document).length < JSON.stringify(expected).length) {
-    //       throw new AssertionError('Document does not contain such json.');
-    //     }
-    //     JsonAssertion.assertContains(document, expected);
-    //   },
-    // );
-
-    Then(
-      /^model "([^"]*)" found by following JSON should not exist:$/,
-      async function(
-        this: AbstractWorld,
-        modelName: string,
-        jsonString: string,
-      ) {
-        modelName = SharedStorage.replacePlaceholders(modelName);
-        jsonString = SharedStorage.replacePlaceholders(jsonString);
-        jsonString = JSON.stringify(JSON.parse(jsonString));
-
-        const model: Model<Document> = getModel(this, modelName);
-        const document: {} = await model.findOne(JSON.parse(jsonString)).lean();
-
-        if (document) {
-          throw Error(`Document "${name}" with JSON "${jsonString}" should not exist.`);
-        }
-      },
-    );
-
-    function getModel(world: AbstractWorld, name: string): Model<Document> {
+    function getModel(world: AbstractWorld, name: string) {
       return world.getApplication().get<Model<Document>>(getModelToken(name));
     }
   }

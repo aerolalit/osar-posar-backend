@@ -3,30 +3,24 @@ import { explode, PropertyExtractor } from '../tools';
 import { PLACEHOLDER_PATTERN } from './placeholder.const';
 
 export class SharedStorage {
-  private static storage = {};
+  private static storage: {} = {};
 
-  public static set(key: string, value: any): void
-  {
+  public static set(key: string, value: any): void {
     this.storage[key] = value;
   }
 
-  public static get(key: string): any
-  {
-    return this.storage[key]
-      ? this.storage[key]
-      : null
-    ;
+  public static get(key: string): any {
+    return this.storage[key] ? this.storage[key] : null;
   }
 
-  public static clear(): void
-  {
+  public static clear(): void {
     this.storage = {};
   }
 
   public static getByPath(variablePath: string): any {
-    const objectNodeList = explode('.', variablePath, 2);
+    const objectNodeList: string[] = explode('.', variablePath, 2);
 
-    const object = this.get(objectNodeList[0]);
+    const object: any = this.get(objectNodeList[0]);
 
     if (objectNodeList.length === 1) {
       return this.get(variablePath);
@@ -35,26 +29,28 @@ export class SharedStorage {
     return PropertyExtractor.extract(object, objectNodeList[1]);
   }
 
-  public static getStringByPath(variablePath: string): string
-  {
-    const value = this.getByPath(variablePath);
+  public static getStringByPath(variablePath: string): string {
+    const value: any = this.getByPath(variablePath);
 
     return String(JSON.parse(JSON.stringify(value)));
   }
 
-  public static replacePlaceholders(value: string): string
-  {
-    const foundPlaceholders: {} = this.findStringPlaceholders(value);
-    let processed: string = value;
+  public static replacePlaceholders(value: string): string {
+    let processed: string = String(value);
+    let foundPlaceholders: {} = this.findStringPlaceholders(processed);
 
-    for (const placeholder in foundPlaceholders) {
-      if (foundPlaceholders[placeholder]) {
-        processed = processed.replace(
-          new RegExp(placeholder, 'g'),
-          this.getStringByPath(foundPlaceholders[placeholder]),
-        );
+    do {
+      for (const placeholder in foundPlaceholders) {
+        if (foundPlaceholders[placeholder]) {
+          processed = processed.replace(
+            new RegExp(placeholder, 'g'),
+            this.getStringByPath(foundPlaceholders[placeholder]),
+          );
+        }
       }
-    }
+
+      foundPlaceholders = this.findStringPlaceholders(processed);
+    } while (Object.keys(foundPlaceholders).length);
 
     return processed;
   }

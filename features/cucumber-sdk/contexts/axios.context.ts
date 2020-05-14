@@ -1,3 +1,5 @@
+import { AssertionError } from 'chai';
+import { SharedStorage } from './../storage/shared.storage';
 import axios from 'axios';
 import { plainToClass } from 'class-transformer';
 // @ts-ignore
@@ -25,17 +27,23 @@ export class AxiosContext implements ContextInterface {
     });
 
     Given(/^I mock an axios request with parameters:/, (jsonString: string) => {
-      AxiosStorage.addAxiosData(plainToClass(AxiosData, JSON.parse(jsonString)));
+      AxiosStorage.addAxiosData(
+        plainToClass(AxiosData, JSON.parse(SharedStorage.replacePlaceholders(jsonString))),
+      );
     });
 
     Then('axios mocks should be called', async function() {
       const unMockedCalls = AxiosStorage.getUnmockedCalls();
 
-      if (unMockedCalls.length) throw Error(getUnmockedCallsString(unMockedCalls));
+      if (unMockedCalls.length) {
+        throw new AssertionError(getUnmockedCallsString(unMockedCalls));
+      }
     });
 
     function getUnmockedCallsString(unMockedCalls: AxiosRequestInterface[]): string {
-      return '\n\u001b[31;1mAxios Unmocked Calls:\u001b[0m\n' + JSON.stringify(unMockedCalls, null, 2);
+      return (
+        '\n\u001b[31;1mAxios Unmocked Calls:\u001b[0m\n' + JSON.stringify(unMockedCalls, null, 2)
+      );
     }
   }
 }

@@ -41,7 +41,7 @@ Feature: Users
       }
       """
     And axios mocks should be called
-    When look for model "user" by following JSON and remember as "user":
+    When I look for model "user" by JSON and remember it as "user"
       """
       {
         "firstName": "lalit",
@@ -58,7 +58,7 @@ Feature: Users
         "email": "user1@email.com"
       }
       """
-    When look for model "temp-token" by following JSON and remember as "verification_token_model":
+    When I look for model "temp-token" by JSON and remember it as "verification_token_model"
       """
       {
         "type": "MOBILE_NO_VERIFICATION_TOKEN"

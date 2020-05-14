@@ -11,10 +11,7 @@ export class StubProvider implements DatabaseProviderInterface {
     scenario: HookScenarioResult,
   ): Promise<void> {}
 
-  public async setup(
-    application: INestApplication,
-    logger: Logger,
-  ): Promise<void> {}
+  public async setup(application: INestApplication, logger: Logger): Promise<void> {}
 
   public async close(): Promise<void> {}
 

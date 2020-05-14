@@ -6,7 +6,9 @@ import { DEFAULT_DB_CONNECTION, MONGOOSE_CONNECTION_NAME } from '../mongoose.con
 
 export class InMemoryReplSetProvider extends AbstractProvider {
   public async configure(builder: TestingModuleBuilder): Promise<void> {
-    const server: MongoMemoryReplSet = new MongoMemoryReplSet({instanceOpts: [{storageEngine: 'wiredTiger'}]});
+    const server: MongoMemoryReplSet = new MongoMemoryReplSet({
+      instanceOpts: [{ storageEngine: 'wiredTiger' }],
+    });
     await server.waitUntilRunning();
     this.connectionUrl = await server.getConnectionString();
 
@@ -18,6 +20,7 @@ export class InMemoryReplSetProvider extends AbstractProvider {
           useCreateIndex: true,
           useFindAndModify: false,
           useNewUrlParser: true,
+          useUnifiedTopology: true,
         }),
     });
   }
