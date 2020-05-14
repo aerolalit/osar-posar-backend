@@ -2,7 +2,6 @@ import { UserRoleInterface, RolesEnum } from './../../lib';
 import { BaseFixture } from '../cucumber-sdk';
 import { UserModel } from '../../src/users';
 import { Model } from 'mongoose';
-import VehicleFixture from './vehicle.fixture';
 
 const defaultPassword: string = 'Zkjs-hfnd-4fSk';
 const salt: string = 'nYzhglA3d68KTfNup/YhUBmOq8RcNpIky8leDP86i3g=';
@@ -36,7 +35,7 @@ class UserFixture extends BaseFixture {
           permissions: [
             {
               acls: [],
-              vehicleId: VehicleFixture.vehicleId1,
+              vehicleId: 'af8db29f-27a0-45a8-b394-56426efd998f',
             },
           ],
           type: RolesEnum.driver,
@@ -68,7 +67,7 @@ class UserFixture extends BaseFixture {
           permissions: [
             {
               acls: [],
-              vehicleId: VehicleFixture.vehicleId1,
+              vehicleId: 'af8db29f-27a0-45a8-b394-56426efd998f',
             },
           ],
           type: RolesEnum.owner,

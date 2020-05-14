@@ -83,6 +83,8 @@ export class StorageContext implements ContextInterface {
 
     Then('stored value {string} should contain JSON', (key, json) => {
       const value = SharedStorage.get(key);
+      json = SharedStorage.replacePlaceholders(json);
+
       JsonAssertion.assertContains(value, JSON.parse(json));
     });
   }
