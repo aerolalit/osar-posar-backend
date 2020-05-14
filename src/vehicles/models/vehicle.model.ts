@@ -4,5 +4,5 @@ import { Document } from 'mongoose';
 
 export interface VehicleModel extends VehicleInterface, Document {
   owner: string;
-  driver: string;
+  driver?: string;
 }
