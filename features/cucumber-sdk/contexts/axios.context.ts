@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { plainToClass } from 'class-transformer';
+// @ts-ignore
 import { After, Before, Given, Then } from 'cucumber';
 import { AxiosMock, AxiosStorage, AxiosRequestInterface } from '../axios';
 import { AxiosData } from '../axios/axios.data';

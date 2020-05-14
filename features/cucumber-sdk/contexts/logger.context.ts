@@ -1,3 +1,4 @@
+// @ts-ignore
 import { After, Before, HookScenarioResult, Status } from 'cucumber';
 import { ContextInterface } from '../context.interface';
 import { ProxyLogger } from '../logging';

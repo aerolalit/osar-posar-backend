@@ -1,5 +1,6 @@
 import { INestApplication, Logger, Type } from '@nestjs/common';
 import { TestingModuleBuilder } from '@nestjs/testing';
+// @ts-ignore
 import { HookScenarioResult } from 'cucumber';
 import * as fs from 'fs';
 import { Connection } from 'mongoose';

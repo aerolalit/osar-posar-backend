@@ -1,4 +1,5 @@
 import { TestingModuleBuilder } from '@nestjs/testing';
+// @ts-ignore
 import { HookScenarioResult } from 'cucumber';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import { createConnection } from 'mongoose';

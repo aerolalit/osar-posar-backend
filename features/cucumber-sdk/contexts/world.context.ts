@@ -1,3 +1,4 @@
+// @ts-ignore
 import { After, Before } from 'cucumber';
 import { ContextInterface } from '../context.interface';
 

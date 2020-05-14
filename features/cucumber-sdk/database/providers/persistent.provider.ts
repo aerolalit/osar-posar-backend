@@ -1,14 +1,12 @@
 import { TestingModuleBuilder } from '@nestjs/testing';
+// @ts-ignore
 import { HookScenarioResult, SourceLocation } from 'cucumber';
 import { trim } from 'lodash';
 import { Connection, createConnection } from 'mongoose';
 import * as uuid5 from 'uuid/v5';
 
 import { AbstractProvider } from '../abstract.provider';
-import {
-  DEFAULT_DB_CONNECTION,
-  MONGOOSE_CONNECTION_NAME,
-} from '../mongoose.constants';
+import { DEFAULT_DB_CONNECTION, MONGOOSE_CONNECTION_NAME } from '../mongoose.constants';
 
 export class PersistentProvider extends AbstractProvider {
   private originalDatabaseName: string;

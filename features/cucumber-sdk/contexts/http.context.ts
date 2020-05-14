@@ -1,4 +1,5 @@
 import { assert, AssertionError } from 'chai';
+// @ts-ignore
 import { After, Before, Given, TableDefinition, Then, When } from 'cucumber';
 import { SuperAgentRequest } from 'superagent';
 import { AbstractWorld } from '../';

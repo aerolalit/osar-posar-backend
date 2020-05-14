@@ -1,5 +1,6 @@
 import { INestApplication, Logger } from '@nestjs/common';
 import { TestingModuleBuilder } from '@nestjs/testing';
+// @ts-ignore
 import { HookScenarioResult } from 'cucumber';
 import { DatabaseProviderInterface } from './database-provider.interface';
 import { DATABASE_PROVIDER_NAME } from './abstract.provider';

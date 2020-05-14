@@ -1,7 +1,7 @@
 import { AccessTokenResultInterface, TokensGenerationService, UserTokenInterface } from 'lib';
+// @ts-ignore
 import { After, Before, Given } from 'cucumber';
 import * as _ from 'lodash';
-
 import { AbstractWorld } from '../abstract.world';
 import { v4 as uuid } from 'uuid';
 import { AuthStorage } from '../auth';

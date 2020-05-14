@@ -1,5 +1,6 @@
 import { getModelToken } from '@nestjs/mongoose';
 import { AssertionError } from 'chai';
+// @ts-ignore
 import { After, Before, Given, Then, When } from 'cucumber';
 import { Document, Model } from 'mongoose';
 import { AbstractWorld } from '../abstract.world';

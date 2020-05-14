@@ -1,6 +1,7 @@
 import { INestApplication, Logger, NestModule, Type } from '@nestjs/common';
 import { AbstractHttpAdapter } from '@nestjs/core';
 import { Test, TestingModule, TestingModuleBuilder } from '@nestjs/testing';
+// @ts-ignore
 import { HookScenarioResult } from 'cucumber';
 import * as fastify from 'fastify';
 

@@ -1,3 +1,4 @@
+// @ts-ignore
 import { After, Before, Given, Then } from 'cucumber';
 import { ContextInterface } from '../context.interface';
 import { SharedStorage } from '../storage';
