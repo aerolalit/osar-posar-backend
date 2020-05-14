@@ -1,17 +1,18 @@
 import { RefreshAuthGuard } from './../guards';
 import { RequestParser, AuthService } from '../services';
-import {
-  RequestFingerPrintInterface,
-  FastifyRequestWithIpInterface,
-  TokenResultInterface,
-  RefreshTokenPayloadInterface,
-  AccessTokenResultInterface,
-} from '../interfaces';
+import { RequestFingerPrintInterface, FastifyRequestWithIpInterface } from '../interfaces';
 import { LoginRequestDto } from '../dtos';
 import { INVALID_CREDENTIALS_MESSAGE, ACCESS_GRANTED } from '../constants/message';
 import { Controller, Post, HttpStatus, Body, Req, UseGuards, Get } from '@nestjs/common';
 import { ApiResponse, ApiTags } from '@nestjs/swagger';
-import { Roles, RolesEnum, User } from '../../../lib';
+import {
+  Roles,
+  RolesEnum,
+  User,
+  AccessTokenResultInterface,
+  TokenResultInterface,
+  RefreshTokenPayloadInterface,
+} from '../../../lib';
 
 @Controller('auth')
 @ApiTags('auth')

@@ -2,15 +2,15 @@ import { Injectable } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { classToPlain } from 'class-transformer';
 import {
+  UserTokenInterface,
+  AccessTokenResultInterface,
+  TokenResultInterface,
   AccessTokenParamsInterface,
   TokensParamsInterface,
-  TokenResultInterface,
-  AccessTokenResultInterface,
-} from './../interfaces';
-import { UserTokenInterface } from '../../../lib';
+} from '../interfaces';
 
 @Injectable()
-export class TokenGenerationService {
+export class TokensGenerationService {
   constructor(private readonly jwtService: JwtService) {}
 
   public async issueToken(params: AccessTokenParamsInterface): Promise<AccessTokenResultInterface>;

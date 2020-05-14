@@ -4,3 +4,8 @@ export * from './acl.interface';
 export * from './permission.interface';
 export * from './user-role.interface';
 export * from './user-token.interface';
+export * from './access-token.interface';
+export * from './access-token-params.interface';
+export * from './token-result.interface';
+export * from './refresh-token-payload.interface';
+export * from './tokens-params.interface';

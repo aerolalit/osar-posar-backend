@@ -1,6 +1,6 @@
 import { TokenService } from './../../auth/services';
-import { RequestFingerPrintInterface, TokenResultInterface } from './../../auth/interfaces';
-import { EventDispatcher } from './../../../lib';
+import { RequestFingerPrintInterface } from './../../auth/interfaces';
+import { EventDispatcher, TokenResultInterface } from './../../../lib';
 import { USER_REGISTRATION_EVENT } from './../constants';
 import { UserModel } from '../models';
 import { UserService } from './user.service';
