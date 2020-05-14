@@ -9,7 +9,7 @@ import { ConfigModule } from '@nestjs/config';
 import { DrivingLicenseModule } from './driving-licenses/driving-license.module';
 import { MapsModule } from './maps/maps.module';
 import { MediaModule } from './media/media.module';
-import { Module } from '@nestjs/common';
+import { Module, MiddlewareConsumer, NestModule } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { TempTokenModule } from './temp-tokens/temp-token.module';
 import { TicketModule } from './tickets/ticket-module';
@@ -44,4 +44,6 @@ import { environment } from './environments/environment';
     }),
   ],
 })
-export class AppModule {}
+export class AppModule implements NestModule {
+  public configure(): MiddlewareConsumer | void {}
+}
