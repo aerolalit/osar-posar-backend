@@ -1,3 +1,4 @@
+import { ConfigService } from '@nestjs/config';
 import { TwilioApiService } from './../../twilio/services';
 import { MobileNoVerificationTokenService } from './../services/mobile-no-verification-token.service';
 import { UserRegistrationEventInterface } from '../../users/interfaces';
@@ -10,15 +11,18 @@ export class UserRegistrationListner {
   constructor(
     private readonly mobileNoTokenService: MobileNoVerificationTokenService,
     private readonly twilioApiService: TwilioApiService,
+    private readonly configService: ConfigService,
   ) {}
 
   @EventListener(USER_REGISTRATION_EVENT)
   public async onUserRegistration(data: UserRegistrationEventInterface): Promise<void> {
     const plainToken: string = await this.mobileNoTokenService.generateToken(data.user);
-    await this.twilioApiService.send(
-      data.user.mobileNumber,
-      `Your osar-posar verification code: ${plainToken}`,
-    );
+    if (this.configService.get<boolean>('PRODUCTION_MODE')) {
+      await this.twilioApiService.send(
+        data.user.mobileNumber,
+        `Your osar-posar verification code: ${plainToken}`,
+      );
+    }
 
     console.log('Mobile Verification Token: ', plainToken);
   }
