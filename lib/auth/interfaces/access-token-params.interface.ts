@@ -1,4 +1,4 @@
-import { UserTokenInterface } from '../../../lib';
+import { UserTokenInterface } from './user-token.interface';
 export interface AccessTokenParamsInterface {
   accessToken: {
     expiresIn: number;

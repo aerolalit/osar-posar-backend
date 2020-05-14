@@ -17,13 +17,20 @@ import {
   Res,
 } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
-import { ParamModel, Roles, RolesEnum, UserTokenInterface, JwtAuthGuard, User } from '../../../lib';
+import {
+  ParamModel,
+  Roles,
+  RolesEnum,
+  UserTokenInterface,
+  JwtAuthGuard,
+  User,
+  TokenResultInterface,
+} from '../../../lib';
 import { UserSchemaName } from './../schemas';
 import { RequestParser } from './../../auth/services';
 import {
   FastifyRequestWithIpInterface,
   RequestFingerPrintInterface,
-  TokenResultInterface,
 } from './../../auth/interfaces';
 import { RegistrationService, UserService } from '../services';
 import { RegisterUserDto } from '../dtos';

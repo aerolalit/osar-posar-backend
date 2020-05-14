@@ -1,11 +1,11 @@
-import { JwtAuthService, JwtStrategy } from '../../lib';
+import { JwtAuthService, JwtStrategy, TokensGenerationService } from '../../lib';
 import { environment } from './../environments';
 import { RefreshStrategy } from './stratagies';
 import { RefreshTokenSchemaName, RefreshTokenSchema } from './schemas/refresh-token.schema';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Module, forwardRef } from '@nestjs/common';
 import { UserModule } from '../users/user.module';
-import { AuthService, TokenService, TokenGenerationService } from './services';
+import { AuthService, TokenService } from './services';
 import { AuthController } from './controllers';
 import { JwtModule } from '@nestjs/jwt';
 
@@ -28,7 +28,7 @@ import { JwtModule } from '@nestjs/jwt';
   providers: [
     AuthService,
     TokenService,
-    TokenGenerationService,
+    TokensGenerationService,
     JwtStrategy,
     RefreshStrategy,
     JwtAuthService,

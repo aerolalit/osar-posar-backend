@@ -1,9 +1,4 @@
-import {
-  RequestFingerPrintInterface,
-  RefreshTokenPayloadInterface,
-  TokenResultInterface,
-  AccessTokenResultInterface,
-} from '../interfaces';
+import { RequestFingerPrintInterface } from '../interfaces';
 import { INVALID_CREDENTIALS_MESSAGE } from '../constants/message';
 import { PasswordEncoder } from '../../users/tools';
 import { UserService } from '../../users/services';
@@ -12,6 +7,11 @@ import { LoginRequestDto } from '../dtos';
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { TokenService } from './token.service';
 import { RefreshTokenModel } from '../models';
+import {
+  TokenResultInterface,
+  AccessTokenResultInterface,
+  RefreshTokenPayloadInterface,
+} from 'lib';
 
 @Injectable()
 export class AuthService {

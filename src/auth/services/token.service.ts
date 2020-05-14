@@ -5,12 +5,8 @@ import {
 import { InjectModel } from '@nestjs/mongoose';
 import { Injectable, ForbiddenException } from '@nestjs/common';
 import { Model } from 'mongoose';
-import { TokenGenerationService } from './token-generation.service';
-import {
-  RequestFingerPrintInterface,
-  TokenResultInterface,
-  AccessTokenResultInterface,
-} from '../interfaces';
+import { TokensGenerationService, AccessTokenResultInterface, TokenResultInterface } from 'lib';
+import { RequestFingerPrintInterface } from '../interfaces';
 import { RefreshTokenModel, UserTokenModel } from '../models';
 import { UserModel } from '../../users/models';
 import { RefreshTokenSchemaName } from '../schemas';
@@ -21,7 +17,7 @@ export class TokenService {
   constructor(
     @InjectModel(RefreshTokenSchemaName)
     private readonly refreshTokenModel: Model<RefreshTokenModel>,
-    private readonly tokenGenerationService: TokenGenerationService,
+    private readonly tokensGenerationService: TokensGenerationService,
     private readonly configService: ConfigService,
   ) {}
 
@@ -50,7 +46,7 @@ export class TokenService {
 
     const userToken: UserTokenModel = UserTokenModel.fromUser(user);
 
-    return this.tokenGenerationService.issueToken({
+    return this.tokensGenerationService.issueToken({
       accessToken: {
         expiresIn: this.configService.get<number>('JWT_EXPIRES_IN') || DEFAULT_JWT_EXPIRES_IN,
         userModel: {
@@ -70,7 +66,7 @@ export class TokenService {
       parsedRequest,
     );
 
-    return this.tokenGenerationService.issueToken({
+    return this.tokensGenerationService.issueToken({
       accessToken: {
         expiresIn: this.configService.get<number>('JWT_EXPIRES_IN') || DEFAULT_JWT_EXPIRES_IN,
         userModel: {
