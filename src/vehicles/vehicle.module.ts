@@ -4,6 +4,7 @@ import { VehicleService } from './services';
 import { VehicleSchemaName, VehicleSchema } from './schemas';
 import { VehicleController } from './controllers';
 import { VehicleCreateVoter, VehicleDeleteVoter, VehicleUpdateVoter } from './voters';
+import { MediaModule } from 'src/media/media.module';
 
 @Module({
   controllers: [VehicleController],
@@ -15,6 +16,7 @@ import { VehicleCreateVoter, VehicleDeleteVoter, VehicleUpdateVoter } from './vo
         schema: VehicleSchema,
       },
     ]),
+    MediaModule,
   ],
   providers: [VehicleService, VehicleCreateVoter, VehicleDeleteVoter, VehicleUpdateVoter],
 })

@@ -13,7 +13,11 @@ import {
   UpdateVehicleDto,
   RecentLocationDto,
 } from './../dtos';
-import { VehicleInterface, VehiclePricingInterface } from '../interfaces';
+import {
+  VehicleInterface,
+  VehiclePricingInterface,
+  VehicleWithImagesInterface,
+} from '../interfaces';
 import { VehicleCreateVoter, VehicleUpdateVoter } from '../voters';
 
 @ApiTags('vehicles')
@@ -28,16 +32,18 @@ export class VehicleController extends AbstractController {
   @Roles(RolesEnum.user)
   public async gelAllVehicles(
     @ParamModel(':userId', UserSchemaName) user: UserModel,
-  ): Promise<VehicleInterface[]> {
-    return this.vehicleService.findAllByUserId(user.id);
+  ): Promise<VehicleWithImagesInterface[]> {
+    return this.vehicleService.populateVehiclesImages(
+      await this.vehicleService.findAllByUserId(user.id),
+    );
   }
 
   @Get(':id')
   @Roles(RolesEnum.user)
   public async findById(
     @ParamModel(':id', VehicleSchemaName) vehicle: VehicleModel,
-  ): Promise<VehicleInterface> {
-    return vehicle;
+  ): Promise<VehicleWithImagesInterface> {
+    return this.vehicleService.populateVehicleImages(vehicle);
   }
 
   @Post()

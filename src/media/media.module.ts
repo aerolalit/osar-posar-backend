@@ -7,7 +7,7 @@ import { S3Service, MediaService } from './services';
 
 @Module({
   controllers: [MediaController],
-  exports: [S3Service],
+  exports: [S3Service, MediaService],
   imports: [
     MongooseModule.forFeature([
       {

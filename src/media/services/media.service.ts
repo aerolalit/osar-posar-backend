@@ -20,11 +20,8 @@ export class MediaService {
       container,
       containerId,
     });
-    if (!media) {
-      throw new NotFoundException();
-    }
 
-    return media.keys;
+    return media ? media.keys : [];
   }
 
   public async addMedia(

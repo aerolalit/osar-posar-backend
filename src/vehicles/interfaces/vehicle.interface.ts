@@ -6,7 +6,10 @@ import {
   VehicleTypeEnum,
   GeoPointInterface,
 } from './../../../common';
-
+export interface VehicleWithImagesInterface extends VehicleInterface {
+  _id: string;
+  images: string[];
+}
 export interface VehicleInterface {
   brand?: string;
   capacity?: VehicleCapacityInterface;

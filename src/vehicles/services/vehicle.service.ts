@@ -13,13 +13,19 @@ import {
 } from './../dtos';
 import { VehicleModel } from './../models';
 import { VehicleSchemaName } from './../schemas';
-import { VehicleInterface, VehicelDistanceInterface, VehiclePricingInterface } from '../interfaces';
+import {
+  VehicelDistanceInterface,
+  VehiclePricingInterface,
+  VehicleWithImagesInterface,
+} from '../interfaces';
 import {
   VEHICLE_REGISTRATION_EVENT,
   VEHICLE_DELETED_EVENT,
   VEHICLE_DRIVER_UPDATED,
 } from '../constants';
 import { ONLINE_THRESHOLD_HOURS } from '../../calendars/constants';
+import { MediaService } from 'src/media/services';
+import { AWSContainerNameEnum } from 'src/media/enums';
 
 @Injectable()
 export class VehicleService {
@@ -27,9 +33,10 @@ export class VehicleService {
     @InjectModel(VehicleSchemaName)
     private readonly vehicleModel: Model<VehicleModel>,
     private readonly eventDispatcher: EventDispatcher,
+    private readonly mediaService: MediaService,
   ) {}
 
-  public async findAllByUserId(userId: string): Promise<VehicleInterface[]> {
+  public async findAllByUserId(userId: string): Promise<VehicleModel[]> {
     return this.vehicleModel.find({
       $or: [{ owner: userId }, { driver: userId }],
     });
@@ -84,6 +91,20 @@ export class VehicleService {
 
     return this.vehicleModel.findByIdAndDelete(vehicle.id);
   }
+
+  public async populateVehiclesImages(
+    vehicles: VehicleModel[],
+  ): Promise<VehicleWithImagesInterface[]> {
+    return Promise.all(vehicles.map(vehicle => this.populateVehicleImages(vehicle)));
+  }
+
+  public async populateVehicleImages(vehicle: VehicleModel): Promise<VehicleWithImagesInterface> {
+    return {
+      ...vehicle.toJSON(),
+      images: await this.mediaService.getKeys(AWSContainerNameEnum.VehicleImage, vehicle._id),
+    };
+  }
+
   /**
    *
    * @param vehicle
