@@ -12,7 +12,7 @@ export const RatingSchema: Schema = new Schema(
   {
     _id: { type: String, default: uuid },
     booking: { type: String, ref: BookingSchemaName, required: true },
-    overallStar: { type: String, max: 5, min: 0, required: true },
+    overallStar: { type: Number, max: 5, min: 0, required: true },
     receiver: { type: String, ref: UserSchemaName, required: true },
     receiverRole: { type: String, enum: Object.values(RatingReceiverRoleEnum) },
     review: { type: String, required: true },
