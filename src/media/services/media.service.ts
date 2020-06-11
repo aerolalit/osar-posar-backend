@@ -85,6 +85,7 @@ export class MediaService {
       response.set({
         'Content-disposition': 'attachment; filename=sme.png',
         'Content-length': data.ContentLength,
+        'Content-Type': 'image/jpeg',
       });
 
       response.end(data.Body);

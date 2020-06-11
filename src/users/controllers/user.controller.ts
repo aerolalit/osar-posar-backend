@@ -76,20 +76,27 @@ export class UserController {
 
   @Post(':id/profile-picture')
   @UseInterceptors(FileInterceptor('image'))
+  @Roles(RolesEnum.user)
+  @UseGuards(JwtAuthGuard)
   public async updateProfilePicture(
     @ParamModel(':id', UserSchemaName) user: UserModel,
     @UploadedFile() file: FileInterface,
   ): Promise<any> {
-    return this.s3Service.upload(`${AWSContainerNameEnum.ProfilePicture}/${user.id}`, file.buffer);
+    await this.s3Service.upload(
+      `${AWSContainerNameEnum.ProfilePicture}/${user.id}/default-picture`,
+      file.buffer,
+    );
   }
 
   @Get(':id/profile-picture')
+  @Roles(RolesEnum.anonymous)
+  @UseGuards(JwtAuthGuard)
   public async getProfilePicture(
     @ParamModel(':id', UserSchemaName) user: UserModel,
     @Res() response: any,
   ): Promise<any> {
     const data: GetObjectOutput = await this.s3Service.download(
-      `${AWSContainerNameEnum.ProfilePicture}/${user.id}`,
+      `${AWSContainerNameEnum.ProfilePicture}/${user.id}/default-picture`,
     );
     response.set({
       'Content-disposition': 'attachment; filename=sme.png',

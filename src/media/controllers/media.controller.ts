@@ -23,7 +23,7 @@ import { Roles, JwtAuthGuard, RolesEnum, AbstractController } from '../../../lib
 @Controller('media')
 @ApiTags('Media')
 @UseGuards(JwtAuthGuard)
-@Roles(RolesEnum.user)
+@Roles(RolesEnum.anonymous)
 export class MediaController extends AbstractController {
   constructor(private readonly mediaService: MediaService) {
     super();
