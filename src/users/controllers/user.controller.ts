@@ -15,6 +15,7 @@ import {
   UseInterceptors,
   UploadedFile,
   Res,
+  NotFoundException,
 } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import {
@@ -95,14 +96,17 @@ export class UserController {
     @ParamModel(':id', UserSchemaName) user: UserModel,
     @Res() response: any,
   ): Promise<any> {
-    const data: GetObjectOutput = await this.s3Service.download(
-      `${AWSContainerNameEnum.ProfilePicture}/${user.id}/default-picture`,
-    );
-    response.set({
-      'Content-disposition': 'attachment; filename=sme.png',
-      'Content-length': data.ContentLength,
-    });
-
-    response.end(data.Body);
+    try {
+      const data: GetObjectOutput = await this.s3Service.download(
+        `${AWSContainerNameEnum.ProfilePicture}/${user.id}/default-picture`,
+      );
+      response.set({
+        'Content-disposition': 'attachment; filename=sme.png',
+        'Content-length': data.ContentLength,
+      });
+      response.end(data.Body);
+    } catch (err) {
+      throw new NotFoundException('Image does not exist');
+    }
   }
 }

@@ -23,13 +23,13 @@ import { Roles, JwtAuthGuard, RolesEnum, AbstractController } from '../../../lib
 @Controller('media')
 @ApiTags('Media')
 @UseGuards(JwtAuthGuard)
-@Roles(RolesEnum.anonymous)
 export class MediaController extends AbstractController {
   constructor(private readonly mediaService: MediaService) {
     super();
   }
 
   @Get(':container/:containerId')
+  @Roles(RolesEnum.anonymous)
   public async getKeys(
     @Param('container') container: AWSContainerNameEnum,
     @Param('containerId') containerId: string,
@@ -42,6 +42,7 @@ export class MediaController extends AbstractController {
   }
 
   @Get(':container/:containerId/:key')
+  @Roles(RolesEnum.anonymous)
   public async getMedia(
     @Param('container') container: AWSContainerNameEnum,
     @Param('containerId') containerId: string,
@@ -55,6 +56,7 @@ export class MediaController extends AbstractController {
   }
 
   @Post(':container/:containerId')
+  @Roles(RolesEnum.user)
   @UseInterceptors(FileInterceptor('image'))
   public async createMedia(
     @Param('container') container: AWSContainerNameEnum,
@@ -79,6 +81,7 @@ export class MediaController extends AbstractController {
   }
 
   @Post(':container/:containerId/:key')
+  @Roles(RolesEnum.user)
   @UseInterceptors(FileInterceptor('image'))
   public async updateMedia(
     @Param('container') container: AWSContainerNameEnum,
@@ -105,6 +108,7 @@ export class MediaController extends AbstractController {
   }
 
   @Delete(':container/:containerId/:key')
+  @Roles(RolesEnum.user)
   public async deleteMedia(
     @Param('container') container: AWSContainerNameEnum,
     @Param('containerId') containerId: string,
