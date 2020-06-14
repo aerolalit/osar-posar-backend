@@ -16,6 +16,7 @@ import { TicketModule } from './tickets/ticket-module';
 import { UserModule } from './users/user.module';
 import { VehicleModule } from './vehicles/vehicle.module';
 import { environment } from './environments/environment';
+import { ChatModule } from './chats/chat.module';
 
 @Module({
   imports: [
@@ -23,6 +24,7 @@ import { environment } from './environments/environment';
     BookingRequestModule,
     MapsModule,
     AuthModule,
+    ChatModule,
     CalendarModule,
     JwtAuthModule,
     ConfigModule.forRoot({
