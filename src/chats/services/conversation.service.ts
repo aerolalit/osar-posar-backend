@@ -15,6 +15,25 @@ export class ConversationService {
     private readonly vehicleService: VehicleService,
   ) {}
 
+  public async findOne(
+    vehicleId: string,
+    ownerId: string,
+    customerId: string,
+  ): Promise<ConversationModel> {
+    return this.conversationModel.findOne({
+      vehicle: vehicleId,
+      owner: ownerId,
+      customer: customerId,
+    });
+  }
+
+  public async updateRecentMessage(
+    conversationId: string,
+    dto: { recentMessage: string },
+  ): Promise<ConversationModel> {
+    return this.conversationModel.findByIdAndUpdate(conversationId, dto, { new: true });
+  }
+
   public async create(
     vehicleId: string,
     ownerId: string,
@@ -24,6 +43,7 @@ export class ConversationService {
       vehicle: vehicleId,
       owner: ownerId,
       customer: customerId,
+      recentMessage: ' ',
     });
   }
 
@@ -61,7 +81,7 @@ export class ConversationService {
     conversations: ConversationResponseInterface[],
   ): Promise<ConversationResponseInterface[]> {
     const vehiclePromises: Promise<VehicleModel>[] = conversations.map(conversation =>
-      this.vehicleService.findById(conversation._id),
+      this.vehicleService.findById(conversation.vehicle),
     );
 
     const vehicles = await Promise.all(vehiclePromises);

@@ -13,6 +13,7 @@ import { ConversationController, MessageController } from './controllers';
 
 @Module({
   controllers: [ConversationController, MessageController],
+  exports: [MessageService, ConversationService],
   imports: [
     VehicleModule,
     MongooseModule.forFeature([

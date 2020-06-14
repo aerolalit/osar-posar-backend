@@ -9,6 +9,8 @@ import { Injectable, NotAcceptableException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { BookingModel } from '../models';
+import { ConversationService, MessageService } from 'src/chats/services';
+import { ConversationModel } from 'src/chats/models';
 
 @Injectable()
 export class BookingService {
@@ -18,21 +20,52 @@ export class BookingService {
     private readonly calendarService: CalendarService,
     private readonly vehicleService: VehicleService,
     private readonly transactionService: TransactionService,
+    private readonly conversationService: ConversationService,
+    private readonly messageService: MessageService,
   ) {}
 
   public async createRequest(
     dto: BookingRequestDto,
-    vehicleId: string,
+    vehicle: VehicleModel,
     customerId: string,
   ): Promise<BookingModel> {
-    const fare: number = await this.vehicleService.getFare(vehicleId, dto.journeyDistance);
+    const fare: number = await this.vehicleService.getFare(vehicle._id, dto.journeyDistance);
+
+    const booking = await this.bookingModel.findOne({
+      startTime: dto.startTime,
+      startPoint: dto.startPoint,
+      endPoint: dto.endPoint,
+      customer: customerId,
+      vehicle: vehicle._id,
+    });
+
+    if (booking) {
+      throw new NotAcceptableException('Booking request already registered.');
+    }
+
+    let conversation: ConversationModel = await this.conversationService.findOne(
+      vehicle._id,
+      vehicle.owner,
+      customerId,
+    );
+    if (!conversation) {
+      conversation = await this.conversationService.create(vehicle._id, vehicle.owner, customerId);
+    }
+
+    const message: string = 'Please check my Booking Request';
+
+    await this.messageService.create(conversation._id, message, customerId);
+
+    await this.conversationService.updateRecentMessage(conversation._id, {
+      recentMessage: message,
+    });
 
     return this.bookingModel.create({
       ...dto,
       customer: customerId,
       fare,
       status: BookingStatusEnum.Pending,
-      vehicle: vehicleId,
+      vehicle: vehicle._id,
     });
   }
 

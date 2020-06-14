@@ -2,7 +2,15 @@ import { Controller, Post, UseGuards, Req, Body, Get } from '@nestjs/common';
 import { FastifyRequest } from 'fastify';
 import { ApiTags } from '@nestjs/swagger';
 import { MessageService } from '../services';
-import { JwtAuthGuard, User, UserTokenInterface, AbstractController, ParamModel } from 'lib';
+import {
+  JwtAuthGuard,
+  User,
+  UserTokenInterface,
+  AbstractController,
+  ParamModel,
+  RolesEnum,
+  Roles,
+} from 'lib';
 import { MessageCreateVoter } from '../voters';
 import { ConversationSchemaName } from '../schemas';
 import { ConversationModel, MessageModel } from '../models';
@@ -17,6 +25,7 @@ export class MessageController extends AbstractController {
   }
 
   @Post(':conversationId')
+  @Roles(RolesEnum.user)
   public async createMessage(
     @ParamModel(':conversationId', ConversationSchemaName) conversation: ConversationModel,
     @Body() dto: MessageDto,
@@ -29,6 +38,7 @@ export class MessageController extends AbstractController {
   }
 
   @Get(':conversationId')
+  @Roles(RolesEnum.user)
   public async getMessages(
     @ParamModel(':conversationId', ConversationSchemaName) conversation: ConversationModel,
     @Req() request: FastifyRequest,

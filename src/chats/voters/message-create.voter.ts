@@ -2,6 +2,7 @@ import { UserInterface } from './../../users/interfaces';
 import { Injectable } from '@nestjs/common';
 import { Voter, AbstractVoter, AccessTokenPayload } from '../../../lib';
 import { ConversationModel } from '../models';
+import { ConversationInterface } from '../interfaces';
 
 @Voter()
 @Injectable()
@@ -32,7 +33,7 @@ export class MessageCreateVoter extends AbstractVoter {
     }
   }
 
-  private static isConversation(subject: any): subject is UserInterface {
+  private static isConversation(subject: any): subject is ConversationInterface {
     return subject.vehicle !== undefined && subject.customer !== undefined;
   }
 }
