@@ -14,7 +14,7 @@ export class MessageService {
 
   public async create(conversationId: string, message: string, senderId: string): Promise<void> {
     await this.messageModel.create({ conversation: conversationId, message, sender: senderId });
-    this.conversationModel.findByIdAndUpdate(conversationId, { recentMessage: message }); // do not wait for this
+    await this.conversationModel.findByIdAndUpdate(conversationId, { recentMessage: message });
   }
 
   public async getMessages(

@@ -1,4 +1,3 @@
-import { UserInterface } from './../../users/interfaces';
 import { Injectable } from '@nestjs/common';
 import { Voter, AbstractVoter, AccessTokenPayload } from '../../../lib';
 import { ConversationModel } from '../models';
