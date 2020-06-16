@@ -12,9 +12,19 @@ export class MessageService {
     private readonly conversationModel: Model<ConversationModel>,
   ) {}
 
-  public async create(conversationId: string, message: string, senderId: string): Promise<void> {
-    await this.messageModel.create({ conversation: conversationId, message, sender: senderId });
-    await this.conversationModel.findByIdAndUpdate(conversationId, { recentMessage: message });
+  public async create(
+    conversationId: string,
+    text: string,
+    senderId: string,
+    system: boolean = false,
+  ): Promise<void> {
+    await this.messageModel.create({
+      conversation: conversationId,
+      text,
+      sender: senderId,
+      system,
+    });
+    await this.conversationModel.findByIdAndUpdate(conversationId, { recentMessage: text });
   }
 
   public async getMessages(
@@ -24,6 +34,7 @@ export class MessageService {
   ): Promise<MessageModel[]> {
     return this.messageModel
       .find({ conversation: conversationId })
+      .sort({ createdAt: -1 })
       .limit(limit)
       .skip(skip);
   }

@@ -9,8 +9,9 @@ export const MessageSchema: Schema = new Schema(
   {
     _id: { type: String, required: true, default: uuid },
     conversation: { type: String, ref: ConversationSchemaName },
-    message: { type: String, required: true },
-    sender: { type: String, ref: UserSchemaName, required: true },
+    text: { type: String, required: true },
+    system: { type: Boolean, default: false },
+    sender: { type: String, ref: UserSchemaName },
   },
   {
     timestamps: {

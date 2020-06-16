@@ -52,7 +52,7 @@ export class ConversationService {
     limit: number = 10,
     skip: number = 0,
   ): Promise<ConversationResponseInterface[]> {
-    const conversations: ConversationResponseInterface[] = await this.conversationModel
+    const conversations: ConversationModel[] = await this.conversationModel
       .find({ customer: customerId })
       .sort({ updatedAt: -1 })
       .skip(skip)
@@ -66,7 +66,7 @@ export class ConversationService {
     limit: number = 10,
     skip: number = 0,
   ): Promise<any> {
-    const conversations: ConversationResponseInterface[] = await this.conversationModel
+    const conversations: ConversationModel[] = await this.conversationModel
       .find({
         vehicle: { $in: vehicleIds },
       })
@@ -78,7 +78,7 @@ export class ConversationService {
   }
 
   private async fillVehicleTitle(
-    conversations: ConversationResponseInterface[],
+    conversations: ConversationModel[],
   ): Promise<ConversationResponseInterface[]> {
     const vehiclePromises: Promise<VehicleModel>[] = conversations.map(conversation =>
       this.vehicleService.findById(conversation.vehicle),
@@ -86,12 +86,15 @@ export class ConversationService {
 
     const vehicles = await Promise.all(vehiclePromises);
 
-    conversations.forEach(conversation => {
-      conversation.vehicleTitle = vehicles.find(
-        vehicle => vehicle._id === conversation.vehicle,
-      ).name;
-    });
+    const conversationResponses: ConversationResponseInterface[] = conversations.map(conversation =>
+      conversation.toJSON(),
+    );
 
-    return conversations;
+    return conversationResponses.map(_conversation => {
+      return {
+        ..._conversation,
+        vehicleTitle: vehicles.find(vehicle => vehicle._id === _conversation.vehicle).name,
+      };
+    });
   }
 }

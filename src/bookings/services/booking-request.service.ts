@@ -52,9 +52,9 @@ export class BookingService {
       conversation = await this.conversationService.create(vehicle._id, vehicle.owner, customerId);
     }
 
-    const message: string = 'Please check my Booking Request';
+    const message: string = 'BOOKING_REQUEST';
 
-    await this.messageService.create(conversation._id, message, customerId);
+    await this.messageService.create(conversation._id, message, customerId, true);
 
     await this.conversationService.updateRecentMessage(conversation._id, {
       recentMessage: message,

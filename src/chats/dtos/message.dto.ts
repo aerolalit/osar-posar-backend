@@ -5,5 +5,5 @@ export class MessageDto {
   @ApiModelProperty()
   @IsString()
   @IsNotEmpty()
-  public message: string;
+  public text: string;
 }

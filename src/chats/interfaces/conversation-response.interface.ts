@@ -1,6 +1,6 @@
-import { MessageInterface } from './message.interface';
-import { ConversationModel } from '../models';
+import { ConversationInterface } from './conversation.interface';
 
-export interface ConversationResponseInterface extends ConversationModel {
+export interface ConversationResponseInterface extends ConversationInterface {
+  _id: string;
   vehicleTitle?: string;
 }

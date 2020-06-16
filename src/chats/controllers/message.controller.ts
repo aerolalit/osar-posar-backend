@@ -34,7 +34,7 @@ export class MessageController extends AbstractController {
   ): Promise<void> {
     await this.denyAccessUnlessGranted(MessageCreateVoter.CREATE, conversation, request);
 
-    return this.messageService.create(conversation._id, dto.message, userToken.id);
+    return this.messageService.create(conversation._id, dto.text, userToken.id);
   }
 
   @Get(':conversationId')
