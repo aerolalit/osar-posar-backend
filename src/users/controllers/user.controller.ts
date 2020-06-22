@@ -16,6 +16,7 @@ import {
   UploadedFile,
   Res,
   NotFoundException,
+  Patch,
 } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import {
@@ -26,6 +27,7 @@ import {
   JwtAuthGuard,
   User,
   TokenResultInterface,
+  AbstractController,
 } from '../../../lib';
 import { UserSchemaName } from './../schemas';
 import { RequestParser } from './../../auth/services';
@@ -34,18 +36,21 @@ import {
   RequestFingerPrintInterface,
 } from './../../auth/interfaces';
 import { RegistrationService, UserService } from '../services';
-import { RegisterUserDto } from '../dtos';
+import { RegisterUserDto, UpdateUserDto } from '../dtos';
 import { UserInterface } from '../interfaces';
 import { AWSContainerNameEnum } from '../../media/enums';
+import { UserUpdateVoter } from '../voters';
 
 @ApiTags('user')
 @Controller('user')
-export class UserController {
+export class UserController extends AbstractController {
   constructor(
     private readonly registrationService: RegistrationService,
     private readonly userService: UserService,
     private readonly s3Service: S3Service,
-  ) {}
+  ) {
+    super();
+  }
 
   @Post('register')
   @Roles(RolesEnum.anonymous)
@@ -66,6 +71,16 @@ export class UserController {
     return this.userService.findOneById(userToken.id);
   }
 
+  @Patch()
+  @Roles(RolesEnum.user)
+  @UseGuards(JwtAuthGuard)
+  public async updatePersoanalInfo(
+    @Body() dto: UpdateUserDto,
+    @User() userToken: UserTokenInterface,
+  ): Promise<UserInterface> {
+    return this.userService.updateById(userToken.id, dto);
+  }
+
   @Get(':id')
   @Roles(RolesEnum.user)
   @UseGuards(JwtAuthGuard)
@@ -81,10 +96,13 @@ export class UserController {
   @UseGuards(JwtAuthGuard)
   public async updateProfilePicture(
     @ParamModel(':id', UserSchemaName) user: UserModel,
+    @User() userToken: UserTokenInterface,
+    @Req() request: any,
     @UploadedFile() file: FileInterface,
   ): Promise<any> {
+    await this.denyAccessUnlessGranted(UserUpdateVoter.UPDATE, user, request);
     await this.s3Service.upload(
-      `${AWSContainerNameEnum.ProfilePicture}/${user.id}/default-picture`,
+      `${AWSContainerNameEnum.ProfilePicture}/${userToken.id}/default-picture`,
       file.buffer,
     );
   }
@@ -102,7 +120,6 @@ export class UserController {
       );
       response.set({
         'Content-disposition': 'attachment; filename=sme.png',
-        'Content-length': data.ContentLength,
       });
       response.end(data.Body);
     } catch (err) {

@@ -1,7 +1,14 @@
 import { Controller, Get, UseGuards } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { ConversationService } from '../services';
-import { User, AccessTokenPayload, UserTokenInterface, RolesEnum, Roles, JwtAuthGuard } from 'lib';
+import {
+  User,
+  AccessTokenPayload,
+  UserTokenInterface,
+  RolesEnum,
+  Roles,
+  JwtAuthGuard,
+} from '../../../lib';
 
 @Controller('conversations')
 @ApiTags('Conversations')

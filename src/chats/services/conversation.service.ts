@@ -4,7 +4,7 @@ import { Model } from 'mongoose';
 import { ConversationModel, MessageModel } from '../models';
 import { ConversationSchemaName, MessageSchemaName } from '../schemas';
 import { ConversationResponseInterface } from '../interfaces';
-import { VehicleService, VehicleModel } from 'src/vehicles';
+import { VehicleService, VehicleModel } from '../../../src/vehicles';
 
 @Injectable()
 export class ConversationService {

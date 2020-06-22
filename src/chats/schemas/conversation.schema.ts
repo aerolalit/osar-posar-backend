@@ -1,7 +1,7 @@
 import { Schema } from 'mongoose';
 import { v4 as uuid } from 'uuid';
-import { VehicleSchemaName } from 'src/vehicles';
-import { UserSchemaName } from 'src/users';
+import { VehicleSchemaName } from '../../../src/vehicles';
+import { UserSchemaName } from '../../../src/users';
 
 export const ConversationSchemaName: string = 'conversation';
 

@@ -1,4 +1,8 @@
-import { AccessTokenResultInterface, TokensGenerationService, UserTokenInterface } from 'lib';
+import {
+  AccessTokenResultInterface,
+  TokensGenerationService,
+  UserTokenInterface,
+} from '../../../lib';
 // @ts-ignore
 import { After, Before, Given } from 'cucumber';
 import * as _ from 'lodash';

@@ -9,8 +9,8 @@ import { Injectable, NotAcceptableException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { BookingModel } from '../models';
-import { ConversationService, MessageService } from 'src/chats/services';
-import { ConversationModel } from 'src/chats/models';
+import { ConversationService, MessageService } from '../../../src/chats/services';
+import { ConversationModel } from '../../../src/chats/models';
 
 @Injectable()
 export class BookingService {

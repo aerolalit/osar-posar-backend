@@ -20,6 +20,7 @@ import { AuthModule } from './../auth/auth.module';
 import { MediaModule } from './../media/media.module';
 import { MongooseModule } from '@nestjs/mongoose';
 import { VehicleEventListener } from './event-listeners';
+import { UserUpdateVoter } from './voters';
 
 @Module({
   controllers: [
@@ -52,6 +53,7 @@ import { VehicleEventListener } from './event-listeners';
     KycFamilyInfoService,
     KycPersonalInfoService,
     VehicleEventListener,
+    UserUpdateVoter,
   ],
 })
 export class UserModule {}

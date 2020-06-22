@@ -24,8 +24,8 @@ import {
   VEHICLE_DRIVER_UPDATED,
 } from '../constants';
 import { ONLINE_THRESHOLD_HOURS } from '../../calendars/constants';
-import { MediaService } from 'src/media/services';
-import { AWSContainerNameEnum } from 'src/media/enums';
+import { MediaService } from '../../../src/media/services';
+import { AWSContainerNameEnum } from '../../../src/media/enums';
 
 @Injectable()
 export class VehicleService {

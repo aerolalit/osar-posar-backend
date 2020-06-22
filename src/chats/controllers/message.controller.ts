@@ -10,7 +10,7 @@ import {
   ParamModel,
   RolesEnum,
   Roles,
-} from 'lib';
+} from '../../../lib';
 import { MessageCreateVoter } from '../voters';
 import { ConversationSchemaName } from '../schemas';
 import { ConversationModel, MessageModel } from '../models';

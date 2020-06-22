@@ -11,7 +11,7 @@ import {
   TokenResultInterface,
   AccessTokenResultInterface,
   RefreshTokenPayloadInterface,
-} from 'lib';
+} from '../../../lib';
 
 @Injectable()
 export class AuthService {

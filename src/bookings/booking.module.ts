@@ -8,7 +8,7 @@ import { BookingController, InboxController } from './controllers';
 import { CalendarModule } from '../calendars';
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
-import { ChatModule } from 'src/chats/chat.module';
+import { ChatModule } from '../../src/chats/chat.module';
 
 @Module({
   controllers: [BookingController, InboxController],

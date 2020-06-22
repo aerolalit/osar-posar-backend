@@ -1,5 +1,5 @@
 import { INestApplication, Logger } from '@nestjs/common';
-import { TokensGenerationService } from 'lib';
+import { TokensGenerationService } from '../../../lib';
 import { Response, SuperAgent, SuperAgentRequest } from 'superagent';
 import supertest from 'supertest';
 import * as path from 'path';

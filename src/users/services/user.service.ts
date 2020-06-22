@@ -1,7 +1,7 @@
 import { UserRoleInterface, PermissionInterface } from './../../../lib';
 import { VehicleModel } from './../../vehicles/models';
 import { Model } from 'mongoose';
-import { RegisterUserDto } from '../dtos';
+import { RegisterUserDto, UpdateUserDto } from '../dtos';
 import { UserModel } from '../models';
 import { UserSchemaName } from '../schemas';
 import { InjectModel } from '@nestjs/mongoose';
@@ -14,6 +14,10 @@ export class UserService {
 
   public async findOneById(userId: string): Promise<UserModel> {
     return this.userModel.findOne({ _id: userId });
+  }
+
+  public async updateById(userId: string, dto: UpdateUserDto): Promise<UserModel> {
+    return this.userModel.findByIdAndUpdate(userId, dto, { new: true });
   }
 
   public async findOneByMobileNumberOrEmail(

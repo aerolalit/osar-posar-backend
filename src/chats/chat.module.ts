@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { MessageService, ConversationService } from './services';
-import { VehicleModule } from 'src/vehicles';
+import { VehicleModule } from '../../src/vehicles';
 import { MongooseModule } from '@nestjs/mongoose';
 import {
   MessageSchemaName,
