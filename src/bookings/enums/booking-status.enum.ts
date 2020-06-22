@@ -8,5 +8,5 @@ export enum BookingStatusEnum {
   PickedUp = 'PICKED_UP',
   Completed = 'COMPLETED',
   NotPossible = 'NOT_POSSIBLE',
-  Expried = 'Expired',
+  Expried = 'EXPIRED',
 }

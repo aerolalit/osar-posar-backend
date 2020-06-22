@@ -24,7 +24,14 @@ export class MessageService {
       sender: senderId,
       system,
     });
-    await this.conversationModel.findByIdAndUpdate(conversationId, { recentMessage: text });
+    if (system) {
+      await this.conversationModel.findByIdAndUpdate(conversationId, {
+        recentMessage: text,
+        bookingStatus: text,
+      });
+    } else {
+      await this.conversationModel.findByIdAndUpdate(conversationId, { recentMessage: text });
+    }
   }
 
   public async getMessages(
