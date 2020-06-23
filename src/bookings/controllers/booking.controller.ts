@@ -70,7 +70,7 @@ export class BookingController extends AbstractController {
     dto.calcAndSetEndTime();
 
     if (await this.calendarService.isVehicleAvailable(vehicle, dto.startTime, dto.endTime)) {
-      return this.bookingService.createRequest(dto, vehicle.id, userToken.id);
+      return this.bookingService.createRequest(dto, vehicle, userToken.id);
     } else {
       throw new NotAcceptableException('Vehicle not available in the given time slot');
     }

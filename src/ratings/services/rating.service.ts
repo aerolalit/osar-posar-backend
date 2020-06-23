@@ -53,7 +53,6 @@ export class RatingService {
       booking: booking._id,
       receiverRole: RatingReceiverRoleEnum.User,
     }));
-    console.log(visibility);
 
     if (visibility) {
       await this.ratingModel.findOneAndUpdate(
