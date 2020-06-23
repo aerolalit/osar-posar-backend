@@ -1,5 +1,7 @@
+![Node.js CI](https://github.com/aerolalit/osar-posar-backend/workflows/Node.js%20CI/badge.svg)
 
 ## Description
+
 Osar-posar-backend app
 
 ## Installation
