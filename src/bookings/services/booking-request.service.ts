@@ -103,7 +103,7 @@ export class BookingService {
     }
 
     await this.calendarService.bookCalendar(bookingRequest);
-    await this.bookingModel.findByIdAndUpdate(bookingRequest._id, {
+    bookingRequest = await this.bookingModel.findByIdAndUpdate(bookingRequest._id, {
       status: BookingStatusEnum.Booked,
     });
 
