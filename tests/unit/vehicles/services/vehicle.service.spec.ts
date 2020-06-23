@@ -6,6 +6,7 @@ import chaiAsPromised from 'chai-as-promised';
 import sinon from 'sinon';
 import sinonChai from 'sinon-chai';
 import { Model } from 'mongoose';
+import { MediaService } from '../../../../src/media/services';
 
 chai.use(sinonChai);
 chai.use(chaiAsPromised);
@@ -16,12 +17,13 @@ describe('Vehicle Service', () => {
   let testService: VehicleService;
   let vehicleModel: Model<VehicleModel>;
   let eventDispatcher: EventDispatcher;
+  let mediaService: MediaService;
 
   before(() => {
     vehicleModel = {
       findById: (): any => {},
     } as any;
-    testService = new VehicleService(vehicleModel, eventDispatcher);
+    testService = new VehicleService(vehicleModel, eventDispatcher, mediaService);
   });
 
   beforeEach(() => {
