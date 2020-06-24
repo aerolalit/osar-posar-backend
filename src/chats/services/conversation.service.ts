@@ -1,6 +1,6 @@
 import { InjectModel } from '@nestjs/mongoose';
 import { Injectable } from '@nestjs/common';
-import { Model } from 'mongoose';
+import { Model, FilterQuery } from 'mongoose';
 import { ConversationModel, MessageModel } from '../models';
 import { ConversationSchemaName, MessageSchemaName } from '../schemas';
 import { ConversationResponseInterface } from '../interfaces';
@@ -25,6 +25,10 @@ export class ConversationService {
       owner: ownerId,
       customer: customerId,
     });
+  }
+
+  public async queryOne(conditions: FilterQuery<ConversationModel>): Promise<ConversationModel> {
+    return this.conversationModel.findOne(conditions);
   }
 
   public async updateRecentMessage(

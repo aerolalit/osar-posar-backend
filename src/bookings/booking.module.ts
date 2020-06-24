@@ -5,15 +5,16 @@ import { BookingSchema, BookingSchemaName } from './schemas';
 import { BookingService, InboxService } from './services';
 import { BookingBookVoter, BookingCancelVoter } from './voters';
 import { BookingController, InboxController } from './controllers';
-import { CalendarModule } from '../calendars';
-import { Module } from '@nestjs/common';
+import { CalendarModule } from '../calendars/calendar.module';
+import { Module, forwardRef } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { ChatModule } from '../../src/chats/chat.module';
 
 @Module({
   controllers: [BookingController, InboxController],
+  exports: [BookingService],
   imports: [
-    CalendarModule,
+    forwardRef(() => CalendarModule),
     ChatModule,
     TransactionModule,
     MapsModule,

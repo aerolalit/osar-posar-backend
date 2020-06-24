@@ -11,6 +11,7 @@ import { Model } from 'mongoose';
 import { BookingModel } from '../models';
 import { ConversationService, MessageService } from '../../../src/chats/services';
 import { ConversationModel } from '../../../src/chats/models';
+import { CalendarModel } from 'src/calendars/models';
 
 @Injectable()
 export class BookingService {
@@ -226,5 +227,30 @@ export class BookingService {
         $sort: { createdAt: 1 },
       },
     ]);
+  }
+
+  public async findBooking(vehicleId: string, calendar: CalendarModel): Promise<BookingModel> {
+    return this.bookingModel.findOne({
+      vehicle: vehicleId,
+      status: BookingStatusEnum.Booked,
+      $or: [
+        {
+          startTime: { $lte: calendar.startTime },
+          endTime: { $gte: calendar.endTime },
+        },
+        {
+          startTime: { $gte: calendar.startTime },
+          endTime: { $lte: calendar.endTime },
+        },
+        {
+          startTime: { $lte: calendar.startTime },
+          endTime: { $gt: calendar.startTime },
+        },
+        {
+          startTime: { $lt: calendar.endTime },
+          endTime: { $gte: calendar.endTime },
+        },
+      ],
+    });
   }
 }
