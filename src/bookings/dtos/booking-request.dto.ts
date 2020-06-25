@@ -12,6 +12,7 @@ import {
   IsNotEmptyObject,
   IsNumber,
   IsInt,
+  IsString,
 } from 'class-validator';
 import { Type, Transform } from 'class-transformer';
 
@@ -29,6 +30,10 @@ export class BookingRequestDto implements JourneyInterface {
   @IsNotEmptyObject()
   @Transform(GeoPointValidatorFunction)
   public startPoint: GeoPointInterface;
+
+  @ApiModelProperty()
+  @IsString()
+  public startPointAddress: string;
 
   @ApiModelProperty({ description: 'Load time in Seconds. Default value 30 mins.' })
   @IsOptional()
@@ -52,6 +57,10 @@ export class BookingRequestDto implements JourneyInterface {
   @IsNotEmptyObject()
   @Transform(GeoPointValidatorFunction)
   public endPoint: GeoPointInterface;
+
+  @ApiModelProperty()
+  @IsString()
+  public endPointAddress: string;
 
   public calcAndSetEndTime(): void {
     if (!this.startTime || !this.unloadTime || !this.loadTime || !this.journeyTime) {

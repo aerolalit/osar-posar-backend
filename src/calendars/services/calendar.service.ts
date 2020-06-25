@@ -176,8 +176,10 @@ export class CalendarService {
       entries.push({
         availability: AvailabilityTypeEnum.Booked,
         endPoint: br.endPoint,
+        endPointAddress: br.endPointAddress,
         endTime: br.endTime,
         startPoint: cf.startPoint,
+        startPointAddress: br.startPointAddress,
         startTime: garageLeavingTime,
       });
     } else {
@@ -191,8 +193,10 @@ export class CalendarService {
       entries.push({
         availability: AvailabilityTypeEnum.Booked,
         endPoint: br.endPoint,
+        endPointAddress: br.endPointAddress,
         endTime: br.endTime,
         startPoint: br.startPoint,
+        startPointAddress: br.startPointAddress,
         startTime: garageLeavingTime,
       });
     }

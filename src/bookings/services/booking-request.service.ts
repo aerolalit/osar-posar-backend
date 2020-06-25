@@ -53,7 +53,14 @@ export class BookingService {
       conversation = await this.conversationService.create(vehicle._id, vehicle.owner, customerId);
     }
 
-    await this.messageService.create(conversation._id, BookingStatusEnum.Pending, customerId, true);
+    const IS_SYSTEM_MSG: boolean = true;
+
+    await this.messageService.create(
+      conversation._id,
+      BookingStatusEnum.Pending,
+      customerId,
+      IS_SYSTEM_MSG,
+    );
 
     return this.bookingModel.create({
       ...dto,

@@ -12,11 +12,13 @@ export const BookingSchema: Schema = new Schema(
     _id: { type: String, default: uuid },
     customer: { type: String, required: true, ref: UserSchemaName },
     endPoint: { type: GeoPointSchema, required: true },
+    endPointAddress: { type: String, required: true },
     endTime: { type: Date },
     fare: { type: Number, required: true }, // in cents
     journeyTime: { type: Number, required: true },
     loadTime: { type: Number, required: true },
     startPoint: { type: GeoPointSchema, required: true },
+    startPointAddress: { type: String, required: true },
     startTime: { type: Date, required: true },
     status: {
       default: BookingStatusEnum.Pending,

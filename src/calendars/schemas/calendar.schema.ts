@@ -15,8 +15,10 @@ export const CalendarSchema: Schema = new Schema({
     type: String,
   },
   endPoint: { type: GeoPointSchema },
+  endPointAddress: { type: String },
   endTime: { type: Date, required: true },
   startPoint: { type: GeoPointSchema, required: true },
+  startPointAddress: { type: String },
   startTime: { type: Date, required: true },
   vehicle: { type: String, ref: VehicleSchemaName, required: true },
   vehicleType: {
