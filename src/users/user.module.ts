@@ -4,6 +4,7 @@ import {
   KycIdentityInfoController,
   KycPersonalInfoController,
   UserController,
+  KycController,
 } from './controllers';
 import {
   KycAddressInfoService,
@@ -12,6 +13,7 @@ import {
   KycPersonalInfoService,
   RegistrationService,
   UserService,
+  KycService,
 } from './services';
 import { KycSchema, KycSchemaName, UserSchema, UserSchemaName } from './schemas';
 import { Module, forwardRef } from '@nestjs/common';
@@ -25,6 +27,7 @@ import { UserUpdateVoter } from './voters';
 @Module({
   controllers: [
     UserController,
+    KycController,
     KycAddressInfoController,
     KycIdentityInfoController,
     KycFamilyInfoController,
@@ -48,6 +51,7 @@ import { UserUpdateVoter } from './voters';
   providers: [
     RegistrationService,
     UserService,
+    KycService,
     KycAddressInfoService,
     KycIdentityInfoService,
     KycFamilyInfoService,
