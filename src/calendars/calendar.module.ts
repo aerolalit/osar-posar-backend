@@ -7,7 +7,7 @@ import { Module, forwardRef } from '@nestjs/common';
 import { CalendarService, VehicleSearchService } from './services';
 import { CalendarSchemaName, CalendarSchema } from './schemas';
 import { BookingRequestModule } from '../../src/bookings';
-import { ChatModule } from 'src/chats/chat.module';
+import { ChatModule } from '../../src/chats/chat.module';
 
 @Module({
   controllers: [VehicleSearchController, CalendarController],

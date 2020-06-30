@@ -11,7 +11,7 @@ import { Model } from 'mongoose';
 import { BookingModel } from '../models';
 import { ConversationService, MessageService } from '../../../src/chats/services';
 import { ConversationModel } from '../../../src/chats/models';
-import { CalendarModel } from 'src/calendars/models';
+import { CalendarModel } from '../../calendars/models';
 
 @Injectable()
 export class BookingService {

@@ -1,4 +1,4 @@
-import { BookingStatusEnum } from 'src/bookings';
+import { BookingStatusEnum } from '../../bookings';
 
 export interface ConversationInterface {
   bookingStatus: BookingStatusEnum;

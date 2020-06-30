@@ -5,6 +5,7 @@ import {
   ApiModelProperty,
   ApiModelPropertyOptional,
 } from '@nestjs/swagger/dist/decorators/api-model-property.decorator';
+import { Type } from 'class-transformer';
 
 export class AddressInfoCreateDto implements AddressInfoInterface {
   @ApiModelPropertyOptional()
@@ -21,6 +22,7 @@ export class AddressInfoCreateDto implements AddressInfoInterface {
   public vdc: string;
 
   @ApiModelPropertyOptional()
+  @Type(() => Number)
   @IsNumber()
   @IsOptional()
   public ward?: number;

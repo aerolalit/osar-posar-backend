@@ -1,9 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { KycSchemaName } from 'src/users/schemas';
+import { KycSchemaName } from '../../schemas';
 import { Model } from 'mongoose';
-import { KycModel } from 'src/users/models';
-import { KycDto } from 'src/users/dtos/kyc-infos/kyc.dto';
+import { KycModel } from '../../models';
+import { KycDto } from '../../dtos/kyc-infos/kyc.dto';
 
 @Injectable()
 export class KycService {
@@ -20,7 +20,7 @@ export class KycService {
         ...dto,
         user: userId,
       },
-      { new: true },
+      { new: true, upsert: true },
     );
   }
 }

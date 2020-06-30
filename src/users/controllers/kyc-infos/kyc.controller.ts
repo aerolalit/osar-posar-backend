@@ -1,9 +1,9 @@
 import { ApiTags } from '@nestjs/swagger';
 import { Controller, Get, UseGuards, Patch, Body } from '@nestjs/common';
-import { KycService } from 'src/users/services';
-import { User, UserTokenInterface, JwtAuthGuard, Roles, RolesEnum } from 'lib';
-import { KycModel } from 'src/users/models';
-import { KycDto } from 'src/users/dtos/kyc-infos/kyc.dto';
+import { KycService } from '../../services';
+import { User, UserTokenInterface, JwtAuthGuard, Roles, RolesEnum } from '../../../../lib';
+import { KycModel } from '../../models';
+import { KycDto } from '../../dtos/kyc-infos/kyc.dto';
 
 @ApiTags('kyc')
 @Controller('kyc')

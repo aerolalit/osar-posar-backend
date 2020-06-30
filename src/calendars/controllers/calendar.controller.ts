@@ -15,8 +15,8 @@ import { ApiTags } from '@nestjs/swagger';
 import { CalendarSchemaName } from '../schemas';
 import { CalendarModel } from '../models';
 import { BookingModel, BookingService } from '../../../src/bookings';
-import { ConversationModel } from 'src/chats/models';
-import { ConversationService } from 'src/chats/services';
+import { ConversationModel } from '../../chats/models';
+import { ConversationService } from '../../chats/services';
 
 @Controller('calendar')
 @ApiTags('calendar')
