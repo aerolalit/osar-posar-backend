@@ -1,5 +1,4 @@
 import { VehiclePricingInterface } from './vehicle-pricing.interface';
-import { UserInterface } from './../../users/interfaces';
 import {
   LengthUnitEnum,
   WeightUnitEnum,
@@ -15,8 +14,11 @@ export interface VehicleInterface {
   capacity?: VehicleCapacityInterface;
   driver?: string;
   maxWeight?: VehicleMaxWeightInterface;
+  isActive: boolean;
   modelNo?: string;
   name: string;
+  subtitle?: string;
+  description?: string;
   owner: string;
   parkingLoc: GeoPointInterface;
   plateNumber: string;
@@ -26,13 +28,13 @@ export interface VehicleInterface {
 }
 
 interface VehicleCapacityInterface {
-  height: string;
-  length: string;
+  height: number;
+  length: number;
   unit: LengthUnitEnum;
-  width: string;
+  width: number;
 }
 
 interface VehicleMaxWeightInterface {
-  value: string; // TODO make it number
+  value: number;
   unit: WeightUnitEnum;
 }
