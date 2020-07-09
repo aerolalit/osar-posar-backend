@@ -18,6 +18,8 @@ export const VehicleSchema: Schema = new Schema(
     maxWeight: { type: VehicleMaxWeightSchema },
     modelNo: { type: String },
     name: { type: String, required: true },
+    subtitle: { type: String },
+    description: { type: String },
     owner: { type: String, required: true, ref: UserSchemaName },
     parkingLoc: { type: GeoPointSchema },
     plateNumber: { type: String, required: true },
@@ -28,6 +30,7 @@ export const VehicleSchema: Schema = new Schema(
       required: true,
       type: String,
     },
+    isPublished: { type: Boolean, default: false },
   },
   {
     timestamps: true,
@@ -36,9 +39,6 @@ export const VehicleSchema: Schema = new Schema(
 
 VehicleSchema.methods.toJSON = function(): any {
   const obj: any = this.toObject();
-  if (obj.pricing) {
-    delete obj.pricing;
-  }
   delete obj.createdAt;
   delete obj.updatedAt;
 

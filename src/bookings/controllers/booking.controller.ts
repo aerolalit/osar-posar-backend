@@ -21,6 +21,7 @@ import {
   UserRoleInterface,
   JwtAuthGuard,
   User,
+  AccessTokenPayload,
 } from '../../../lib';
 import { BookingBookVoter, BookingCancelVoter } from './../voters';
 import { BookingSchemaName } from './../schemas';
@@ -30,6 +31,7 @@ import { CalendarService } from '../../calendars/services';
 import { BookingRequestDto } from '../dtos';
 import { BookingService } from '../services';
 import { VehicleSchemaName } from '../../vehicles';
+import { UserSchemaName, UserModel } from '../../../src/users';
 
 @ApiTags('Booking / Requests')
 @Controller()
@@ -57,6 +59,15 @@ export class BookingController extends AbstractController {
     return this.bookingService.getBookings(Array.from(vehicleIds));
   }
 
+  @Get('bookings/customer/:customerId')
+  @Roles(RolesEnum.user)
+  public async getAllBookingofCustomer(
+    @User() userToken: AccessTokenPayload,
+    @ParamModel(':customerId', UserSchemaName) customer: UserModel,
+  ): Promise<BookingModel[]> {
+    return this.bookingService.getCustomerBooking(customer._id, userToken.getAllVehicleIds());
+  }
+
   @Post('vehicle/:vehicleId/request-booking')
   @Roles(RolesEnum.user)
   public async requestBooking(
@@ -77,7 +88,7 @@ export class BookingController extends AbstractController {
   }
 
   @Roles(RolesEnum.driver, RolesEnum.owner)
-  @Patch('vehicle/:vehicleId/decline-request/:bookingRequestId')
+  @Patch('vehicle/:vehicleId/decline/:bookingRequestId')
   public async declineRequest(
     @ParamModel({ _id: 'bookingRequestId', vehicle: ':vehicleId' }, BookingSchemaName)
     booking: BookingModel,
@@ -85,7 +96,7 @@ export class BookingController extends AbstractController {
     return this.bookingService.declineRequest(booking);
   }
 
-  @Patch('vehicle/:vehicleId/accept-request/:bookingRequestId')
+  @Patch('vehicle/:vehicleId/accept/:bookingRequestId')
   @Roles(RolesEnum.driver, RolesEnum.owner)
   public async acceptRequest(
     @ParamModel({ _id: 'bookingRequestId', vehicle: ':vehicleId' }, BookingSchemaName)

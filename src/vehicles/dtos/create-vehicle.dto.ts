@@ -1,4 +1,3 @@
-import { VehiclePricingDto } from './vehicle-pricing.dto';
 import { VehicleTypeEnum, GeoPointValidatorFunction, GeoPointInterface } from './../../../common';
 import { VehicleMaxWeightDto } from './vehicle-max-weight.dto';
 import { VehicleCapacityDto } from './vehicle-capacity.dto';
@@ -42,6 +41,16 @@ export class CreateVehicleDto {
   @ApiModelProperty()
   @IsString()
   public name: string;
+
+  @ApiModelPropertyOptional()
+  @IsString()
+  @IsOptional()
+  public subtitle?: string;
+
+  @ApiModelPropertyOptional()
+  @IsString()
+  @IsOptional()
+  public description?: string;
 
   @ApiModelProperty()
   @IsString()

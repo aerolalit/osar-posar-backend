@@ -34,6 +34,16 @@ export class UpdateVehicleDto {
   public name: string;
 
   @ApiModelPropertyOptional()
+  @IsString()
+  @IsOptional()
+  public subtitle?: string;
+
+  @ApiModelPropertyOptional()
+  @IsString()
+  @IsOptional()
+  public description?: string;
+
+  @ApiModelPropertyOptional()
   @IsOptional()
   @IsString()
   public plateNumber: string;

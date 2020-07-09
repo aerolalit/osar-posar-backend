@@ -63,7 +63,7 @@ export class VehicleController extends AbstractController {
   public async updatePrice(
     @ParamModel(':vehicleId', VehicleSchemaName) vehicle: VehicleModel,
     @Body() dto: VehiclePricingDto,
-  ): Promise<VehiclePricingInterface> {
+  ): Promise<VehicleInterface> {
     return this.vehicleService.updatePricing(vehicle, dto);
   }
 
