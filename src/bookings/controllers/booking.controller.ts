@@ -68,6 +68,15 @@ export class BookingController extends AbstractController {
     return this.bookingService.getCustomerBooking(customer._id, userToken.getAllVehicleIds());
   }
 
+  @Get('bookings/vehicle/:vehicleId')
+  @Roles(RolesEnum.user)
+  public async getAllBookingOfVehicle(
+    @User() userToken: UserTokenInterface,
+    @ParamModel(':vehcileId', VehicleSchemaName) vehicle: VehicleModel,
+  ): Promise<BookingModel[]> {
+    return this.bookingService.getCustomerBooking(userToken.id, [vehicle._id]);
+  }
+
   @Post('vehicle/:vehicleId/request-booking')
   @Roles(RolesEnum.user)
   public async requestBooking(
