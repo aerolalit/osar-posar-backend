@@ -3,5 +3,5 @@ import { IsPricing } from '../validators';
 
 export class VehiclePricingDto {
   @IsPricing(PriceByDistanceUnitEnum)
-  public distance: [number, number, PriceByDistanceUnitEnum];
+  public distance: Array<[number, number, PriceByDistanceUnitEnum]>;
 }

@@ -39,9 +39,6 @@ export const VehicleSchema: Schema = new Schema(
 
 VehicleSchema.methods.toJSON = function(): any {
   const obj: any = this.toObject();
-  if (obj.pricing) {
-    delete obj.pricing;
-  }
   delete obj.createdAt;
   delete obj.updatedAt;
 

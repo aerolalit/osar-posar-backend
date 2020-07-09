@@ -25,6 +25,15 @@ export class BookingService {
     private readonly messageService: MessageService,
   ) {}
 
+  public async getCustomerBooking(
+    customerId: string,
+    vehicleIds: string[],
+  ): Promise<BookingModel[]> {
+    return this.bookingModel
+      .find({ customer: customerId, vehicle: { $in: vehicleIds } })
+      .sort({ updatedAt: -1 });
+  }
+
   public async createRequest(
     dto: BookingRequestDto,
     vehicle: VehicleModel,

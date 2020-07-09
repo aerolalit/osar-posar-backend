@@ -17,6 +17,7 @@ import {
   VehicelDistanceInterface,
   VehiclePricingInterface,
   VehicleWithImagesInterface,
+  VehicleInterface,
 } from '../interfaces';
 import {
   VEHICLE_REGISTRATION_EVENT,
@@ -60,9 +61,8 @@ export class VehicleService {
   public async updatePricing(
     vehicle: VehicleModel,
     dto: VehiclePricingDto,
-  ): Promise<VehiclePricingInterface> {
-    return (await this.vehicleModel.findByIdAndUpdate(vehicle._id, { pricing: dto }, { new: true }))
-      .pricing;
+  ): Promise<VehicleInterface> {
+    return this.vehicleModel.findByIdAndUpdate(vehicle._id, { pricing: dto }, { new: true });
   }
 
   public async update(vehicleId: string, dto: UpdateVehicleDto): Promise<VehicleModel> {
@@ -113,7 +113,7 @@ export class VehicleService {
    * @returns number in cents
    */
   public async getFare(vehicleId: string, distance: number): Promise<number> {
-    const totDistInKm: number = distance / 1000;
+    const distanceInKm: number = distance / 1000;
     let fare: number = 0;
     let vehicle: VehicleModel;
     let pricing: Array<[number, number, string]>;
@@ -124,25 +124,31 @@ export class VehicleService {
       return fare;
     }
 
+    return this.calculateFare(pricing, distanceInKm);
+  }
+
+  public calculateFare(pricing: Array<[number, number, string]>, distance): number {
+    let fare: number = 0;
+
     for (let i: number = 0; i < pricing.length; i++) {
-      if (i !== 0 && totDistInKm > pricing[i - 1][0]) {
+      if (i !== 0 && distance > pricing[i - 1][0]) {
         if (pricing[i - 1][2] === PriceByDistanceUnitEnum.Flat) {
           fare += pricing[i - 1][1];
         } else if (pricing[i - 1][2] === PriceByDistanceUnitEnum.PerKm) {
           const dist: number = Math.min(
             pricing[i][0] - pricing[i - 1][0],
-            totDistInKm - pricing[i - 1][0],
+            distance - pricing[i - 1][0],
           );
           fare += dist * pricing[i - 1][1];
         }
       }
     }
     const plast: [number, number, string] = pricing[pricing.length - 1];
-    if (totDistInKm > plast[0]) {
+    if (distance > plast[0]) {
       if (plast[2] === PriceByDistanceUnitEnum.Flat) {
         fare += plast[1];
       } else if (plast[2] === PriceByDistanceUnitEnum.PerKm) {
-        const dist: number = totDistInKm - plast[0];
+        const dist: number = distance - plast[0];
         fare += dist * plast[1];
       }
     }
