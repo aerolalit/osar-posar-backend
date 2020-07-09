@@ -31,8 +31,7 @@ import { CalendarService } from '../../calendars/services';
 import { BookingRequestDto } from '../dtos';
 import { BookingService } from '../services';
 import { VehicleSchemaName } from '../../vehicles';
-import { UserTokenModel } from 'src/auth';
-import { UserSchemaName, UserModel } from 'src/users';
+import { UserSchemaName, UserModel } from '../../../src/users';
 
 @ApiTags('Booking / Requests')
 @Controller()
