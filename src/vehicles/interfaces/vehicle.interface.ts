@@ -25,6 +25,8 @@ export interface VehicleInterface {
   pricing?: VehiclePricingInterface;
   recentLoc?: GeoPointInterface;
   vehicleType: VehicleTypeEnum;
+  createdAt: Date;
+  updateAt: Date;
 }
 
 interface VehicleCapacityInterface {
