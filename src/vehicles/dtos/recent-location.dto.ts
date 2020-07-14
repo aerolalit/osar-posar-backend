@@ -11,9 +11,4 @@ export class RecentLocationDto {
   @IsNotEmptyObject()
   @Transform(GeoPointValidatorFunction)
   public recentLoc: GeoPointInterface;
-
-  @ApiModelPropertyOptional()
-  @IsOptional()
-  @IsString()
-  public parkingLocAddress: string;
 }
