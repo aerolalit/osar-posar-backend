@@ -22,6 +22,7 @@ export const VehicleSchema: Schema = new Schema(
     description: { type: String },
     owner: { type: String, required: true, ref: UserSchemaName },
     parkingLoc: { type: GeoPointSchema },
+    parkingLocAddress: { type: String },
     plateNumber: { type: String, required: true },
     pricing: VehilePricingSchema,
     recentLoc: { type: GeoPointSchema },

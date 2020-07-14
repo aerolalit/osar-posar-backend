@@ -21,6 +21,7 @@ export interface VehicleInterface {
   description?: string;
   owner: string;
   parkingLoc: GeoPointInterface;
+  parkingLocAddress?: string;
   plateNumber: string;
   pricing?: VehiclePricingInterface;
   recentLoc?: GeoPointInterface;

@@ -15,7 +15,6 @@ import { VehicleModel } from './../models';
 import { VehicleSchemaName } from './../schemas';
 import {
   VehicelDistanceInterface,
-  VehiclePricingInterface,
   VehicleWithImagesInterface,
   VehicleInterface,
 } from '../interfaces';

@@ -65,4 +65,9 @@ export class CreateVehicleDto {
   @IsNotEmptyObject()
   @Transform(GeoPointValidatorFunction)
   public parkingLoc: GeoPointInterface;
+
+  @ApiModelPropertyOptional()
+  @IsOptional()
+  @IsString()
+  public parkingLocAddress: string;
 }
