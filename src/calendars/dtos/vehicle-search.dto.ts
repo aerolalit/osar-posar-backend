@@ -20,6 +20,7 @@ export class VehicleSearchDto {
   public endTime: Date;
 
   @ApiModelProperty()
+  @IsOptional()
   @IsEnum(VehicleTypeEnum)
   public vehicleType: VehicleTypeEnum;
 

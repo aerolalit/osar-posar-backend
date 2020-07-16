@@ -1,6 +1,7 @@
 import { VehicleTypeEnum } from './../../../common';
 import { AvailabilityTypeEnum } from '../enums';
 import { Injectable } from '@nestjs/common';
+import { VehicleType } from '@googlemaps/google-maps-services-js';
 
 @Injectable()
 export class CalendarQuery {
@@ -8,6 +9,8 @@ export class CalendarQuery {
     dto: { startTime: Date; endTime: Date; vehicleType: VehicleTypeEnum },
     vehicleIds?: string[],
   ): any {
+    const vehicleTypeQuery = dto.vehicleType ? { vehicleType: dto.vehicleType } : {};
+
     return {
       $or: [
         {
@@ -31,7 +34,7 @@ export class CalendarQuery {
           },
           startTime: { $lt: dto.startTime },
           vehicle: vehicleIds ? { $in: vehicleIds } : { $exists: true },
-          vehicleType: dto.vehicleType,
+          ...vehicleTypeQuery,
         },
       ],
     };
