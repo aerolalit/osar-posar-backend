@@ -17,10 +17,10 @@ export class UserRegistrationListner {
   @EventListener(USER_REGISTRATION_EVENT)
   public async onUserRegistration(data: UserRegistrationEventInterface): Promise<void> {
     const plainToken: string = await this.mobileNoTokenService.generateToken(data.user);
-    if (this.configService.get<boolean>('PRODUCTION_MODE')) {
+    if (this.configService.get<string>('PRODUCTION_MODE') === 'true') {
       await this.twilioApiService.send(
         data.user.mobileNumber,
-        `Your osar-posar verification code: ${plainToken}`,
+        `Your osar-posar verification code: ${plainToken}. Don't share this code with anyone.`,
       );
     }
 

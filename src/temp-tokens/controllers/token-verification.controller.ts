@@ -16,8 +16,7 @@ export class TokenVerificationController {
   public async verify(
     @Body() dto: VerifyTempTokenDto,
     @User() userToken: UserTokenInterface,
-    @Req() req: any,
-  ): Promise<void> {
-    await this.mobileTokenService.verifyToken(userToken.id, dto);
+  ): Promise<any> {
+    return this.mobileTokenService.verifyToken(userToken.id, dto);
   }
 }
