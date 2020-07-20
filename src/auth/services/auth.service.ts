@@ -11,13 +11,16 @@ import {
   TokenResultInterface,
   AccessTokenResultInterface,
   RefreshTokenPayloadInterface,
+  EventDispatcher,
 } from '../../../lib';
+import { LOGIN_SUCCESS_EVENT } from '../constants';
 
 @Injectable()
 export class AuthService {
   constructor(
     private readonly userService: UserService,
     private readonly tokenService: TokenService,
+    private readonly eventDispatcher: EventDispatcher,
   ) {}
 
   public async handleLoginRequest(
@@ -31,6 +34,8 @@ export class AuthService {
     if (!user || !PasswordEncoder.isPasswordValid(dto.plainPassword, user.salt, user.password)) {
       throw new UnauthorizedException(INVALID_CREDENTIALS_MESSAGE);
     }
+
+    await this.eventDispatcher.dispatch(LOGIN_SUCCESS_EVENT, { user: user });
 
     return this.tokenService.issueToken(user, parsedRequest);
   }

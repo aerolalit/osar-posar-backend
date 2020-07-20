@@ -1,1 +1,1 @@
-export * from './user-registeration.listener';
+export * from './user-events.listener';

@@ -3,7 +3,7 @@ import { UserModule } from './../users/user.module';
 import { TokenVerificationController } from './controllers/token-verification.controller';
 import { TempTokenSchema, TempTokenSchemaName } from './schemas';
 import { MongooseModule } from '@nestjs/mongoose';
-import { UserRegistrationListner } from './event-listeners';
+import { UserEventsListner } from './event-listeners';
 import { Module } from '@nestjs/common';
 import { MobileNoVerificationTokenService } from './services';
 
@@ -19,6 +19,6 @@ import { MobileNoVerificationTokenService } from './services';
       },
     ]),
   ],
-  providers: [UserRegistrationListner, MobileNoVerificationTokenService],
+  providers: [UserEventsListner, MobileNoVerificationTokenService],
 })
 export class TempTokenModule {}
