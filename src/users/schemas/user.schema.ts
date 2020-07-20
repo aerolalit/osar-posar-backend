@@ -8,7 +8,7 @@ export const UserSchema: Schema = new Schema(
   {
     _id: { type: String, default: uuid },
     dob: { type: Date, required: true },
-    email: { type: String, unique: true },
+    email: { type: String, index: true, unique: true, sparse: true },
     firstName: { type: String, required: true },
     isEmailVerified: { type: Boolean, default: false },
     isMobileVerified: { type: Boolean, default: false },

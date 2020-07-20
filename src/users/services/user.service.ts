@@ -34,9 +34,11 @@ export class UserService {
   }
 
   public async create(dto: RegisterUserDto): Promise<UserModel> {
+    const email = dto.email ? { email: dto.email } : {};
+
     const user: UserModel = await this.userModel.create({
+      ...email,
       dob: dto.dob,
-      email: dto.email,
       firstName: dto.firstName,
       lastName: dto.lastName,
       mobileNumber: dto.mobileNumber,

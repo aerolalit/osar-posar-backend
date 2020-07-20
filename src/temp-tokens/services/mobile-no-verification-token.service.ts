@@ -23,14 +23,14 @@ export class MobileNoVerificationTokenService extends TempTokenBaseService {
   ) {
     super(tempTokenModel);
   }
-  public async verifyToken(userId: string, dto: VerifyTempTokenDto): Promise<void> {
+  public async verifyToken(userId: string, dto: VerifyTempTokenDto): Promise<any> {
     const validToken: TempTokenModel = await this.getTokenIfValid(userId, dto);
 
     if (validToken) {
       await this.userService.markMobileNumberVerified(userId);
       await this.deleteById(validToken.id);
 
-      return;
+      return {};
     }
     throw new BadRequestException(INVALID_OR_EXPRIED_TOKEN);
   }
