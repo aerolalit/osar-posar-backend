@@ -77,7 +77,7 @@ export class MediaController extends AbstractController {
       request,
     );
 
-    await this.mediaService.addMedia(container, containerId, file.originalname, file.buffer);
+    return this.mediaService.addMedia(container, containerId, file.originalname, file.buffer);
   }
 
   @Post(':container/:containerId/:key')
@@ -104,7 +104,7 @@ export class MediaController extends AbstractController {
       request,
     );
 
-    await this.mediaService.addMedia(container, containerId, key, file.buffer);
+    return this.mediaService.addMedia(container, containerId, key, file.buffer);
   }
 
   @Delete(':container/:containerId/:key')
@@ -129,6 +129,6 @@ export class MediaController extends AbstractController {
       request,
     );
 
-    await this.mediaService.deleteMedia(container, containerId, key);
+    return this.mediaService.deleteMedia(container, containerId, key);
   }
 }

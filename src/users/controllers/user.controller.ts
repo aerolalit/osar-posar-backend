@@ -101,7 +101,8 @@ export class UserController extends AbstractController {
     @UploadedFile() file: FileInterface,
   ): Promise<any> {
     await this.denyAccessUnlessGranted(UserUpdateVoter.UPDATE, user, request);
-    await this.s3Service.upload(
+
+    return this.s3Service.upload(
       `${AWSContainerNameEnum.ProfilePicture}/${userToken.id}/default-picture`,
       file.buffer,
     );
@@ -119,7 +120,7 @@ export class UserController extends AbstractController {
         `${AWSContainerNameEnum.ProfilePicture}/${user.id}/default-picture`,
       );
       response.set({
-        'Content-disposition': 'attachment; filename=sme.png',
+        'Content-disposition': 'attachment; filename=image.png',
       });
       response.end(data.Body);
     } catch (err) {

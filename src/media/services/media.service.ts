@@ -46,7 +46,8 @@ export class MediaService {
       media.save();
     }
 
-    return this.s3Service.upload(container + '/' + containerId + '/' + key, fileBuffer);
+    await this.s3Service.upload(container + '/' + containerId + '/' + key, fileBuffer);
+    return { _id: containerId, images: media.keys };
   }
 
   public async deleteMedia(
@@ -71,6 +72,7 @@ export class MediaService {
 
     media.keys = media.keys.filter((_key: string): boolean => key !== _key);
     media.save();
+    return { _id: containerId, images: media.keys };
   }
 
   public async getMedia(
