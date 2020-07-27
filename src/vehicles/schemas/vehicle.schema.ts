@@ -6,6 +6,7 @@ import { v4 as uuid } from 'uuid';
 import { UserSchemaName } from './../../users/schemas';
 import { VehicleMaxWeightSchema } from './vehicle-max-weight.schema';
 import { VehicleCapacitySchema } from './vehicle-capacity.schema';
+import { VehicleStatusEnum } from '../enums';
 
 export const VehicleSchemaName: string = 'vehicle';
 
@@ -31,12 +32,19 @@ export const VehicleSchema: Schema = new Schema(
       required: true,
       type: String,
     },
-    isPublished: { type: Boolean, default: false },
+    status: {
+      type: String,
+      default: VehicleStatusEnum.UnListed,
+      enum: Object.values(VehicleStatusEnum),
+    },
   },
   {
     timestamps: true,
   },
-).index({ parkingLoc: '2dsphere' });
+)
+  .index({ parkingLoc: '2dsphere' })
+  .index({ recentLoc: '2dsphere' })
+  .index({ status: 1 });
 
 VehicleSchema.methods.toJSON = function(): any {
   const obj: any = this.toObject();

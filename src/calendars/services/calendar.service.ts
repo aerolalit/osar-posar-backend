@@ -50,7 +50,7 @@ export class CalendarService {
           [vehicle.id],
         ),
       },
-      ...CalendarQuery.filterBlockedOrBookedVehicles(),
+      ...CalendarQuery.filterBlockedOrBookedOrUnlistedVehicles(),
     ]);
 
     return !!calendarEntries.length;

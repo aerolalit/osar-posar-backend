@@ -41,7 +41,7 @@ export class VehicleSearchService {
             spherical: true,
           },
         },
-        ...CalendarQuery.filterBlockedOrBookedVehicles(),
+        ...CalendarQuery.filterBlockedOrBookedOrUnlistedVehicles(),
         {
           $sort: { distance: 1 },
         },
@@ -79,7 +79,7 @@ export class VehicleSearchService {
       {
         $match: CalendarQuery.getVehicleCalendarsOverTimeSlot(dto, vehicleIds),
       },
-      ...CalendarQuery.filterBlockedOrBookedVehicles(),
+      ...CalendarQuery.filterBlockedOrBookedOrUnlistedVehicles(),
     ]);
 
     for (const result of results) {

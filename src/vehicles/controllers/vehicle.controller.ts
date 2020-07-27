@@ -19,6 +19,7 @@ import {
   VehicleWithImagesInterface,
 } from '../interfaces';
 import { VehicleCreateVoter, VehicleUpdateVoter } from '../voters';
+import { VehicleStatusEnum } from '../enums';
 
 @ApiTags('vehicles')
 @Controller('user/:userId/vehicles')
@@ -102,6 +103,22 @@ export class VehicleController extends AbstractController {
     @ParamModel(':userId', UserSchemaName) user: UserModel,
   ): Promise<VehicleInterface> {
     return this.vehicleService.updateDriver(vehicle, user.id);
+  }
+
+  @Patch(':vehicleId/list')
+  @Roles(RolesEnum.owner, RolesEnum.driver)
+  public async ListVehicle(
+    @ParamModel(':vehicleId', VehicleSchemaName) vehicle: VehicleModel,
+  ): Promise<VehicleInterface> {
+    return this.vehicleService.updateStatus(vehicle, VehicleStatusEnum.Listed);
+  }
+
+  @Patch(':vehicleId/unlist')
+  @Roles(RolesEnum.owner, RolesEnum.driver)
+  public async unListVehicle(
+    @ParamModel(':vehicleId', VehicleSchemaName) vehicle: VehicleModel,
+  ): Promise<VehicleInterface> {
+    return this.vehicleService.updateStatus(vehicle, VehicleStatusEnum.UnListed);
   }
 
   @Post(':vehicleId/recent-location')

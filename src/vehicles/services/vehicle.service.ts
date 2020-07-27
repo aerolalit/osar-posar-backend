@@ -1,4 +1,4 @@
-import { PriceByDistanceUnitEnum } from './../enums';
+import { PriceByDistanceUnitEnum, VehicleStatusEnum } from './../enums';
 import { VehicleSearchDto } from './../../calendars/dtos';
 import { EventDispatcher } from './../../../lib';
 import { Injectable } from '@nestjs/common';
@@ -83,6 +83,13 @@ export class VehicleService {
     await this.eventDispatcher.dispatch(VEHICLE_DRIVER_UPDATED, vehicle);
 
     return vehicle;
+  }
+
+  public async updateStatus(
+    vehicle: VehicleModel,
+    status: VehicleStatusEnum,
+  ): Promise<VehicleModel> {
+    return this.vehicleModel.findByIdAndUpdate(vehicle._id, { status }, { new: true });
   }
 
   public async delete(vehicle: VehicleModel): Promise<VehicleModel> {

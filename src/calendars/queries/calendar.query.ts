@@ -2,6 +2,7 @@ import { VehicleTypeEnum } from './../../../common';
 import { AvailabilityTypeEnum } from '../enums';
 import { Injectable } from '@nestjs/common';
 import { VehicleType } from '@googlemaps/google-maps-services-js';
+import { VehicleStatusEnum, VehicleSchemaName } from 'src/vehicles';
 
 @Injectable()
 export class CalendarQuery {
@@ -40,7 +41,7 @@ export class CalendarQuery {
     };
   }
 
-  public static filterBlockedOrBookedVehicles(): any {
+  public static filterBlockedOrBookedOrUnlistedVehicles(): any {
     return [
       {
         $group: {
@@ -54,15 +55,23 @@ export class CalendarQuery {
         },
       },
       {
+        $lookup: {
+          from: 'vehicles',
+          localField: 'vehicle',
+          foreignField: '_id',
+          as: 'vehicle_doc',
+        },
+      },
+      {
         $match: {
           availabilities: {
             $nin: [AvailabilityTypeEnum.Booked, AvailabilityTypeEnum.Blocked],
           },
+          'vehicle_doc.status': VehicleStatusEnum.Listed,
         },
       },
       {
         $project: {
-          _id: false,
           availability: true,
           distance: true,
           startPoint: true,

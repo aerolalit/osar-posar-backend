@@ -5,6 +5,7 @@ import {
   VehicleTypeEnum,
   GeoPointInterface,
 } from './../../../common';
+import { VehicleStatusEnum } from '../enums';
 export interface VehicleWithImagesInterface extends VehicleInterface {
   _id: string;
   images: string[];
@@ -14,7 +15,6 @@ export interface VehicleInterface {
   capacity?: VehicleCapacityInterface;
   driver?: string;
   maxWeight?: VehicleMaxWeightInterface;
-  isActive: boolean;
   modelNo?: string;
   name: string;
   subtitle?: string;
@@ -26,6 +26,7 @@ export interface VehicleInterface {
   pricing?: VehiclePricingInterface;
   recentLoc?: GeoPointInterface;
   vehicleType: VehicleTypeEnum;
+  status: VehicleStatusEnum;
   createdAt: Date;
   updateAt: Date;
 }
