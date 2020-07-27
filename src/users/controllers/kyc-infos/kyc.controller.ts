@@ -14,7 +14,7 @@ export class KycController {
 
   @Get()
   public async getKyc(@User() user: UserTokenInterface): Promise<KycModel> {
-    return this.kycService.get(user.id);
+    return (await this.kycService.get(user.id)) || ({} as KycModel);
   }
 
   @Patch()

@@ -30,13 +30,13 @@ export class MediaService {
     key: string,
     fileBuffer: Buffer,
   ): Promise<any> {
-    const media: MediaModel = await this.mediaModel.findOne({
+    let media: MediaModel = await this.mediaModel.findOne({
       container,
       containerId,
     });
 
     if (!media) {
-      await this.mediaModel.create({
+      media = await this.mediaModel.create({
         container,
         containerId,
         keys: [key],
