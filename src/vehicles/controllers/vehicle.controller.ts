@@ -53,10 +53,12 @@ export class VehicleController extends AbstractController {
     @ParamModel(':userId', UserSchemaName) user: UserModel,
     @Body() dto: CreateVehicleDto,
     @Req() request: FastifyRequest,
-  ): Promise<VehicleInterface> {
+  ): Promise<VehicleWithImagesInterface> {
     await this.denyAccessUnlessGranted(VehicleCreateVoter.CREATE, user, request);
 
-    return this.vehicleService.create(user.id, dto);
+    const vehicle = await this.vehicleService.create(user.id, dto);
+
+    return this.vehicleService.populateVehicleImages(vehicle);
   }
 
   @Patch(':vehicleId/pricing')
@@ -64,8 +66,10 @@ export class VehicleController extends AbstractController {
   public async updatePrice(
     @ParamModel(':vehicleId', VehicleSchemaName) vehicle: VehicleModel,
     @Body() dto: VehiclePricingDto,
-  ): Promise<VehicleInterface> {
-    return this.vehicleService.updatePricing(vehicle, dto);
+  ): Promise<VehicleWithImagesInterface> {
+    vehicle = await this.vehicleService.updatePricing(vehicle, dto);
+
+    return this.vehicleService.populateVehicleImages(vehicle);
   }
 
   @Get(':vehicleId/pricing')
@@ -85,7 +89,9 @@ export class VehicleController extends AbstractController {
   ): Promise<VehicleInterface> {
     await this.denyAccessUnlessGranted(VehicleUpdateVoter.UPDATE, vehicle, request);
 
-    return this.vehicleService.update(vehicle.id, dto);
+    vehicle = await this.vehicleService.update(vehicle.id, dto);
+
+    return this.vehicleService.populateVehicleImages(vehicle);
   }
 
   @Delete(':vehicleId')
@@ -101,16 +107,19 @@ export class VehicleController extends AbstractController {
   public async assignDriver(
     @ParamModel(':vehicleId', VehicleSchemaName) vehicle: VehicleModel,
     @ParamModel(':userId', UserSchemaName) user: UserModel,
-  ): Promise<VehicleInterface> {
-    return this.vehicleService.updateDriver(vehicle, user.id);
+  ): Promise<VehicleWithImagesInterface> {
+    vehicle = await this.vehicleService.updateDriver(vehicle, user.id);
+    return this.vehicleService.populateVehicleImages(vehicle);
   }
 
   @Patch(':vehicleId/list')
   @Roles(RolesEnum.owner, RolesEnum.driver)
   public async ListVehicle(
     @ParamModel(':vehicleId', VehicleSchemaName) vehicle: VehicleModel,
-  ): Promise<VehicleInterface> {
-    return this.vehicleService.updateStatus(vehicle, VehicleStatusEnum.Listed);
+  ): Promise<VehicleWithImagesInterface> {
+    vehicle = await this.vehicleService.updateStatus(vehicle, VehicleStatusEnum.Listed);
+
+    return this.vehicleService.populateVehicleImages(vehicle);
   }
 
   @Patch(':vehicleId/unlist')
@@ -118,7 +127,9 @@ export class VehicleController extends AbstractController {
   public async unListVehicle(
     @ParamModel(':vehicleId', VehicleSchemaName) vehicle: VehicleModel,
   ): Promise<VehicleInterface> {
-    return this.vehicleService.updateStatus(vehicle, VehicleStatusEnum.UnListed);
+    vehicle = await this.vehicleService.updateStatus(vehicle, VehicleStatusEnum.UnListed);
+
+    return this.vehicleService.populateVehicleImages(vehicle);
   }
 
   @Post(':vehicleId/recent-location')
@@ -126,8 +137,10 @@ export class VehicleController extends AbstractController {
   public async updateRecentLocation(
     @ParamModel(':vehicleId', VehicleSchemaName) vehicle: VehicleModel,
     @Body() dto: RecentLocationDto,
-  ): Promise<VehicleModel> {
-    return this.vehicleService.updateRecentLocation(vehicle.id, dto);
+  ): Promise<VehicleWithImagesInterface> {
+    vehicle = await this.vehicleService.updateRecentLocation(vehicle.id, dto);
+
+    return this.vehicleService.populateVehicleImages(vehicle);
   }
 
   @Get(':vehicleId/recent-location')

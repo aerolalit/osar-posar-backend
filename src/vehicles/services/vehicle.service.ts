@@ -57,10 +57,7 @@ export class VehicleService {
     return vehicle;
   }
 
-  public async updatePricing(
-    vehicle: VehicleModel,
-    dto: VehiclePricingDto,
-  ): Promise<VehicleInterface> {
+  public async updatePricing(vehicle: VehicleModel, dto: VehiclePricingDto): Promise<VehicleModel> {
     return this.vehicleModel.findByIdAndUpdate(vehicle._id, { pricing: dto }, { new: true });
   }
 
