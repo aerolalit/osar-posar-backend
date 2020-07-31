@@ -17,6 +17,7 @@ import {
   Res,
   NotFoundException,
   Patch,
+  Param,
 } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import {
@@ -126,5 +127,17 @@ export class UserController extends AbstractController {
     } catch (err) {
       throw new NotFoundException('Image does not exist');
     }
+  }
+
+  @Patch(':id/add-expoPushToken/:expoToken')
+  @Roles(RolesEnum.user)
+  @UseGuards(JwtAuthGuard)
+  public async updateExpoPushToken(
+    @ParamModel(':id', UserSchemaName) user: UserModel,
+    @Param('expoToken') expoToken: string,
+  ): Promise<{}> {
+    await this.userService.addExpoTokenIfNotAlreadyPresent(user, expoToken);
+
+    return {};
   }
 }

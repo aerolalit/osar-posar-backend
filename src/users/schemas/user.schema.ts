@@ -17,6 +17,7 @@ export const UserSchema: Schema = new Schema(
     password: { type: String },
     roles: [UserRoleSchema],
     salt: { type: String },
+    expoTokens: [{ type: String, required: false }],
   },
   {
     timestamps: true,
@@ -28,6 +29,7 @@ UserSchema.methods.toJSON = function(): any {
   if (obj.password) {
     delete obj.password;
     delete obj.salt;
+    delete obj.expoTokens;
   }
 
   return obj;

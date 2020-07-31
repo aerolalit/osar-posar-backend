@@ -10,6 +10,7 @@ export interface UserInterface {
   password?: string;
   salt: string;
   roles: UserRoleInterface[];
+  expoTokens: string[];
   updatedAt: Date;
   createdAt: Date;
 }

@@ -29,6 +29,15 @@ export class UserService {
     });
   }
 
+  public async addExpoTokenIfNotAlreadyPresent(user: UserModel, expoToken: string): Promise<null> {
+    for (const token of user.expoTokens) {
+      if (token === expoToken) {
+        return;
+      }
+    }
+    await this.userModel.findByIdAndUpdate(user._id, { $push: { expoTokens: expoToken } });
+  }
+
   public async markMobileNumberVerified(userId: string): Promise<void> {
     await this.userModel.findOneAndUpdate({ _id: userId }, { $set: { isMobileVerified: true } });
   }
