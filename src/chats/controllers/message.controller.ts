@@ -15,6 +15,7 @@ import { MessageCreateVoter } from '../voters';
 import { ConversationSchemaName } from '../schemas';
 import { ConversationModel, MessageModel } from '../models';
 import { MessageDto } from '../dtos/message.dto';
+import { MessageInterface } from '../interfaces';
 
 @Controller('messages')
 @ApiTags('Messages')
@@ -31,7 +32,7 @@ export class MessageController extends AbstractController {
     @Body() dto: MessageDto,
     @Req() request: FastifyRequest,
     @User() userToken: UserTokenInterface,
-  ): Promise<void> {
+  ): Promise<MessageInterface> {
     await this.denyAccessUnlessGranted(MessageCreateVoter.CREATE, conversation, request);
 
     return this.messageService.create(conversation._id, dto.text, userToken.id);

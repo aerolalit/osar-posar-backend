@@ -3,6 +3,7 @@ import { Model } from 'mongoose';
 import { MessageModel, ConversationModel } from '../models';
 import { InjectModel } from '@nestjs/mongoose';
 import { MessageSchemaName, ConversationSchemaName } from '../schemas';
+import { MessageInterface } from '../interfaces';
 
 @Injectable()
 export class MessageService {
@@ -17,8 +18,8 @@ export class MessageService {
     text: string,
     senderId: string,
     system: boolean = false,
-  ): Promise<void> {
-    await this.messageModel.create({
+  ): Promise<MessageInterface> {
+    const message = await this.messageModel.create({
       conversation: conversationId,
       text,
       sender: senderId,
@@ -32,6 +33,8 @@ export class MessageService {
     } else {
       await this.conversationModel.findByIdAndUpdate(conversationId, { recentMessage: text });
     }
+
+    return message;
   }
 
   public async getMessages(
