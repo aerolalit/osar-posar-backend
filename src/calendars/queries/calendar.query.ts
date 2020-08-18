@@ -2,7 +2,7 @@ import { VehicleTypeEnum } from './../../../common';
 import { AvailabilityTypeEnum } from '../enums';
 import { Injectable } from '@nestjs/common';
 import { VehicleType } from '@googlemaps/google-maps-services-js';
-import { VehicleStatusEnum, VehicleSchemaName } from 'src/vehicles';
+import { VehicleStatusEnum } from '../../vehicles';
 
 @Injectable()
 export class CalendarQuery {
