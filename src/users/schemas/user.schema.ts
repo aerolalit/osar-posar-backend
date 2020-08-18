@@ -34,3 +34,7 @@ UserSchema.methods.toJSON = function(): any {
 
   return obj;
 };
+
+UserSchema.methods.fullName = function(): any {
+  return this.firstName + ' ' + this.lastName;
+};

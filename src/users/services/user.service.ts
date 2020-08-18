@@ -38,6 +38,10 @@ export class UserService {
     await this.userModel.findByIdAndUpdate(user._id, { $push: { expoTokens: expoToken } });
   }
 
+  public async removeExpoToken(userId: string, expoToken: string): Promise<void> {
+    await this.userModel.findByIdAndUpdate(userId, { $pull: { expoTokens: expoToken } });
+  }
+
   public async markMobileNumberVerified(userId: string): Promise<void> {
     await this.userModel.findOneAndUpdate({ _id: userId }, { $set: { isMobileVerified: true } });
   }

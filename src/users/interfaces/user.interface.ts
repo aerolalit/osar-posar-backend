@@ -13,4 +13,5 @@ export interface UserInterface {
   expoTokens: string[];
   updatedAt: Date;
   createdAt: Date;
+  fullName: () => string;
 }

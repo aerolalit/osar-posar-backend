@@ -17,6 +17,7 @@ import { UserModule } from './users/user.module';
 import { VehicleModule } from './vehicles/vehicle.module';
 import { environment } from './environments/environment';
 import { ChatModule } from './chats/chat.module';
+import { NotificationModule } from './notifications/notification.module';
 
 @Module({
   imports: [
@@ -27,6 +28,7 @@ import { ChatModule } from './chats/chat.module';
     ChatModule,
     CalendarModule,
     JwtAuthModule,
+    NotificationModule,
     ConfigModule.forRoot({
       isGlobal: true,
     }),
