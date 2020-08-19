@@ -111,8 +111,9 @@ export class BookingController extends AbstractController {
   public async acceptRequest(
     @ParamModel({ _id: 'bookingRequestId', vehicle: ':vehicleId' }, BookingSchemaName)
     booking: BookingModel,
+    @User() user: UserTokenInterface,
   ): Promise<BookingModel> {
-    return this.bookingService.acceptRequest(booking);
+    return this.bookingService.acceptRequest(booking, user.id);
   }
 
   @Patch('vehicle/:vehicleId/book/:bookingRequestId')
@@ -121,10 +122,11 @@ export class BookingController extends AbstractController {
     @ParamModel({ _id: 'bookingRequestId', vehicle: ':vehicleId' }, BookingSchemaName)
     booking: BookingModel,
     @Req() request: FastifyRequest,
+    @User() user: UserTokenInterface,
   ): Promise<any> {
     await this.denyAccessUnlessGranted(BookingBookVoter.BOOK, booking, request);
 
-    return this.bookingService.book(booking);
+    return this.bookingService.book(booking, user.id);
   }
 
   @Patch('vehicle/:vehicleId/cancel/:bookingRequestId')
@@ -133,10 +135,11 @@ export class BookingController extends AbstractController {
     @ParamModel({ _id: 'bookingRequestId', vehicle: ':vehicleId' }, BookingSchemaName)
     booking: BookingModel,
     @Req() request: FastifyRequest,
+    @User() user: UserTokenInterface,
   ): Promise<BookingModel> {
     await this.denyAccessUnlessGranted(BookingCancelVoter.CANCEL, booking, request);
 
-    return this.bookingService.cancelBooking(booking);
+    return this.bookingService.cancelBooking(booking, user.id);
   }
 
   @Patch('vehicle/:vehicleId/begin/:bookingRequestId')
@@ -144,8 +147,9 @@ export class BookingController extends AbstractController {
   public async beginDriving(
     @ParamModel({ _id: 'bookingRequestId', vehicle: ':vehicleId' }, BookingSchemaName)
     booking: BookingModel,
+    @User() user: UserTokenInterface,
   ): Promise<BookingModel> {
-    return this.bookingService.leaveToPickUp(booking);
+    return this.bookingService.leaveToPickUp(booking, user.id);
   }
 
   @Patch('vehicle/:vehicleId/pick-up/:bookingRequestId')
@@ -153,8 +157,9 @@ export class BookingController extends AbstractController {
   public async pickUp(
     @ParamModel({ _id: 'bookingRequestId', vehicle: ':vehicleId' }, BookingSchemaName)
     booking: BookingModel,
+    @User() user: UserTokenInterface,
   ): Promise<BookingModel> {
-    return this.bookingService.pickUp(booking);
+    return this.bookingService.pickUp(booking, user.id);
   }
 
   @Patch('vehicle/:vehicleId/complete/:bookingRequestId')
@@ -162,7 +167,8 @@ export class BookingController extends AbstractController {
   public async completeBooking(
     @ParamModel({ _id: 'bookingRequestId', vehicle: ':vehicleId' }, BookingSchemaName)
     booking: BookingModel,
+    @User() user: UserTokenInterface,
   ): Promise<BookingModel> {
-    return this.bookingService.completeBooking(booking);
+    return this.bookingService.completeBooking(booking, user.id);
   }
 }

@@ -105,10 +105,28 @@ export class BookingService {
     );
   }
 
-  public async acceptRequest(bookingRequest: BookingModel): Promise<BookingModel> {
+  public async acceptRequest(
+    bookingRequest: BookingModel,
+    accepterId: string,
+  ): Promise<BookingModel> {
     if (bookingRequest.status !== BookingStatusEnum.Pending) {
       throw new NotAcceptableException('This booking request is not in acceptable anymore.');
     }
+    // ------------SYSTEM MESSAGE and NOTIFICATION ----------- //
+    await this.createSystemMessage(
+      bookingRequest.vehicle,
+      bookingRequest.customer,
+      accepterId,
+      BookingStatusEnum.Accepted,
+    );
+
+    const vehicle: VehicleModel = await this.vehicleService.findById(bookingRequest.vehicle);
+
+    await this.notificationService.sendNotification(
+      bookingRequest.customer,
+      'Request Accepted!',
+      `Your booking Request for ${vehicle.name} was Accepted`,
+    );
 
     return this.bookingModel.findByIdAndUpdate(
       bookingRequest.id,
@@ -119,7 +137,7 @@ export class BookingService {
     );
   }
 
-  public async book(bookingRequest: BookingModel): Promise<BookingModel> {
+  public async book(bookingRequest: BookingModel, userId: string): Promise<BookingModel> {
     if (bookingRequest.status !== BookingStatusEnum.Accepted) {
       throw new NotAcceptableException('This booking request is not valid anymore');
     }
@@ -136,7 +154,7 @@ export class BookingService {
     });
 
     const vehicle: VehicleModel = await this.vehicleService.findById(bookingRequest.vehicle);
-
+    const customer: UserModel = await this.userService.findOneById(bookingRequest.customer);
     await this.transactionService.createTransactionsOnVehicleBook(bookingRequest, vehicle.owner);
 
     await this.inValidateBookingRequests(
@@ -145,10 +163,24 @@ export class BookingService {
       bookingRequest.endTime,
     );
 
+    // ------------SYSTEM MESSAGE and NOTIFICATION ----------- //
+    await this.createSystemMessage(
+      bookingRequest.vehicle,
+      bookingRequest.customer,
+      userId,
+      BookingStatusEnum.Booked,
+    );
+
+    await this.notificationService.sendNotification(
+      [vehicle.owner, vehicle.driver],
+      'New Booking!',
+      `You received a new booking from ${customer.fullName()}`,
+    );
+
     return bookingRequest;
   }
 
-  public async cancelBooking(booking: BookingModel): Promise<BookingModel> {
+  public async cancelBooking(booking: BookingModel, userId: string): Promise<BookingModel> {
     if (
       booking.status !== BookingStatusEnum.Booked ||
       booking.endTime.getTime() < new Date().getTime()
@@ -163,14 +195,33 @@ export class BookingService {
     );
     await this.calendarService.unBookCalendar(booking);
 
+    // ------------SYSTEM MESSAGE and NOTIFICATION ----------- //
+    await this.createSystemMessage(
+      booking.vehicle,
+      booking.customer,
+      userId,
+      BookingStatusEnum.Cancelled,
+    );
+    const vehicle: VehicleModel = await this.vehicleService.findById(booking.vehicle);
+
+    const notificationReciverIds: string[] =
+      userId === booking.customer ? [vehicle.owner, vehicle.driver] : [booking.customer];
+
+    const user: UserModel = await this.userService.findOneById(userId);
+
+    await this.notificationService.sendNotification(
+      notificationReciverIds,
+      'Booking Cancelled!',
+      `${user.fullName()} cancelled booking for  ${vehicle.name}`,
+    );
+
     return booking;
   }
 
-  public async leaveToPickUp(booking: BookingModel): Promise<BookingModel> {
+  public async leaveToPickUp(booking: BookingModel, userId: string): Promise<BookingModel> {
     if (booking.status !== BookingStatusEnum.Booked) {
       throw new NotAcceptableException('The vehicle is either not yet booked or already completed');
     }
-    // TO Do send notification to customer that the driver has begin driving
 
     booking = await this.bookingModel.findByIdAndUpdate(
       booking._id,
@@ -180,10 +231,27 @@ export class BookingService {
       { new: true },
     );
 
+    // ------------SYSTEM MESSAGE and NOTIFICATION ----------- //
+    await this.createSystemMessage(
+      booking.vehicle,
+      booking.customer,
+      userId,
+      BookingStatusEnum.LeftForPickUp,
+    );
+    const vehicle: VehicleModel = await this.vehicleService.findById(booking.vehicle);
+
+    const user: UserModel = await this.userService.findOneById(userId);
+
+    await this.notificationService.sendNotification(
+      booking.customer,
+      `${vehicle.name}`,
+      `${user.fullName()}  left for service`,
+    );
+
     return booking;
   }
 
-  public async pickUp(booking: BookingModel): Promise<BookingModel> {
+  public async pickUp(booking: BookingModel, userId: string): Promise<BookingModel> {
     if (![BookingStatusEnum.LeftForPickUp, BookingStatusEnum.Booked].includes(booking.status)) {
       throw new NotAcceptableException('The vehicle is either not yet booked or already completed');
     }
@@ -196,14 +264,21 @@ export class BookingService {
       { new: true },
     );
 
+    // ------------SYSTEM MESSAGE and NOTIFICATION ----------- //
+    await this.createSystemMessage(
+      booking.vehicle,
+      booking.customer,
+      userId,
+      BookingStatusEnum.PickedUp,
+    );
+
     return booking;
   }
 
-  public async completeBooking(booking: BookingModel): Promise<BookingModel> {
+  public async completeBooking(booking: BookingModel, userId: string): Promise<BookingModel> {
     if (booking.status !== BookingStatusEnum.PickedUp) {
       throw new NotAcceptableException('The customer is not picked up yet');
     }
-    // TODO send notification to customer
 
     booking = await this.bookingModel.findByIdAndUpdate(
       booking._id,
@@ -213,6 +288,14 @@ export class BookingService {
       { new: true },
     );
     await this.transactionService.executeTransactionOnBookingCompletion(booking);
+
+    // ------------SYSTEM MESSAGE and NOTIFICATION ----------- //
+    await this.createSystemMessage(
+      booking.vehicle,
+      booking.customer,
+      userId,
+      BookingStatusEnum.Completed,
+    );
 
     return booking;
   }
