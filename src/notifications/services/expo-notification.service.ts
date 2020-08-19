@@ -31,5 +31,6 @@ export class ExpoNotificationService {
         await this.userService.removeExpoToken(user._id, user.expoTokens[i]);
       }
     }
+    return;
   }
 }

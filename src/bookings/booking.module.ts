@@ -9,12 +9,16 @@ import { CalendarModule } from '../calendars/calendar.module';
 import { Module, forwardRef } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { ChatModule } from '../../src/chats/chat.module';
+import { NotificationModule } from '../notifications/notification.module';
+import { UserModule } from '../users';
 
 @Module({
   controllers: [BookingController, InboxController],
   exports: [BookingService],
   imports: [
     forwardRef(() => CalendarModule),
+    NotificationModule,
+    UserModule,
     ChatModule,
     TransactionModule,
     MapsModule,

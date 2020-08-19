@@ -12,6 +12,8 @@ import { BookingModel } from '../models';
 import { ConversationService, MessageService } from '../../../src/chats/services';
 import { ConversationModel } from '../../../src/chats/models';
 import { CalendarModel } from '../../calendars/models';
+import { NotificationService } from '../../notifications/services';
+import { UserModel, UserService } from '../../users';
 
 @Injectable()
 export class BookingService {
@@ -23,6 +25,8 @@ export class BookingService {
     private readonly transactionService: TransactionService,
     private readonly conversationService: ConversationService,
     private readonly messageService: MessageService,
+    private readonly notificationService: NotificationService,
+    private readonly userService: UserService,
   ) {}
 
   public async getCustomerBooking(
@@ -41,7 +45,7 @@ export class BookingService {
   ): Promise<BookingModel> {
     const fare: number = await this.vehicleService.getFare(vehicle._id, dto.journeyDistance);
 
-    const booking = await this.bookingModel.findOne({
+    const booking: BookingModel = await this.bookingModel.findOne({
       startTime: dto.startTime,
       startPoint: dto.startPoint,
       endPoint: dto.endPoint,
@@ -53,22 +57,14 @@ export class BookingService {
       throw new NotAcceptableException('Booking request already registered.');
     }
 
-    let conversation: ConversationModel = await this.conversationService.findOne(
-      vehicle._id,
-      vehicle.owner,
-      customerId,
-    );
-    if (!conversation) {
-      conversation = await this.conversationService.create(vehicle._id, vehicle.owner, customerId);
-    }
+    await this.createSystemMessage(vehicle._id, customerId, customerId, BookingStatusEnum.Pending);
 
-    const IS_SYSTEM_MSG: boolean = true;
+    const customer: UserModel = await this.userService.findOneById(customerId);
 
-    await this.messageService.create(
-      conversation._id,
-      BookingStatusEnum.Pending,
-      customerId,
-      IS_SYSTEM_MSG,
+    await this.notificationService.sendNotification(
+      [vehicle.owner, vehicle.driver],
+      'New Booking!!!',
+      `You received a new booking from ${customer.fullName()}. Accept or Reject Now?`,
     );
 
     return this.bookingModel.create({
@@ -80,10 +76,25 @@ export class BookingService {
     });
   }
 
-  public async declineRequest(bookingRequest: BookingModel): Promise<BookingModel> {
+  public async declineRequest(bookingRequest: BookingModel, userId: string): Promise<BookingModel> {
     if (bookingRequest.status !== BookingStatusEnum.Pending) {
       throw new NotAcceptableException('This booking request is not in declinable anymore.');
     }
+
+    await this.createSystemMessage(
+      bookingRequest.vehicle,
+      bookingRequest.customer,
+      userId,
+      BookingStatusEnum.Declined,
+    );
+
+    const vehicle: VehicleModel = await this.vehicleService.findById(bookingRequest.vehicle);
+
+    await this.notificationService.sendNotification(
+      bookingRequest.customer,
+      'Request Declined!',
+      `Your booking Request for ${vehicle.name} was declined`,
+    );
 
     return this.bookingModel.findByIdAndUpdate(
       bookingRequest.id,
@@ -268,5 +279,28 @@ export class BookingService {
         },
       ],
     });
+  }
+
+  private async createSystemMessage(
+    vehicleId: string,
+    customerId: string,
+    senderId: string,
+    systemMessage: string,
+  ): Promise<void> {
+    const vehicle: VehicleModel = await this.vehicleService.findById(vehicleId);
+
+    let conversation: ConversationModel = await this.conversationService.findOne(
+      vehicle._id,
+      vehicle.owner,
+      customerId,
+    );
+
+    if (!conversation) {
+      conversation = await this.conversationService.create(vehicle._id, vehicle.owner, customerId);
+    }
+
+    const IS_SYSTEM_MSG: boolean = true;
+
+    await this.messageService.create(conversation._id, systemMessage, senderId, IS_SYSTEM_MSG);
   }
 }

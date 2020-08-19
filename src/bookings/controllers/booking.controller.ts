@@ -31,7 +31,7 @@ import { CalendarService } from '../../calendars/services';
 import { BookingRequestDto } from '../dtos';
 import { BookingService } from '../services';
 import { VehicleSchemaName } from '../../vehicles';
-import { UserSchemaName, UserModel } from '../../../src/users';
+import { UserSchemaName, UserModel } from '../../users';
 
 @ApiTags('Booking / Requests')
 @Controller()
@@ -101,8 +101,9 @@ export class BookingController extends AbstractController {
   public async declineRequest(
     @ParamModel({ _id: 'bookingRequestId', vehicle: ':vehicleId' }, BookingSchemaName)
     booking: BookingModel,
+    @User() user: UserTokenInterface,
   ): Promise<BookingModel> {
-    return this.bookingService.declineRequest(booking);
+    return this.bookingService.declineRequest(booking, user.id);
   }
 
   @Patch('vehicle/:vehicleId/accept/:bookingRequestId')

@@ -4,7 +4,6 @@ import { MessageModel, ConversationModel } from '../models';
 import { InjectModel } from '@nestjs/mongoose';
 import { MessageSchemaName, ConversationSchemaName } from '../schemas';
 import { MessageInterface } from '../interfaces';
-import { ExpoNotificationService } from '../../notifications/services';
 import { UserService, UserModel } from '../../users';
 import { NotificationService } from '../../notifications/services';
 
@@ -37,14 +36,14 @@ export class MessageService {
       });
     } else {
       await this.conversationModel.findByIdAndUpdate(conversationId, { recentMessage: text });
+
+      const conversation: ConversationModel = await this.conversationModel.findById(conversationId);
+      const receiverId: string =
+        senderId === conversation.owner ? conversation.customer : conversation.owner;
+
+      const receiver: UserModel = await this.userService.findOneById(receiverId);
+      await this.notificationService.sendNotification(receiverId, receiver.fullName(), text);
     }
-
-    const conversation: ConversationModel = await this.conversationModel.findById(conversationId);
-    const receiverId: string =
-      senderId === conversation.owner ? conversation.customer : conversation.owner;
-
-    const receiver: UserModel = await this.userService.findOneById(receiverId);
-    await this.notificationService.sendNotification(receiverId, receiver.fullName(), text);
 
     return message;
   }
