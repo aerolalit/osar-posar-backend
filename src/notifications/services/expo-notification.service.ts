@@ -5,7 +5,7 @@ import { UserModel, UserService } from '../../users';
 @Injectable()
 export class ExpoNotificationService {
   private readonly expo: Expo = new Expo();
-  constructor(private readonly userService: UserService, private readonly logger: Logger) {}
+  constructor(private readonly userService: UserService ) {}
 
   public async sendNotification(
     user: UserModel,
@@ -28,7 +28,7 @@ export class ExpoNotificationService {
     );
 
     if (expoPushMessages.length !== pushTickets.length) {
-      this.logger.error('Unhandled Error!');
+      
 
       return;
     }
