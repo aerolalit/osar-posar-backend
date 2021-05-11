@@ -41,7 +41,7 @@
     "hibp": "^9.0.0",
     "install": "^0.13.0",
     "jsonpack": "^1.1.5",
-    "lodash": "^4.17.19",
+    "lodash": "^4.17.21",
     "mongo-dot-notation": "^2.0.0",
     "mongoose": "^5.9.7",
     "npm": "^6.14.6",
