@@ -75,7 +75,7 @@
     "cucumber": "^6.0.5",
     "fastify-multipart": "^1.0.6",
     "mocha": "^7.1.1",
-    "mongodb-memory-server": "^6.6.0",
+    "mongodb-memory-server": "^11.0.1",
     "nodemon": "^2.0.2",
     "prettier": "^1.19.1",
     "pretty-data": "^0.40.0",
